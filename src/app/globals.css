@@ -128,3 +128,71 @@
     @apply font-sans;
   }
 }
+body {
+  font-family: "DM Sans Variable", sans-serif;
+  container-type: inline-size;
+  background: #f6f8f4;
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  margin: auto;
+  zoom: min(1, calc(100cqw / 1440px));
+}
+.screen.size-390 {
+  zoom: min(1.6, calc(100cqw / 390px));
+}
+.screen.size-768 {
+  zoom: calc(100cqw / 768px);
+}
+@media (min-width: 680px) {
+  body:has(.size-1440) .size-390 {
+    display: none;
+  }
+}
+@media (max-width: 679px) {
+  body:has(.size-390) .size-1440 {
+    display: none;
+  }
+}
+@media (min-width: 680px) and (max-width: 1023px) {
+  body:has(.size-768) .size-1440 {
+    display: none;
+  }
+}
+@media (max-width: 679px), (min-width: 1024px) {
+  .size-768 {
+    display: none;
+  }
+}
+.panel,
+.copy,
+.screen .action,
+.screen .entry {
+  position: absolute;
+}
+.copy {
+  white-space: pre;
+}
+.screen .action {
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+}
+.screen .entry {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+}
+.entry::placeholder {
+  color: inherit;
+}
+.screen a:hover,
+.screen button:hover {
+  filter: brightness(0.92);
+  text-decoration: underline;
+}
