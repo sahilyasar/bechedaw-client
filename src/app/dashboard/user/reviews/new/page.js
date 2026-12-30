@@ -1,4 +1,6 @@
-import { Screen, Box, Text, Action, Photo } from "@/components/market";
+import { Card } from "@/components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { LabeledField, Screen, Box, Text, Action, Photo } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
   return (
@@ -7,19 +9,21 @@ export default function Page() {
         <Sidebar role="BUYER" active="My Orders" height={1050} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Buyer  /  My Orders
+            {"Buyer  /  My Orders"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={145} height={42} href="/dashboard/user/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={10.5} y={9} size={14} line={20} weight={700} color="#14533f">
-                SY
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={10.5} y={9} size={14} line={20} weight={700} color="#14533f">
+                  SY
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Sawda Yasar  ▾
+              {"Sawda Yasar  ▾"}
             </Text>
           </Box>
         </Box>
@@ -32,7 +36,7 @@ export default function Page() {
               Review your delivered order once.
             </Text>
           </Box>
-          <Box y={86} width={1120} height={514} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={86} width={1120} height={514} background="#ffffff" radius={12} border="#dfe7de">
             <Box x={25} y={25} width={1072} height={100}>
               <Box width={130} height={100} radius={8} clip>
                 <Box y={-15.41} width={390} height={261.65} clip>
@@ -44,7 +48,7 @@ export default function Page() {
                   iPhone 13 · 128GB
                 </Text>
                 <Text y={38} size={14} line={20} color="#66786d">
-                  Seller: Tanvir Hasan  •  Delivered 24 Dec 2026
+                  {"Seller: Tanvir Hasan  •  Delivered 24 Dec 2026"}
                 </Text>
               </Box>
             </Box>
@@ -54,16 +58,15 @@ export default function Page() {
             <Text x={25} y={186} size={32} line={37} weight={700} heading color="#14533f">
               ★ ★ ★ ★ ★
             </Text>
-            <Box x={25} y={241} width={1072} height={186}>
-              <Text size={13} line={19} weight={600} color="#182923">
-                Write a review
-              </Text>
-              <Box y={26} width={1072} height={160} background="#ffffff" radius={8} border="#dfe7de">
-                <Text x={13} y={13} size={14} line={20} color="#66786d">
-                  Share your experience with this seller
-                </Text>
-              </Box>
-            </Box>
+            <LabeledField
+              id="field-1"
+              x={25}
+              y={241}
+              width={1072}
+              label="Write a review"
+              placeholder="Share your experience with this seller"
+              multilineHeight={160}
+            />
             <Action
               x={25}
               y={445}

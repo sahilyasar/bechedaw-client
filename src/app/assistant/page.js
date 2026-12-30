@@ -1,4 +1,8 @@
-import { Screen, Box, Text, Action, Field, Photo } from "@/components/market";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Bubble } from "@/components/ui/bubble";
+import { LabeledField, Screen, Box, Text, Action, Photo } from "@/components/market";
 import { Navbar8, MobileNavigation5 } from "@/components/sections";
 export default function Page() {
   return (
@@ -7,7 +11,7 @@ export default function Page() {
         <Navbar8 />
         <Box x={64} y={150} width={1312} height={790}>
           <Box width={1312} height={790}>
-            <Box width={312} height={790} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={312} height={790} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={23} y={23} size={23} line={33} weight={700} color="#14533f">
                 Bechedaw Assistant
               </Text>
@@ -17,7 +21,7 @@ export default function Page() {
               <Action x={23} y={136} width={268} height={44} background="#14533f" color="#ffffff">
                 + New conversation
               </Action>
-              <Box x={23} y={198} width={268} height={1} background="#dfe7de"></Box>
+              <Box as={Separator} x={23} y={198} width={268} height={1} background="#dfe7de"></Box>
               <Text x={23} y={217} size={15} line={22} weight={700} color="#182923">
                 Recent chats
               </Text>
@@ -31,21 +35,22 @@ export default function Page() {
                 How payment works
               </Text>
             </Box>
-            <Box x={336} width={976} height={790} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={336} width={976} height={790} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={25} y={25} size={24} line={35} weight={700} color="#102d25">
                 Shopping assistant
               </Text>
-              <Box x={25} y={76} width={271} height={29} background="#e8f1e8" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                  Grounded in approved marketplace listings
-                </Text>
-              </Box>
-              <Box x={25} y={121} width={660} height={55} background="#e8f1e8" radius={12}>
+              <Badge
+                className="status absolute"
+                style={{ left: 25, top: 76, width: 271, background: "#e8f1e8", color: "#14533f" }}
+              >
+                Grounded in approved marketplace listings
+              </Badge>
+              <Box as={Bubble} x={25} y={121} width={660} height={55} background="#e8f1e8" radius={12}>
                 <Text x={16} y={16} size={16} line={23} weight={500} color="#182923">
                   I need a used iPhone under ৳40,000 in Dhaka.
                 </Text>
               </Box>
-              <Box x={25} y={192} width={928} height={175} background="#f6f8f4" radius={12}>
+              <Box as={Bubble} x={25} y={192} width={928} height={175} background="#f6f8f4" radius={12}>
                 <Text x={16} y={16} size={16} line={23} color="#182923">
                   I found one matching approved listing in our sample marketplace.
                 </Text>
@@ -97,7 +102,7 @@ export default function Page() {
               Find an iPhone under ৳40k in Dhaka.
             </Text>
           </Box>
-          <Box y={163} width={358} height={362} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={163} width={358} height={362} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={15} y={15} size={15} line={22} color="#182923">
               I found a matching approved listing.
             </Text>
@@ -116,23 +121,7 @@ export default function Page() {
               View details
             </Action>
           </Box>
-          <Box y={543} width={358} height={72}>
-            <Text size={13} line={19} weight={600} color="#182923">
-              Message
-            </Text>
-            <Box y={26} width={358} height={46} background="#ffffff" radius={8} border="#dfe7de">
-              <Field
-                x={13}
-                y={1}
-                width={334}
-                height={44}
-                label="Message"
-                placeholder="Ask the assistant…"
-                size={14}
-                color="#182923"
-              />
-            </Box>
-          </Box>
+          <LabeledField id="field-1" y={543} width={358} label="Message" placeholder="Ask the assistant…" dark />
           <Action y={633} width={358} height={44} background="#14533f" color="#ffffff">
             Send
           </Action>

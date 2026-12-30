@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Screen, Box, Text, Action, Photo } from "@/components/market";
 import { PhoneCard, LaptopCard, CameraCard, HeadphonesCard, Navbar4, FooterLinks4 } from "@/components/sections";
 export default function Page() {
@@ -15,7 +16,7 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={94} width={1312} height={205}>
-            <Box width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/products.png" alt="Product image · iPhone 13 · 128GB" />
@@ -31,7 +32,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={221} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={221} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-350} y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/products.png" alt="Product image · Accent lounge chair" />
@@ -47,7 +48,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={442} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={442} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-175} y={-221.16} width={525} height={352.22} clip>
                   <Photo src="/products.png" alt="Product image · City commuter bicycle" />
@@ -63,7 +64,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={663} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={663} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/more-products.png" alt="Photo atlas" />
@@ -79,7 +80,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={884} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={884} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-175} y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/more-products.png" alt="Photo atlas" />
@@ -95,7 +96,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={1105} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={1105} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-350} y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/more-products.png" alt="Photo atlas" />
@@ -135,7 +136,7 @@ export default function Page() {
         <Box y={1054} width={1440} height={318} background="#102d25">
           <FooterLinks4 x={64} y={42} />
           <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            © 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram
+            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
           </Text>
         </Box>
       </Screen>

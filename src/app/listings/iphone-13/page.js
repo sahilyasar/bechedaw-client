@@ -1,5 +1,16 @@
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { Screen, Box, Text, Action, Photo } from "@/components/market";
-import { LaptopCard, CameraCard, BicycleCard, HeadphonesCard, Navbar3, FooterLinks3, MobileNavigation3 } from "@/components/sections";
+import {
+  LaptopCard,
+  CameraCard,
+  BicycleCard,
+  HeadphonesCard,
+  Navbar3,
+  FooterLinks3,
+  MobileNavigation3,
+} from "@/components/sections";
 export default function Page() {
   return (
     <>
@@ -7,7 +18,7 @@ export default function Page() {
         <Navbar3 />
         <Box x={64} y={150} width={1312} height={1215}>
           <Text size={13} line={19} color="#66786d">
-            Home  /  Electronics  /  iPhone 13
+            {"Home  /  Electronics  /  iPhone 13"}
           </Text>
           <Box y={47} width={1312} height={605}>
             <Box width={650} height={603}>
@@ -34,18 +45,20 @@ export default function Page() {
                 </Box>
               </Box>
             </Box>
-            <Box x={686} width={626} height={605} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={686} width={626} height={605} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={29} y={29} width={570} height={29}>
-                <Box width={70} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Like new
-                  </Text>
-                </Box>
-                <Box x={78} width={103} height={29} background="#e5eefa" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#315e9a">
-                    Verified listing
-                  </Text>
-                </Box>
+                <Badge
+                  className="status absolute"
+                  style={{ left: 0, top: 0, width: 70, background: "#e8f1e8", color: "#14533f" }}
+                >
+                  Like new
+                </Badge>
+                <Badge
+                  className="status absolute"
+                  style={{ left: 78, top: 0, width: 103, background: "#e5eefa", color: "#315e9a" }}
+                >
+                  Verified listing
+                </Badge>
               </Box>
               <Text x={29} y={74} size={38} line={44} weight={700} heading color="#102d25">
                 iPhone 13 · 128GB
@@ -54,9 +67,9 @@ export default function Page() {
                 ৳ 38,500
               </Text>
               <Text x={29} y={192} size={15} line={22} color="#66786d">
-                Dhaka, Bangladesh   •   Posted 2 days ago
+                {"Dhaka, Bangladesh   •   Posted 2 days ago"}
               </Text>
-              <Box x={29} y={230} width={570} height={1} background="#dfe7de"></Box>
+              <Box as={Separator} x={29} y={230} width={570} height={1} background="#dfe7de"></Box>
               <Text x={29} y={247} size={20} line={29} weight={700} color="#182923">
                 Description
               </Text>
@@ -65,7 +78,7 @@ export default function Page() {
                   "Excellent condition, 128GB storage, original box included. Battery health 87%.\nNo repairs or cracks. Fully functional."
                 }
               </Text>
-              <Box x={29} y={354} width={570} height={1} background="#dfe7de"></Box>
+              <Box as={Separator} x={29} y={354} width={570} height={1} background="#dfe7de"></Box>
               <Box x={29} y={371} width={570} height={50}>
                 <Box y={1} width={48} height={48} background="#e8f1e8" radius={24}>
                   <Text x={13.5} y={12.5} size={16} line={23} weight={700} color="#14533f">
@@ -74,10 +87,10 @@ export default function Page() {
                 </Box>
                 <Box x={62} width={380} height={50}>
                   <Text size={18} line={26} weight={700} color="#182923">
-                    Tanvir Hasan  ✓ Verified
+                    {"Tanvir Hasan  ✓ Verified"}
                   </Text>
                   <Text y={30} size={14} line={20} color="#66786d">
-                    4.8 ★  •  24 community reviews
+                    {"4.8 ★  •  24 community reviews"}
                   </Text>
                 </Box>
               </Box>
@@ -93,7 +106,7 @@ export default function Page() {
                 color="#14533f"
                 href="/dashboard/user/wishlist"
               >
-                ♡  Save to wishlist
+                {"♡  Save to wishlist"}
               </Action>
               <Text x={29} y={557} size={13} line={19} color="#66786d">
                 Secure checkout. Payment verified before order confirmation.
@@ -120,7 +133,7 @@ export default function Page() {
         <Box y={1407} width={1440} height={318} background="#102d25">
           <FooterLinks3 x={64} y={42} />
           <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            © 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram
+            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
           </Text>
         </Box>
       </Screen>
@@ -133,16 +146,18 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={288} width={358} height={29}>
-            <Box width={70} height={29} background="#e8f1e8" radius={6}>
-              <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                Like new
-              </Text>
-            </Box>
-            <Box x={78} width={103} height={29} background="#e5eefa" radius={6}>
-              <Text x={10} y={6} size={12} line={17} weight={600} color="#315e9a">
-                Verified listing
-              </Text>
-            </Box>
+            <Badge
+              className="status absolute"
+              style={{ left: 0, top: 0, width: 70, background: "#e8f1e8", color: "#14533f" }}
+            >
+              Like new
+            </Badge>
+            <Badge
+              className="status absolute"
+              style={{ left: 78, top: 0, width: 103, background: "#e5eefa", color: "#315e9a" }}
+            >
+              Verified listing
+            </Badge>
           </Box>
           <Text y={335} size={27} line={39} weight={700} color="#102d25">
             iPhone 13 · 128GB
@@ -156,9 +171,9 @@ export default function Page() {
           <Text y={482} size={15} line={22} color="#182923">
             {"Excellent condition, 128GB storage, original box\nincluded. No cracks or repairs."}
           </Text>
-          <Box y={544} width={358} height={80} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={544} width={358} height={80} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={15} y={15} size={16} line={23} weight={700} color="#14533f">
-              Tanvir Hasan ✓ Verified
+              {"Tanvir Hasan ✓ Verified"}
             </Text>
             <Text x={15} y={46} size={13} line={19} color="#66786d">
               4.8 ★ · 24 community reviews
@@ -168,7 +183,7 @@ export default function Page() {
             Buy Now
           </Action>
           <Action y={704} width={358} height={44} background="#dfe7de" color="#14533f" href="/dashboard/user/orders">
-            ♡ Save to wishlist
+            {"♡ Save to wishlist"}
           </Action>
         </Box>
       </Screen>

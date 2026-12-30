@@ -1,3 +1,5 @@
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Screen, Box, Text, Action } from "@/components/market";
 export default function Page() {
   return (
@@ -12,12 +14,13 @@ export default function Page() {
           </Text>
         </Box>
         <Box width={1440} height={980} background="#102d25"></Box>
-        <Box x={440} y={300} width={560} height={263} background="#ffffff" radius={12} border="#dfe7de">
-          <Box x={29} y={29} width={147} height={29} background="#fce8e7" radius={6}>
-            <Text x={10} y={6} size={12} line={17} weight={600} color="#b73839">
-              DESTRUCTIVE ACTION
-            </Text>
-          </Box>
+        <Box as={Card} x={440} y={300} width={560} height={263} background="#ffffff" radius={12} border="#dfe7de">
+          <Badge
+            className="status absolute"
+            style={{ left: 29, top: 29, width: 147, background: "#fce8e7", color: "#b73839" }}
+          >
+            DESTRUCTIVE ACTION
+          </Badge>
           <Text x={29} y={76} size={28} line={32} weight={700} heading color="#182923">
             Delete this listing?
           </Text>

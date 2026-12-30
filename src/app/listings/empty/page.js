@@ -1,3 +1,4 @@
+import { Empty } from "@/components/ui/empty";
 import { Screen, Box, Text, Action } from "@/components/market";
 import { Navbar12 } from "@/components/sections";
 export default function Page() {
@@ -14,7 +15,7 @@ export default function Page() {
               Search results for your filters.
             </Text>
           </Box>
-          <Box y={94} width={1312} height={470} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Empty} y={94} width={1312} height={470} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={496.5} y={163} size={32} line={37} weight={700} heading color="#102d25">
               No matching listings
             </Text>

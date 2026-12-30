@@ -1,4 +1,8 @@
-import { Screen, Box, Text, Action } from "@/components/market";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
+import { LabeledField, Screen, Box, Text, Action } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
   return (
@@ -7,19 +11,21 @@ export default function Page() {
         <Sidebar role="ADMIN" active="Manage Orders" height={1050} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Admin  /  Manage Orders
+            {"Admin  /  Manage Orders"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={106} height={42} href="/dashboard/admin/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
-                A
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
+                  A
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Admin  ▾
+              {"Admin  ▾"}
             </Text>
           </Box>
         </Box>
@@ -33,7 +39,7 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={86} width={1120} height={368}>
-            <Box y={14.5} width={662} height={339} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} y={14.5} width={662} height={339} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={25} y={25} size={26} line={38} weight={700} color="#102d25">
                 #BD-1018 · Wireless headphones
               </Text>
@@ -43,15 +49,16 @@ export default function Page() {
               <Text x={25} y={113} size={23} line={33} weight={700} color="#14533f">
                 Total paid · ৳ 4,200
               </Text>
-              <Box x={25} y={160} width={75} height={29} background="#e8f1e8" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                  Delivered
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 25, top: 160, width: 75, background: "#e8f1e8", color: "#14533f" }}
+              >
+                Delivered
+              </Badge>
               <Text x={25} y={203} size={14} line={20} color="#66786d">
                 Payment reference · TXN-1018
               </Text>
-              <Box x={25} y={237} width={614} height={1} background="#dfe7de"></Box>
+              <Box as={Separator} x={25} y={237} width={614} height={1} background="#dfe7de"></Box>
               <Text x={25} y={252} size={18} line={26} weight={700} color="#182923">
                 Refund request
               </Text>
@@ -59,20 +66,19 @@ export default function Page() {
                 Buyer reported that item condition did not match the description.
               </Text>
             </Box>
-            <Box x={680} width={440} height={368} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={680} width={440} height={368} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={25} y={25} size={22} line={32} weight={700} color="#182923">
                 Resolve request
               </Text>
-              <Box x={25} y={71} width={392} height={156}>
-                <Text size={13} line={19} weight={600} color="#182923">
-                  Resolution note
-                </Text>
-                <Box y={26} width={392} height={130} background="#ffffff" radius={8} border="#dfe7de">
-                  <Text x={13} y={13} size={14} line={20} color="#66786d">
-                    Enter a reason for the decision
-                  </Text>
-                </Box>
-              </Box>
+              <LabeledField
+                id="field-1"
+                x={25}
+                y={71}
+                width={392}
+                label="Resolution note"
+                placeholder="Enter a reason for the decision"
+                multilineHeight={130}
+              />
               <Action
                 x={25}
                 y={241}

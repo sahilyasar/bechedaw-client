@@ -1,3 +1,5 @@
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Screen, Box, Text, Action, Photo } from "@/components/market";
 import { Navbar5, FooterLinks5 } from "@/components/sections";
 export default function Page() {
@@ -8,11 +10,12 @@ export default function Page() {
         <Box x={64} y={150} width={1312} height={1116}>
           <Box width={1312} height={420}>
             <Box y={47.5} width={632} height={325}>
-              <Box x={18} y={18} width={102} height={29} background="#e8f1e8" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                  OUR PURPOSE
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 18, top: 18, width: 102, background: "#e8f1e8", color: "#14533f" }}
+              >
+                OUR PURPOSE
+              </Badge>
               <Text x={18} y={65} size={46} line={53} weight={800} heading color="#102d25">
                 {"A better way to buy and\nsell."}
               </Text>
@@ -71,7 +74,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={976} width={1312} height={140}>
-            <Box width={424} height={140} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={424} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 Verified community
               </Text>
@@ -79,7 +82,7 @@ export default function Page() {
                 Seller approval helps build confidence.
               </Text>
             </Box>
-            <Box x={444} width={424} height={140} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={444} width={424} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 Responsible reuse
               </Text>
@@ -87,7 +90,7 @@ export default function Page() {
                 Give products a second life.
               </Text>
             </Box>
-            <Box x={888} width={424} height={140} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={888} width={424} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 Secure transactions
               </Text>
@@ -100,7 +103,7 @@ export default function Page() {
         <Box y={1308} width={1440} height={318} background="#102d25">
           <FooterLinks5 x={64} y={42} />
           <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            © 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram
+            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
           </Text>
         </Box>
       </Screen>

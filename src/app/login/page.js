@@ -1,4 +1,6 @@
-import { Screen, Box, Text, Action, Field } from "@/components/market";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { LabeledField, Screen, Box, Text, Action } from "@/components/market";
 import { BrandPanel, MobileNavigation4 } from "@/components/sections";
 export default function Page() {
   return (
@@ -15,45 +17,33 @@ export default function Page() {
           <Text x={30} y={126} size={16} line={23} color="#66786d">
             Sign in to manage purchases and listings.
           </Text>
-          <Box x={30} y={166} width={550} height={72}>
-            <Text size={13} line={19} weight={600} color="#182923">
-              Email address
-            </Text>
-            <Box y={26} width={550} height={46} background="#ffffff" radius={8} border="#dfe7de">
-              <Field
-                x={13}
-                y={1}
-                width={526}
-                height={44}
-                label="Email address"
-                placeholder="you@example.com"
-                size={14}
-                color="#182923"
-                type="email"
-              />
-            </Box>
-          </Box>
-          <Box x={30} y={255} width={550} height={72}>
-            <Text size={13} line={19} weight={600} color="#182923">
-              Password
-            </Text>
-            <Box y={26} width={550} height={46} background="#ffffff" radius={8} border="#dfe7de">
-              <Field
-                x={13}
-                y={1}
-                width={526}
-                height={44}
-                label="Password"
-                placeholder="Enter your password"
-                size={14}
-                color="#66786d"
-                type="password"
-              />
-            </Box>
-          </Box>
-          <Text x={30} y={344} size={14} line={20} color="#66786d">
-            □ Keep me signed in
-          </Text>
+          <LabeledField
+            id="field-1"
+            x={30}
+            y={166}
+            width={550}
+            label="Email address"
+            placeholder="you@example.com"
+            type="email"
+            dark
+          />
+          <LabeledField
+            id="field-2"
+            x={30}
+            y={255}
+            width={550}
+            label="Password"
+            placeholder="Enter your password"
+            type="password"
+          />
+          <Label
+            className="option"
+            style={{ left: 30, top: 344, color: "#66786d", fontSize: 14, lineHeight: "20px", fontWeight: 400 }}
+          >
+            <Checkbox className="sr-only" />
+            <span className="unchecked">{"□ Keep me signed in"}</span>
+            <span className="checked">{"☑ Keep me signed in"}</span>
+          </Label>
           <Action x={30} y={381} width={550} height={44} background="#14533f" color="#ffffff" href="/dashboard/user/menu">
             Sign in
           </Action>
@@ -74,45 +64,23 @@ export default function Page() {
           <Text y={52} size={14} line={20} color="#66786d">
             Sign in to manage purchases and listings.
           </Text>
-          <Box y={90} width={358} height={72}>
-            <Text size={13} line={19} weight={600} color="#182923">
-              Email
-            </Text>
-            <Box y={26} width={358} height={46} background="#ffffff" radius={8} border="#dfe7de">
-              <Field
-                x={13}
-                y={1}
-                width={334}
-                height={44}
-                label="Email"
-                placeholder="you@example.com"
-                size={14}
-                color="#182923"
-                type="email"
-              />
-            </Box>
-          </Box>
-          <Box y={180} width={358} height={72}>
-            <Text size={13} line={19} weight={600} color="#182923">
-              Password
-            </Text>
-            <Box y={26} width={358} height={46} background="#ffffff" radius={8} border="#dfe7de">
-              <Field
-                x={13}
-                y={1}
-                width={334}
-                height={44}
-                label="Password"
-                placeholder="Enter your password"
-                size={14}
-                color="#66786d"
-                type="password"
-              />
-            </Box>
-          </Box>
-          <Text y={270} size={14} line={20} color="#66786d">
-            □  Keep me signed in
-          </Text>
+          <LabeledField id="field-3" y={90} width={358} label="Email" placeholder="you@example.com" type="email" dark />
+          <LabeledField
+            id="field-4"
+            y={180}
+            width={358}
+            label="Password"
+            placeholder="Enter your password"
+            type="password"
+          />
+          <Label
+            className="option"
+            style={{ left: 0, top: 270, color: "#66786d", fontSize: 14, lineHeight: "20px", fontWeight: 400 }}
+          >
+            <Checkbox className="sr-only" />
+            <span className="unchecked">{"□  Keep me signed in"}</span>
+            <span className="checked">{"☑  Keep me signed in"}</span>
+          </Label>
           <Action y={308} width={358} height={44} background="#14533f" color="#ffffff" href="/dashboard/user/orders">
             Sign in
           </Action>

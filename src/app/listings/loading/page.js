@@ -1,3 +1,5 @@
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Screen, Box, Text } from "@/components/market";
 import { Navbar13 } from "@/components/sections";
 export default function Page() {
@@ -15,37 +17,37 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={94} width={1312} height={430}>
-            <Box y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
-              <Box x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
+            <Box as={Card} y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Skeleton} x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
+              <Box as={Skeleton} x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
             </Box>
-            <Box x={334} y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
-              <Box x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
+            <Box as={Card} x={334} y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Skeleton} x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
+              <Box as={Skeleton} x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
             </Box>
-            <Box x={668} y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
-              <Box x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
+            <Box as={Card} x={668} y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Skeleton} x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
+              <Box as={Skeleton} x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
             </Box>
-            <Box x={1002} y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
-              <Box x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
-              <Box x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
-              <Box x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
+            <Box as={Card} x={1002} y={8} width={310} height={414} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Skeleton} x={13} y={13} width={284} height={196} background="#dfe7de" radius={10}></Box>
+              <Box as={Skeleton} x={13} y={221} width={230} height={18} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={251} width={270} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={276} width={122} height={25} background="#dfe7de" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
+              <Box as={Skeleton} x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
             </Box>
           </Box>
         </Box>

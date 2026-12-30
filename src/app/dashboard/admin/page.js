@@ -1,3 +1,8 @@
+import { DashboardTable } from "@/components/dashboard-table";
+
+import { Card } from "@/components/ui/card";
+
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Screen, Box, Text } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
@@ -7,19 +12,21 @@ export default function Page() {
         <Sidebar role="ADMIN" active="Overview" height={1567} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Admin  /  Overview
+            {"Admin  /  Overview"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={106} height={42} href="/dashboard/admin/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
-                A
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
+                  A
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Admin  ▾
+              {"Admin  ▾"}
             </Text>
           </Box>
         </Box>
@@ -33,7 +40,7 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={86} width={1120} height={130}>
-            <Box width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Total users
               </Text>
@@ -44,7 +51,7 @@ export default function Page() {
                 Registered accounts
               </Text>
             </Box>
-            <Box x={227.2} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={227.2} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Total sellers
               </Text>
@@ -55,7 +62,7 @@ export default function Page() {
                 24 pending
               </Text>
             </Box>
-            <Box x={454.4} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={454.4} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Total listings
               </Text>
@@ -66,7 +73,7 @@ export default function Page() {
                 78 pending
               </Text>
             </Box>
-            <Box x={681.6} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={681.6} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Total orders
               </Text>
@@ -77,7 +84,7 @@ export default function Page() {
                 All statuses
               </Text>
             </Box>
-            <Box x={908.8} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={908.8} width={211.2} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Total revenue
               </Text>
@@ -90,7 +97,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={236} width={1120} height={288}>
-            <Box width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Monthly orders
               </Text>
@@ -124,7 +131,7 @@ export default function Page() {
                 </Text>
               </Box>
             </Box>
-            <Box x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Listings by status
               </Text>
@@ -164,7 +171,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={544} width={1120} height={288}>
-            <Box width={542} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={542} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Monthly revenue
               </Text>
@@ -198,7 +205,7 @@ export default function Page() {
                 </Text>
               </Box>
             </Box>
-            <Box x={558} width={562} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={558} width={562} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Popular categories
               </Text>
@@ -229,90 +236,37 @@ export default function Page() {
               </Box>
             </Box>
           </Box>
-          <Box y={852} width={1120} height={263} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={852} width={1120} height={263} background="#ffffff" radius={12} border="#dfe7de">
             <Box x={21} y={21} width={1080} height={29}>
               <Text size={20} line={29} weight={700} color="#182923">
                 Pending approvals
               </Text>
             </Box>
-            <Box x={21} y={64} width={1080} height={42} background="#eef3ec" radius={8}>
-              <Text x={8} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Type
-              </Text>
-              <Text x={168} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Name / listing
-              </Text>
-              <Text x={538} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Submitted
-              </Text>
-              <Text x={708} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Status
-              </Text>
-              <Text x={888} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Action
-              </Text>
-            </Box>
-            <Box x={21} y={120} width={1080} height={54} radius={4}>
-              <Box x={8} y={17.5} width={160} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Seller
-                </Text>
-              </Box>
-              <Box x={168} y={17.5} width={370} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  {"Ayesha's Preloved Finds"}
-                </Text>
-              </Box>
-              <Box x={538} y={17.5} width={170} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  26 Dec
-                </Text>
-              </Box>
-              <Box x={708} y={12.5} width={180} height={29}>
-                <Box width={67} height={29} background="#fff0c9" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#9b6107">
-                    Pending
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={888} y={17.5} width={184} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f" href="/dashboard/admin/sellers/review">
-                  Review
-                </Text>
-              </Box>
-            </Box>
-            <Box x={21} y={188} width={1080} height={54} background="#f6f8f4" radius={4}>
-              <Box x={8} y={17.5} width={160} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Listing
-                </Text>
-              </Box>
-              <Box x={168} y={17.5} width={370} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Mirrorless camera
-                </Text>
-              </Box>
-              <Box x={538} y={17.5} width={170} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  26 Dec
-                </Text>
-              </Box>
-              <Box x={708} y={12.5} width={180} height={29}>
-                <Box width={67} height={29} background="#fff0c9" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#9b6107">
-                    Pending
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={888} y={17.5} width={184} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f" href="/dashboard/admin/listings/review">
-                  Review
-                </Text>
-              </Box>
-            </Box>
+            <DashboardTable
+              title="Pending approvals"
+              top={64}
+              columns={["Type", "Name / listing", "Submitted", "Status", "Action"]}
+              widths={[160, 370, 170, 180, 200]}
+              rows={[
+                [
+                  "Seller",
+                  "Ayesha's Preloved Finds",
+                  "26 Dec",
+                  { status: "Pending", tone: "yellow", width: 67 },
+                  { action: "Review", href: "/dashboard/admin/sellers/review" },
+                ],
+                [
+                  "Listing",
+                  "Mirrorless camera",
+                  "26 Dec",
+                  { status: "Pending", tone: "yellow", width: 67 },
+                  { action: "Review", href: "/dashboard/admin/listings/review" },
+                ],
+              ]}
+            />
           </Box>
           <Box y={1135} width={1120} height={288}>
-            <Box width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Seller application approvals
               </Text>
@@ -346,7 +300,7 @@ export default function Page() {
                 </Text>
               </Box>
             </Box>
-            <Box x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Application status
               </Text>

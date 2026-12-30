@@ -1,3 +1,5 @@
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Screen, Box, Text, Action, Photo } from "@/components/market";
 import { Navbar, PhoneCard, LaptopCard, ChairCard, CameraCard, FooterLinks, MobileNavigation } from "@/components/sections";
 export default function Page() {
@@ -8,11 +10,12 @@ export default function Page() {
         <Box x={64} y={144} width={1312} height={2378}>
           <Box width={1312} height={480} background="#102d25" radius={20} clip>
             <Box width={642} height={480}>
-              <Box x={42} y={64} width={197} height={29} background="#ddefc5" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#102d25">
-                  SHOP SMARTER. LIVE LIGHTER.
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 42, top: 64, width: 197, background: "#ddefc5", color: "#102d25" }}
+              >
+                SHOP SMARTER. LIVE LIGHTER.
+              </Badge>
               <Text x={42} y={111} size={56} line={65} weight={800} heading color="#ffffff">
                 {"A second life for\ngreat things."}
               </Text>
@@ -30,7 +33,7 @@ export default function Page() {
                 </Action>
               </Box>
               <Text x={42} y={397} size={13} line={19} weight={500} color="#ddefc5">
-                Verified sellers  •  Secure checkout  •  Community reviews
+                {"Verified sellers  •  Secure checkout  •  Community reviews"}
               </Text>
             </Box>
             <Box x={642} width={670} height={480} clip>
@@ -51,7 +54,7 @@ export default function Page() {
             </Action>
           </Box>
           <Box y={600} width={1312} height={205}>
-            <Box width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/products.png" alt="Product image · iPhone 13 · 128GB" />
@@ -67,7 +70,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={221} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={221} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-350} y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/products.png" alt="Product image · Accent lounge chair" />
@@ -83,7 +86,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={442} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={442} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-175} y={-221.16} width={525} height={352.22} clip>
                   <Photo src="/products.png" alt="Product image · City commuter bicycle" />
@@ -99,7 +102,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={663} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={663} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/more-products.png" alt="Photo atlas" />
@@ -115,7 +118,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={884} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={884} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-175} y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/more-products.png" alt="Photo atlas" />
@@ -131,7 +134,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={1105} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={1105} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={15} y={15} width={175} height={86} radius={8} clip>
                 <Box x={-350} y={-45.05} width={525} height={352.22} clip>
                   <Photo src="/more-products.png" alt="Photo atlas" />
@@ -177,7 +180,7 @@ export default function Page() {
               </Text>
             </Box>
             <Box x={28} y={114} width={1256} height={140}>
-              <Box width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Card} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                   Create an account
                 </Text>
@@ -185,7 +188,7 @@ export default function Page() {
                   Choose to buy or sell.
                 </Text>
               </Box>
-              <Box x={318} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Card} x={318} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                   Find or list a product
                 </Text>
@@ -193,7 +196,7 @@ export default function Page() {
                   Browse nearby or publish your item.
                 </Text>
               </Box>
-              <Box x={636} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Card} x={636} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                   Pay securely
                 </Text>
@@ -201,7 +204,7 @@ export default function Page() {
                   Complete a protected checkout.
                 </Text>
               </Box>
-              <Box x={954} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Card} x={954} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                   Receive & review
                 </Text>
@@ -222,7 +225,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={1798} width={1312} height={140}>
-            <Box width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 Verified sellers
               </Text>
@@ -230,7 +233,7 @@ export default function Page() {
                 Checked before they sell.
               </Text>
             </Box>
-            <Box x={264} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={264} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 Moderated listings
               </Text>
@@ -238,7 +241,7 @@ export default function Page() {
                 Reviewed by our team.
               </Text>
             </Box>
-            <Box x={528} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={528} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 Secure payments
               </Text>
@@ -246,7 +249,7 @@ export default function Page() {
                 Pay through a gateway.
               </Text>
             </Box>
-            <Box x={792} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={792} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 Community reviews
               </Text>
@@ -254,7 +257,16 @@ export default function Page() {
                 Real buyer experiences.
               </Text>
             </Box>
-            <Box x={1056} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de" href="/assistant">
+            <Box
+              as={Card}
+              x={1056}
+              width={252}
+              height={140}
+              background="#ffffff"
+              radius={12}
+              border="#dfe7de"
+              href="/assistant"
+            >
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
                 AI shopping assistant
               </Text>
@@ -275,7 +287,7 @@ export default function Page() {
               </Box>
             </Box>
             <Box y={78} width={1312} height={142}>
-              <Box width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Card} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={15} line={22} weight={700} color="#14533f">
                   ★★★★★
                 </Text>
@@ -286,7 +298,7 @@ export default function Page() {
                   Ayesha R. · Buyer
                 </Text>
               </Box>
-              <Box x={444} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Card} x={444} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={15} line={22} weight={700} color="#14533f">
                   ★★★★★
                 </Text>
@@ -297,7 +309,7 @@ export default function Page() {
                   Tanvir H. · Seller
                 </Text>
               </Box>
-              <Box x={888} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
+              <Box as={Card} x={888} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={15} line={22} weight={700} color="#14533f">
                   ★★★★★
                 </Text>
@@ -327,7 +339,7 @@ export default function Page() {
         <Box y={2564} width={1440} height={318} background="#102d25">
           <FooterLinks x={64} y={42} />
           <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            © 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram
+            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
           </Text>
         </Box>
       </Screen>
@@ -355,7 +367,7 @@ export default function Page() {
             Shop by category
           </Text>
           <Box y={573} width={358} height={60}>
-            <Box width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
                 Electronics
               </Text>
@@ -363,7 +375,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
                 Furniture
               </Text>
@@ -373,7 +385,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={651} width={358} height={60}>
-            <Box width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
                 Vehicles
               </Text>
@@ -381,7 +393,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
                 Books
               </Text>
@@ -391,7 +403,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={729} width={358} height={60}>
-            <Box width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
                 Fashion
               </Text>
@@ -399,7 +411,7 @@ export default function Page() {
                 Explore →
               </Text>
             </Box>
-            <Box x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
                 Appliances
               </Text>
@@ -412,17 +424,26 @@ export default function Page() {
             Featured finds
           </Text>
           <Box y={864} width={358} height={304}>
-            <Box width={173} height={304} background="#ffffff" radius={12} border="#dfe7de" href="/listings/iphone-13">
+            <Box
+              as={Card}
+              width={173}
+              height={304}
+              background="#ffffff"
+              radius={12}
+              border="#dfe7de"
+              href="/listings/iphone-13"
+            >
               <Box x={9} y={9} width={157} height={118} radius={8} clip>
                 <Box y={-20} width={471} height={315.99} clip>
                   <Photo src="/products.png" alt="Product image · iPhone 13 · 128GB" />
                 </Box>
               </Box>
-              <Box x={9} y={133} width={70} height={29} background="#e8f1e8" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                  Like new
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 9, top: 133, width: 70, background: "#e8f1e8", color: "#14533f" }}
+              >
+                Like new
+              </Badge>
               <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
                 iPhone 13 · 128GB
               </Text>
@@ -438,17 +459,18 @@ export default function Page() {
                 </span>
               </Box>
             </Box>
-            <Box x={185} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={185} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={9} y={9} width={157} height={118} radius={8} clip>
                 <Box x={-157} y={-20} width={471} height={315.99} clip>
                   <Photo src="/products.png" alt="Product image · MacBook Air M1" />
                 </Box>
               </Box>
-              <Box x={9} y={133} width={50} height={29} background="#e8f1e8" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                  Used
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 9, top: 133, width: 50, background: "#e8f1e8", color: "#14533f" }}
+              >
+                Used
+              </Badge>
               <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
                 MacBook Air M1
               </Text>
@@ -464,17 +486,18 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={1186} width={358} height={304}>
-            <Box width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={9} y={9} width={157} height={118} radius={8} clip>
                 <Box x={-314} y={-20} width={471} height={315.99} clip>
                   <Photo src="/products.png" alt="Product image · Accent lounge chair" />
                 </Box>
               </Box>
-              <Box x={9} y={133} width={70} height={29} background="#e8f1e8" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                  Like new
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 9, top: 133, width: 70, background: "#e8f1e8", color: "#14533f" }}
+              >
+                Like new
+              </Badge>
               <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
                 Accent lounge chair
               </Text>
@@ -488,17 +511,18 @@ export default function Page() {
                 Details
               </Action>
             </Box>
-            <Box x={185} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={185} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={9} y={9} width={157} height={118} radius={8} clip>
                 <Box y={-177.99} width={471} height={315.99} clip>
                   <Photo src="/products.png" alt="Product image · Mirrorless camera" />
                 </Box>
               </Box>
-              <Box x={9} y={133} width={50} height={29} background="#e8f1e8" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                  Used
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 9, top: 133, width: 50, background: "#e8f1e8", color: "#14533f" }}
+              >
+                Used
+              </Badge>
               <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
                 Mirrorless camera
               </Text>
@@ -516,7 +540,7 @@ export default function Page() {
           <Text y={1508} size={27} line={39} weight={700} color="#102d25">
             How it works
           </Text>
-          <Box y={1565} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={1565} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={13} y={13} size={16} line={23} weight={700} color="#14533f">
               Create an account
             </Text>
@@ -524,7 +548,7 @@ export default function Page() {
               Choose to buy or sell.
             </Text>
           </Box>
-          <Box y={1656} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={1656} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={13} y={13} size={16} line={23} weight={700} color="#14533f">
               Find or list a product
             </Text>
@@ -532,7 +556,7 @@ export default function Page() {
               Browse or submit a listing.
             </Text>
           </Box>
-          <Box y={1747} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={1747} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={13} y={13} size={16} line={23} weight={700} color="#14533f">
               Pay securely
             </Text>
@@ -540,7 +564,7 @@ export default function Page() {
               Complete a secure transaction.
             </Text>
           </Box>
-          <Box y={1838} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={1838} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={13} y={13} size={16} line={23} weight={700} color="#14533f">
               Receive and review
             </Text>

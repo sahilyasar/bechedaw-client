@@ -1,3 +1,9 @@
+import { DashboardTable } from "@/components/dashboard-table";
+
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { InputGroup } from "@/components/ui/input-group";
 import { Screen, Box, Text, Action, Field } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
@@ -7,19 +13,21 @@ export default function Page() {
         <Sidebar role="ADMIN" active="Manage Sellers" height={1050} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Admin  /  Manage Sellers
+            {"Admin  /  Manage Sellers"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={106} height={42} href="/dashboard/admin/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
-                A
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
+                  A
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Admin  ▾
+              {"Admin  ▾"}
             </Text>
           </Box>
         </Box>
@@ -33,7 +41,7 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={86} width={1120} height={48}>
-            <Box y={1} width={538} height={46} background="#ffffff" radius={8} border="#dfe7de">
+            <Box as={InputGroup} y={1} width={538} height={46} background="#ffffff" radius={8} border="#dfe7de">
               <Field
                 x={13}
                 y={13}
@@ -49,168 +57,52 @@ export default function Page() {
               Seller status ▾
             </Action>
           </Box>
-          <Box y={154} width={1120} height={399} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={154} width={1120} height={399} background="#ffffff" radius={12} border="#dfe7de">
             <Box x={21} y={21} width={1080} height={29}>
               <Text size={20} line={29} weight={700} color="#182923">
                 Seller accounts
               </Text>
             </Box>
-            <Box x={21} y={64} width={1080} height={42} background="#eef3ec" radius={8}>
-              <Text x={8} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Seller
-              </Text>
-              <Text x={190} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Business
-              </Text>
-              <Text x={444} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Sales
-              </Text>
-              <Text x={529} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Seller status
-              </Text>
-              <Text x={684} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Joined
-              </Text>
-              <Text x={809} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Action
-              </Text>
-            </Box>
-            <Box x={21} y={120} width={1080} height={54} radius={4}>
-              <Box x={8} y={17.5} width={182} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Tanvir Hasan
-                </Text>
-              </Box>
-              <Box x={190} y={17.5} width={254} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  {"Tanvir's Secondhand"}
-                </Text>
-              </Box>
-              <Box x={444} y={17.5} width={85} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  8
-                </Text>
-              </Box>
-              <Box x={529} y={12.5} width={155} height={29}>
-                <Box width={77} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Approved
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={684} y={17.5} width={125} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  12 Dec
-                </Text>
-              </Box>
-              <Box x={809} y={17.5} width={263} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f">
-                  View · Suspend
-                </Text>
-              </Box>
-            </Box>
-            <Box x={21} y={188} width={1080} height={54} background="#f6f8f4" radius={4}>
-              <Box x={8} y={17.5} width={182} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Ayesha Rahman
-                </Text>
-              </Box>
-              <Box x={190} y={17.5} width={254} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  {"Ayesha's Preloved Finds"}
-                </Text>
-              </Box>
-              <Box x={444} y={17.5} width={85} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  0
-                </Text>
-              </Box>
-              <Box x={529} y={12.5} width={155} height={29}>
-                <Box width={67} height={29} background="#fff0c9" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#9b6107">
-                    Pending
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={684} y={17.5} width={125} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  26 Dec
-                </Text>
-              </Box>
-              <Box x={809} y={17.5} width={263} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f" href="/dashboard/admin/sellers/review">
-                  Review
-                </Text>
-              </Box>
-            </Box>
-            <Box x={21} y={256} width={1080} height={54} radius={4}>
-              <Box x={8} y={17.5} width={182} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Nabila S.
-                </Text>
-              </Box>
-              <Box x={190} y={17.5} width={254} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Nabila Home Finds
-                </Text>
-              </Box>
-              <Box x={444} y={17.5} width={85} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  4
-                </Text>
-              </Box>
-              <Box x={529} y={12.5} width={155} height={29}>
-                <Box width={77} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Approved
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={684} y={17.5} width={125} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  15 Dec
-                </Text>
-              </Box>
-              <Box x={809} y={17.5} width={263} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f">
-                  View
-                </Text>
-              </Box>
-            </Box>
-            <Box x={21} y={324} width={1080} height={54} background="#f6f8f4" radius={4}>
-              <Box x={8} y={17.5} width={182} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Sami H.
-                </Text>
-              </Box>
-              <Box x={190} y={17.5} width={254} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Sami Gadget Shop
-                </Text>
-              </Box>
-              <Box x={444} y={17.5} width={85} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  0
-                </Text>
-              </Box>
-              <Box x={529} y={12.5} width={155} height={29}>
-                <Box width={72} height={29} background="#fce8e7" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#b73839">
-                    Rejected
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={684} y={17.5} width={125} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  19 Dec
-                </Text>
-              </Box>
-              <Box x={809} y={17.5} width={263} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f">
-                  View
-                </Text>
-              </Box>
-            </Box>
+            <DashboardTable
+              title="Seller accounts"
+              top={64}
+              columns={["Seller", "Business", "Sales", "Seller status", "Joined", "Action"]}
+              widths={[182, 254, 85, 155, 125, 279]}
+              rows={[
+                [
+                  "Tanvir Hasan",
+                  "Tanvir's Secondhand",
+                  "8",
+                  { status: "Approved", tone: "green", width: 77 },
+                  "12 Dec",
+                  { action: "View · Suspend" },
+                ],
+                [
+                  "Ayesha Rahman",
+                  "Ayesha's Preloved Finds",
+                  "0",
+                  { status: "Pending", tone: "yellow", width: 67 },
+                  "26 Dec",
+                  { action: "Review", href: "/dashboard/admin/sellers/review" },
+                ],
+                [
+                  "Nabila S.",
+                  "Nabila Home Finds",
+                  "4",
+                  { status: "Approved", tone: "green", width: 77 },
+                  "15 Dec",
+                  { action: "View" },
+                ],
+                [
+                  "Sami H.",
+                  "Sami Gadget Shop",
+                  "0",
+                  { status: "Rejected", tone: "red", width: 72 },
+                  "19 Dec",
+                  { action: "View" },
+                ],
+              ]}
+            />
           </Box>
         </Box>
       </Screen>
@@ -229,15 +121,13 @@ export default function Page() {
           </Action>
         </Box>
         <Box x={16} y={92} width={358} height={656}>
-          <Box width={58} height={29} background="#e8f1e8" radius={6}>
-            <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-              Admin
-            </Text>
-          </Box>
+          <Badge className="status absolute" style={{ left: 0, top: 0, width: 58, background: "#e8f1e8", color: "#14533f" }}>
+            Admin
+          </Badge>
           <Text y={36} size={27} line={39} weight={700} color="#102d25">
             Manage sellers
           </Text>
-          <Box y={82} width={358} height={92} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={82} width={358} height={92} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={15} y={15} size={14} line={20} color="#66786d">
               Total sellers
             </Text>
@@ -245,7 +135,7 @@ export default function Page() {
               182
             </Text>
           </Box>
-          <Box y={181} width={358} height={92} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={181} width={358} height={92} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={15} y={15} size={14} line={20} color="#66786d">
               Pending applications
             </Text>
@@ -256,34 +146,36 @@ export default function Page() {
           <Text y={280} size={21} line={30} weight={700} color="#182923">
             Recent activity
           </Text>
-          <Box y={317} width={358} height={166} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={317} width={358} height={166} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={15} y={15} size={16} line={23} weight={700} color="#182923">
               {"Ayesha's Preloved Finds"}
             </Text>
             <Text x={15} y={45} size={13} line={19} color="#66786d">
               Submitted 26 Dec 2026
             </Text>
-            <Box x={15} y={71} width={67} height={29} background="#fff0c9" radius={6}>
-              <Text x={10} y={6} size={12} line={17} weight={600} color="#9b6107">
-                Pending
-              </Text>
-            </Box>
+            <Badge
+              className="status absolute"
+              style={{ left: 15, top: 71, width: 67, background: "#fff0c9", color: "#9b6107" }}
+            >
+              Pending
+            </Badge>
             <Action x={15} y={107} width={330} height={44} background="#dfe7de" color="#14533f">
               View details
             </Action>
           </Box>
-          <Box y={490} width={358} height={166} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={490} width={358} height={166} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={15} y={15} size={16} line={23} weight={700} color="#182923">
               {"Tanvir's Secondhand"}
             </Text>
             <Text x={15} y={45} size={13} line={19} color="#66786d">
               8 sales
             </Text>
-            <Box x={15} y={71} width={77} height={29} background="#e8f1e8" radius={6}>
-              <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                Approved
-              </Text>
-            </Box>
+            <Badge
+              className="status absolute"
+              style={{ left: 15, top: 71, width: 77, background: "#e8f1e8", color: "#14533f" }}
+            >
+              Approved
+            </Badge>
             <Action x={15} y={107} width={330} height={44} background="#dfe7de" color="#14533f">
               View details
             </Action>

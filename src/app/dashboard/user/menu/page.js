@@ -1,3 +1,6 @@
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { Screen, Box, Text, Action, Photo } from "@/components/market";
 import { Navbar11 } from "@/components/sections";
 export default function Page() {
@@ -23,16 +26,17 @@ export default function Page() {
             </Box>
           </Box>
         </Box>
-        <Box x={1096} y={102} width={280} height={309} background="#ffffff" radius={12} border="#dfe7de">
+        <Box as={Card} x={1096} y={102} width={280} height={309} background="#ffffff" radius={12} border="#dfe7de">
           <Text x={17} y={17} size={17} line={25} weight={700} color="#182923">
             Sawda Yasar
           </Text>
-          <Box x={17} y={52} width={54} height={29} background="#e8f1e8" radius={6}>
-            <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-              Buyer
-            </Text>
-          </Box>
-          <Box x={17} y={91} width={248} height={1} background="#dfe7de"></Box>
+          <Badge
+            className="status absolute"
+            style={{ left: 17, top: 52, width: 54, background: "#e8f1e8", color: "#14533f" }}
+          >
+            Buyer
+          </Badge>
+          <Box as={Separator} x={17} y={91} width={248} height={1} background="#dfe7de"></Box>
           <Box x={17} y={102} width={248} height={40} background="#e8f1e8" radius={6} href="/dashboard/user">
             <Text x={8} y={10} size={14} line={20} weight={500} color="#182923">
               Dashboard

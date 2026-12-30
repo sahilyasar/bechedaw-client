@@ -1,4 +1,5 @@
-import { Screen, Box, Text, Action, Field } from "@/components/market";
+import { Card } from "@/components/ui/card";
+import { LabeledField, Screen, Box, Text, Action } from "@/components/market";
 import { Navbar7, FooterLinks7 } from "@/components/sections";
 export default function Page() {
   return (
@@ -15,34 +16,24 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={94} width={1312} height={531}>
-            <Box width={808} height={531} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={25} y={25} width={760} height={72}>
-                <Text size={13} line={19} weight={600} color="#182923">
-                  Business name
-                </Text>
-                <Box y={26} width={760} height={46} background="#ffffff" radius={8} border="#dfe7de">
-                  <Field
-                    x={13}
-                    y={1}
-                    width={736}
-                    height={44}
-                    label="Business name"
-                    placeholder="Enter your business name"
-                    size={14}
-                    color="#66786d"
-                  />
-                </Box>
-              </Box>
-              <Box x={25} y={115} width={760} height={146}>
-                <Text size={13} line={19} weight={600} color="#182923">
-                  Business description
-                </Text>
-                <Box y={26} width={760} height={120} background="#ffffff" radius={8} border="#dfe7de">
-                  <Text x={13} y={13} size={14} line={20} color="#66786d">
-                    Tell us what you plan to sell
-                  </Text>
-                </Box>
-              </Box>
+            <Box as={Card} width={808} height={531} background="#ffffff" radius={12} border="#dfe7de">
+              <LabeledField
+                id="field-1"
+                x={25}
+                y={25}
+                width={760}
+                label="Business name"
+                placeholder="Enter your business name"
+              />
+              <LabeledField
+                id="field-2"
+                x={25}
+                y={115}
+                width={760}
+                label="Business description"
+                placeholder="Tell us what you plan to sell"
+                multilineHeight={120}
+              />
               <Box x={25} y={279} width={760} height={128} background="#f6f8f4" radius={10} border="#dfe7de">
                 <Text x={19} y={19} size={16} line={23} weight={700} color="#182923">
                   NID or verification document
@@ -69,7 +60,7 @@ export default function Page() {
                 Submit seller application
               </Action>
             </Box>
-            <Box x={832} width={480} height={328} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={832} width={480} height={328} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={25} y={25} size={24} line={35} weight={700} color="#102d25">
                 Get approved to sell
               </Text>
@@ -97,7 +88,7 @@ export default function Page() {
         <Box y={817} width={1440} height={318} background="#102d25">
           <FooterLinks7 x={64} y={42} />
           <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            © 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram
+            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
           </Text>
         </Box>
       </Screen>

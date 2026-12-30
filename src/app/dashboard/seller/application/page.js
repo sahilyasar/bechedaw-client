@@ -1,3 +1,6 @@
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Screen, Box, Text, Action } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
@@ -7,19 +10,21 @@ export default function Page() {
         <Sidebar role="SELLER" active="Overview" height={1050} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Seller  /  Overview
+            {"Seller  /  Overview"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={149} height={42} href="/dashboard/seller/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={9.5} y={9} size={14} line={20} weight={700} color="#14533f">
-                TH
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={9.5} y={9} size={14} line={20} weight={700} color="#14533f">
+                  TH
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Tanvir Hasan  ▾
+              {"Tanvir Hasan  ▾"}
             </Text>
           </Box>
         </Box>
@@ -32,12 +37,13 @@ export default function Page() {
               Your account may browse and buy, but listing tools are locked.
             </Text>
           </Box>
-          <Box y={86} width={1120} height={307} background="#ffffff" radius={12} border="#dfe7de">
-            <Box x={29} y={29} width={67} height={29} background="#fff0c9" radius={6}>
-              <Text x={10} y={6} size={12} line={17} weight={600} color="#9b6107">
-                Pending
-              </Text>
-            </Box>
+          <Box as={Card} y={86} width={1120} height={307} background="#ffffff" radius={12} border="#dfe7de">
+            <Badge
+              className="status absolute"
+              style={{ left: 29, top: 29, width: 67, background: "#fff0c9", color: "#9b6107" }}
+            >
+              Pending
+            </Badge>
             <Text x={29} y={76} size={32} line={37} weight={700} heading color="#102d25">
               Your seller account is under review
             </Text>

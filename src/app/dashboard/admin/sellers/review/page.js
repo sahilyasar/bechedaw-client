@@ -1,4 +1,8 @@
-import { Screen, Box, Text, Action } from "@/components/market";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
+import { LabeledField, Screen, Box, Text, Action } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
   return (
@@ -7,19 +11,21 @@ export default function Page() {
         <Sidebar role="ADMIN" active="Manage Sellers" height={1050} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Admin  /  Manage Sellers
+            {"Admin  /  Manage Sellers"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={106} height={42} href="/dashboard/admin/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
-                A
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
+                  A
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Admin  ▾
+              {"Admin  ▾"}
             </Text>
           </Box>
         </Box>
@@ -33,12 +39,13 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={86} width={1120} height={420}>
-            <Box width={662} height={420} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={25} y={25} width={67} height={29} background="#fff0c9" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#9b6107">
-                  Pending
-                </Text>
-              </Box>
+            <Box as={Card} width={662} height={420} background="#ffffff" radius={12} border="#dfe7de">
+              <Badge
+                className="status absolute"
+                style={{ left: 25, top: 25, width: 67, background: "#fff0c9", color: "#9b6107" }}
+              >
+                Pending
+              </Badge>
               <Text x={25} y={70} size={26} line={38} weight={700} color="#182923">
                 Ayesha Rahman
               </Text>
@@ -54,7 +61,7 @@ export default function Page() {
               <Text x={25} y={237} size={16} line={23} color="#182923">
                 I plan to sell carefully maintained furniture, books and electronics.
               </Text>
-              <Box x={25} y={276} width={614} height={1} background="#dfe7de"></Box>
+              <Box as={Separator} x={25} y={276} width={614} height={1} background="#dfe7de"></Box>
               <Text x={25} y={293} size={18} line={26} weight={700} color="#182923">
                 Verification document
               </Text>
@@ -67,20 +74,19 @@ export default function Page() {
                 </Action>
               </Box>
             </Box>
-            <Box x={680} width={440} height={399} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={680} width={440} height={399} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={25} y={25} size={22} line={32} weight={700} color="#182923">
                 Decision
               </Text>
-              <Box x={25} y={71} width={392} height={154}>
-                <Text size={13} line={19} weight={600} color="#182923">
-                  Review note (optional)
-                </Text>
-                <Box y={26} width={392} height={128} background="#ffffff" radius={8} border="#dfe7de">
-                  <Text x={13} y={13} size={14} line={20} color="#66786d">
-                    Add an internal note or rejection reason.
-                  </Text>
-                </Box>
-              </Box>
+              <LabeledField
+                id="field-1"
+                x={25}
+                y={71}
+                width={392}
+                label="Review note (optional)"
+                placeholder="Add an internal note or rejection reason."
+                multilineHeight={128}
+              />
               <Action
                 x={25}
                 y={239}

@@ -1,3 +1,6 @@
+import { Field as FormField, FieldLabel } from "@/components/ui/field";
+import { InputGroup } from "@/components/ui/input-group";
+import { Textarea } from "@/components/ui/textarea";
 import Link from "next/link";
 import Image from "next/image";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -11,7 +14,19 @@ export function Screen({ width, height, background, children }) {
   );
 }
 
-export function Box({ x = 0, y = 0, width, height, background, radius, border, clip, href, children }) {
+export function Box({
+  as: Component = "div",
+  x = 0,
+  y = 0,
+  width,
+  height,
+  background,
+  radius,
+  border,
+  clip,
+  href,
+  children,
+}) {
   const style = {
     left: x,
     top: y,
@@ -22,17 +37,13 @@ export function Box({ x = 0, y = 0, width, height, background, radius, border, c
     overflow: clip ? "hidden" : undefined,
     boxShadow: border && "inset 0 0 0 1px " + border,
   };
-  if (href)
-    return (
-      <Link className="panel" href={href} style={style}>
-        {children}
-      </Link>
-    );
-  return (
-    <div className="panel" style={style}>
+  const panel = (
+    <Component className="panel" style={style}>
       {children}
-    </div>
+    </Component>
   );
+  if (href) return <Link href={href}>{panel}</Link>;
+  return panel;
 }
 
 export function Text({ x = 0, y = 0, size, weight, color, heading, line, href, children }) {
@@ -79,12 +90,49 @@ export function Action({ x = 0, y = 0, width, height, background, color, href, c
   );
 }
 
-export function Field({ x = 0, y = 0, width, height, label, placeholder, type = "text", color, size }) {
+export function Field({ id, x = 0, y = 0, width, height, label, placeholder, type = "text", color, size }) {
   const style = { left: x, top: y, width, height, color, fontSize: size };
-  if (height > 80) return <textarea aria-label={label} placeholder={placeholder} style={style} className="entry" />;
-  return <Input aria-label={label} type={type} placeholder={placeholder} className="entry" style={style} />;
+
+  return <Input id={id} aria-label={label} type={type} placeholder={placeholder} className="entry" style={style} />;
 }
 
 export function Photo({ src, alt }) {
   return <Image src={src} alt={alt} fill unoptimized className="object-cover" />;
+}
+
+export function LabeledField({ id, x, y, width, label, placeholder, type, dark, invalid, multilineHeight }) {
+  const height = multilineHeight || 46;
+  return (
+    <Box as={FormField} x={x} y={y} width={width} height={height + 26}>
+      <FieldLabel htmlFor={id} className="field-label">
+        {label}
+      </FieldLabel>
+      <Box
+        as={InputGroup}
+        y={26}
+        width={width}
+        height={height}
+        background="#ffffff"
+        radius={8}
+        border={invalid ? "#b73839" : "#dfe7de"}
+      >
+        {multilineHeight ? (
+          <Textarea id={id} className="message-input" placeholder={placeholder} />
+        ) : (
+          <Field
+            id={id}
+            x={13}
+            y={1}
+            width={width - 24}
+            height={44}
+            label={label}
+            placeholder={placeholder}
+            type={type}
+            size={14}
+            color={dark ? "#182923" : "#66786d"}
+          />
+        )}
+      </Box>
+    </Box>
+  );
 }

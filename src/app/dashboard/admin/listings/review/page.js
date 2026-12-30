@@ -1,4 +1,7 @@
-import { Screen, Box, Text, Action, Photo } from "@/components/market";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { LabeledField, Screen, Box, Text, Action, Photo } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
   return (
@@ -7,19 +10,21 @@ export default function Page() {
         <Sidebar role="ADMIN" active="Manage Listings" height={1050} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Admin  /  Manage Listings
+            {"Admin  /  Manage Listings"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={106} height={42} href="/dashboard/admin/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
-                A
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={14} y={9} size={14} line={20} weight={700} color="#14533f">
+                  A
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Admin  ▾
+              {"Admin  ▾"}
             </Text>
           </Box>
         </Box>
@@ -33,17 +38,18 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={86} width={1120} height={528}>
-            <Box width={662} height={528} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={662} height={528} background="#ffffff" radius={12} border="#dfe7de">
               <Box x={25} y={25} width={614} height={300} radius={8} clip>
                 <Box y={-776.83} width={1842} height={1235.77} clip>
                   <Photo src="/products.png" alt="Product image · Mirrorless camera" />
                 </Box>
               </Box>
-              <Box x={25} y={341} width={67} height={29} background="#fff0c9" radius={6}>
-                <Text x={10} y={6} size={12} line={17} weight={600} color="#9b6107">
-                  Pending
-                </Text>
-              </Box>
+              <Badge
+                className="status absolute"
+                style={{ left: 25, top: 341, width: 67, background: "#fff0c9", color: "#9b6107" }}
+              >
+                Pending
+              </Badge>
               <Text x={25} y={386} size={30} line={35} weight={700} heading color="#182923">
                 Mirrorless camera
               </Text>
@@ -54,20 +60,19 @@ export default function Page() {
                 Seller: Tanvir Hasan · Includes lens and strap.
               </Text>
             </Box>
-            <Box x={680} width={440} height={482} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={680} width={440} height={482} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={25} y={25} size={22} line={32} weight={700} color="#182923">
                 Review listing
               </Text>
-              <Box x={25} y={71} width={392} height={154}>
-                <Text size={13} line={19} weight={600} color="#182923">
-                  Feedback / reason
-                </Text>
-                <Box y={26} width={392} height={128} background="#ffffff" radius={8} border="#dfe7de">
-                  <Text x={13} y={13} size={14} line={20} color="#66786d">
-                    Add a review note.
-                  </Text>
-                </Box>
-              </Box>
+              <LabeledField
+                id="field-1"
+                x={25}
+                y={71}
+                width={392}
+                label="Feedback / reason"
+                placeholder="Add a review note."
+                multilineHeight={128}
+              />
               <Action
                 x={25}
                 y={239}

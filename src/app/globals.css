@@ -196,3 +196,155 @@ body {
   filter: brightness(0.92);
   text-decoration: underline;
 }
+
+/* Use the dimensions from the design on positioned shadcn components. */
+.screen .panel {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  max-width: none;
+  text-align: left;
+  font-weight: 400;
+}
+.screen .panel[data-slot="card"] {
+  overflow: visible;
+}
+.screen .panel[data-slot="avatar"]::after {
+  display: none;
+}
+.screen .field-label {
+  font: 600 13px/19px "DM Sans Variable";
+  color: #182923;
+}
+.screen .option {
+  position: absolute;
+  gap: 0;
+  cursor: pointer;
+}
+.screen .status {
+  height: 29px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  justify-content: flex-start;
+  font: 600 12px/17px "DM Sans Variable";
+}
+.workspace-links {
+  position: absolute;
+  left: 20px;
+  top: 108px;
+  width: 208px;
+  gap: 12px;
+}
+.workspace-links a {
+  display: block;
+  padding: 11px 12px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: white;
+  border-radius: 8px;
+}
+.workspace-links [aria-current] {
+  background: #ddefc5;
+  color: #102d25;
+  font-weight: 700;
+}
+.records {
+  position: absolute;
+  left: 21px;
+  width: 1080px;
+  margin-top: -14px;
+}
+
+.records table,
+.records thead,
+.records tbody {
+  display: block;
+}
+.records tr {
+  display: flex;
+  align-items: center;
+  border: none;
+  margin-top: 14px;
+  height: 54px;
+  border-radius: 4px;
+}
+.records thead tr {
+  height: 42px;
+  background: #eef3ec;
+  border-radius: 8px;
+}
+.records tbody tr:nth-child(even) {
+  background: #f6f8f4;
+}
+.records th,
+.records td {
+  height: auto;
+  flex-shrink: 0;
+  padding: 0 0 0 8px;
+}
+.records th {
+  color: #66786d;
+  font: 700 12px/17px "DM Sans Variable";
+}
+.records td {
+  color: #182923;
+  font: 400 13px/19px "DM Sans Variable";
+}
+.records td a,
+.records td strong {
+  font-weight: 700;
+  color: #14533f;
+}
+.records .status {
+  vertical-align: middle;
+}
+.status.green {
+  background: #e8f1e8;
+  color: #14533f;
+}
+.status.yellow {
+  background: #fff0c9;
+  color: #9b6107;
+}
+.status.blue {
+  background: #e5eefa;
+  color: #315e9a;
+}
+.status.red {
+  background: #fce8e7;
+  color: #b73839;
+}
+.screen .option {
+  white-space: pre;
+}
+.option .checked,
+.option:has([data-checked]) .unchecked {
+  display: none;
+}
+.option:has([data-checked]) .checked {
+  display: inline;
+}
+.option:focus-within {
+  outline: 2px solid #14533f;
+}
+.screen .message-input {
+  border: 0;
+  padding: 13px;
+  height: 100%;
+  font: 400 14px/20px "DM Sans Variable";
+  resize: none;
+}
+.message-input::placeholder {
+  color: #66786d;
+}
+.screen .status {
+  white-space: pre;
+}
+
+.option > [data-slot="checkbox"] {
+  position: absolute;
+}

@@ -1,3 +1,7 @@
+import { DashboardTable } from "@/components/dashboard-table";
+import { Card } from "@/components/ui/card";
+
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Screen, Box, Text, Action } from "@/components/market";
 import { Sidebar } from "@/components/sections";
 export default function Page() {
@@ -7,19 +11,21 @@ export default function Page() {
         <Sidebar role="BUYER" active="Overview" height={1141} />
         <Box x={248} width={1192} height={76} background="#ffffff">
           <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            Buyer  /  Overview
+            {"Buyer  /  Overview"}
           </Text>
           <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
             Notifications
           </Text>
           <Box x={793} y={17} width={145} height={42} href="/dashboard/user/menu">
-            <Box y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <Text x={10.5} y={9} size={14} line={20} weight={700} color="#14533f">
-                SY
-              </Text>
+            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
+              <AvatarFallback className="bg-transparent">
+                <Text x={10.5} y={9} size={14} line={20} weight={700} color="#14533f">
+                  SY
+                </Text>
+              </AvatarFallback>
             </Box>
             <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              Sawda Yasar  ▾
+              {"Sawda Yasar  ▾"}
             </Text>
           </Box>
         </Box>
@@ -33,7 +39,7 @@ export default function Page() {
             </Text>
           </Box>
           <Box y={86} width={1120} height={130}>
-            <Box width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Total orders
               </Text>
@@ -44,7 +50,7 @@ export default function Page() {
                 2 completed
               </Text>
             </Box>
-            <Box x={378.67} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={378.67} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Total spent
               </Text>
@@ -55,7 +61,7 @@ export default function Page() {
                 Verified payments
               </Text>
             </Box>
-            <Box x={757.33} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={757.33} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
                 Wishlist
               </Text>
@@ -68,7 +74,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={236} width={1120} height={288}>
-            <Box width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Purchases over time
               </Text>
@@ -102,7 +108,7 @@ export default function Page() {
                 </Text>
               </Box>
             </Box>
-            <Box x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
+            <Box as={Card} x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
                 Order status
               </Text>
@@ -141,7 +147,7 @@ export default function Page() {
               </Box>
             </Box>
           </Box>
-          <Box y={544} width={1120} height={346} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={544} width={1120} height={346} background="#ffffff" radius={12} border="#dfe7de">
             <Box x={21} y={21} width={1080} height={44}>
               <Text y={7.5} size={20} line={29} weight={700} color="#182923">
                 Recent orders
@@ -150,141 +156,45 @@ export default function Page() {
                 View all orders
               </Action>
             </Box>
-            <Box x={21} y={79} width={1080} height={42} background="#eef3ec" radius={8}>
-              <Text x={8} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Order ID
-              </Text>
-              <Text x={153} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Listing
-              </Text>
-              <Text x={389} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Amount
-              </Text>
-              <Text x={554} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Payment
-              </Text>
-              <Text x={694} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Order status
-              </Text>
-              <Text x={858} y={12.5} size={12} line={17} weight={700} color="#66786d">
-                Action
-              </Text>
-            </Box>
-            <Box x={21} y={135} width={1080} height={54} radius={4}>
-              <Box x={8} y={17.5} width={145} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  #BD-1048
-                </Text>
-              </Box>
-              <Box x={153} y={17.5} width={236} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  iPhone 13
-                </Text>
-              </Box>
-              <Box x={389} y={17.5} width={165} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  ৳ 38,500
-                </Text>
-              </Box>
-              <Box x={554} y={12.5} width={140} height={29}>
-                <Box width={45} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Paid
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={694} y={12.5} width={164} height={29}>
-                <Box width={68} height={29} background="#e5eefa" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#315e9a">
-                    Shipped
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={858} y={17.5} width={194} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f">
-                  View order
-                </Text>
-              </Box>
-            </Box>
-            <Box x={21} y={203} width={1080} height={54} background="#f6f8f4" radius={4}>
-              <Box x={8} y={17.5} width={145} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  #BD-1031
-                </Text>
-              </Box>
-              <Box x={153} y={17.5} width={236} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Accent chair
-                </Text>
-              </Box>
-              <Box x={389} y={17.5} width={165} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  ৳ 7,500
-                </Text>
-              </Box>
-              <Box x={554} y={12.5} width={140} height={29}>
-                <Box width={45} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Paid
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={694} y={12.5} width={164} height={29}>
-                <Box width={75} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Delivered
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={858} y={17.5} width={194} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f">
-                  View order
-                </Text>
-              </Box>
-            </Box>
-            <Box x={21} y={271} width={1080} height={54} radius={4}>
-              <Box x={8} y={17.5} width={145} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  #BD-1019
-                </Text>
-              </Box>
-              <Box x={153} y={17.5} width={236} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  Wireless headphones
-                </Text>
-              </Box>
-              <Box x={389} y={17.5} width={165} height={19}>
-                <Text size={13} line={19} color="#182923">
-                  ৳ 4,200
-                </Text>
-              </Box>
-              <Box x={554} y={12.5} width={140} height={29}>
-                <Box width={45} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Paid
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={694} y={12.5} width={164} height={29}>
-                <Box width={75} height={29} background="#e8f1e8" radius={6}>
-                  <Text x={10} y={6} size={12} line={17} weight={600} color="#14533f">
-                    Delivered
-                  </Text>
-                </Box>
-              </Box>
-              <Box x={858} y={17.5} width={194} height={19}>
-                <Text size={13} line={19} weight={700} color="#14533f">
-                  View order
-                </Text>
-              </Box>
-            </Box>
+            <DashboardTable
+              title="Recent orders"
+              top={79}
+              columns={["Order ID", "Listing", "Amount", "Payment", "Order status", "Action"]}
+              widths={[145, 236, 165, 140, 164, 230]}
+              rows={[
+                [
+                  "#BD-1048",
+                  "iPhone 13",
+                  "৳ 38,500",
+                  { status: "Paid", tone: "green", width: 45 },
+                  { status: "Shipped", tone: "blue", width: 68 },
+                  { action: "View order" },
+                ],
+                [
+                  "#BD-1031",
+                  "Accent chair",
+                  "৳ 7,500",
+                  { status: "Paid", tone: "green", width: 45 },
+                  { status: "Delivered", tone: "green", width: 75 },
+                  { action: "View order" },
+                ],
+                [
+                  "#BD-1019",
+                  "Wireless headphones",
+                  "৳ 4,200",
+                  { status: "Paid", tone: "green", width: 45 },
+                  { status: "Delivered", tone: "green", width: 75 },
+                  { action: "View order" },
+                ],
+              ]}
+            />
           </Box>
-          <Box y={910} width={1120} height={87} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={910} width={1120} height={87} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={17} y={17} size={17} line={25} weight={700} color="#182923">
               Recent review
             </Text>
             <Text x={17} y={50} size={14} line={20} weight={500} color="#14533f">
-              ★★★★★   Accent lounge chair · “Exactly as described.”
+              {"★★★★★   Accent lounge chair · “Exactly as described.”"}
             </Text>
           </Box>
         </Box>

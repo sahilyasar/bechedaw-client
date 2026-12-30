@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Screen, Box, Text } from "@/components/market";
 import { Navbar15, FooterLinks8 } from "@/components/sections";
 export default function Page() {
@@ -14,7 +15,7 @@ export default function Page() {
               A draft information page for this UI/UX prototype.
             </Text>
           </Box>
-          <Box y={94} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={94} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
               Buying
             </Text>
@@ -22,7 +23,7 @@ export default function Page() {
               Review listing information and condition before placing an order.
             </Text>
           </Box>
-          <Box y={214} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={214} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
               Selling
             </Text>
@@ -30,7 +31,7 @@ export default function Page() {
               Sellers must be approved before creating listings, and new listings require moderation.
             </Text>
           </Box>
-          <Box y={334} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={334} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
               Payments
             </Text>
@@ -38,7 +39,7 @@ export default function Page() {
               Use the marketplace checkout and verify your payment status.
             </Text>
           </Box>
-          <Box y={454} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
+          <Box as={Card} y={454} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
               Reviews
             </Text>
@@ -50,7 +51,7 @@ export default function Page() {
         <Box y={738} width={1440} height={318} background="#102d25">
           <FooterLinks8 x={64} y={42} />
           <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            © 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram
+            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
           </Text>
         </Box>
       </Screen>
