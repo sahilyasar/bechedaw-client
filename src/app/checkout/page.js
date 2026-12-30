@@ -1,22 +1,22 @@
+import { Footer } from "@/components/footer";
+import { Heading } from "@/components/headings";
+import { Navbar, MobileNavbar } from "@/components/navbar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Screen, Box, Text, Action, Photo, LabeledField } from "@/components/market";
 import { Separator } from "@/components/ui/separator";
-import { LabeledField, Screen, Box, Text, Action, Photo } from "@/components/market";
-import { Navbar3, MobileNavigation3, FooterLinks7 } from "@/components/sections";
+
 export default function Page() {
   return (
     <>
       <Screen width={1440} height={1180} background="#f6f8f4">
-        <Navbar3 />
+        <Navbar active="listings" signedIn />
         <Box x={64} y={150} width={1312} height={670}>
-          <Box width={1312} height={66}>
-            <Text size={32} line={37} weight={700} heading color="#102d25">
-              Secure checkout
-            </Text>
-            <Text y={43} size={16} line={23} color="#66786d">
-              Confirm delivery details before continuing to payment.
-            </Text>
-          </Box>
+          <Heading
+            variant="page"
+            title="Secure checkout"
+            description="Confirm delivery details before continuing to payment."
+          />
           <Box y={94} width={1312} height={576}>
             <Box as={Card} width={780} height={576} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={25} y={25} size={22} line={32} weight={700} color="#182923">
@@ -105,15 +105,10 @@ export default function Page() {
             </Box>
           </Box>
         </Box>
-        <Box y={862} width={1440} height={318} background="#102d25">
-          <FooterLinks7 x={64} y={42} />
-          <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
-          </Text>
-        </Box>
+        <Footer y={862} compact />
       </Screen>
       <Screen width={390} height={990} background="#f6f8f4">
-        <MobileNavigation3 />
+        <MobileNavbar signedIn />
         <Box x={16} y={138} width={358} height={804}>
           <Text size={27} line={39} weight={700} color="#102d25">
             Secure checkout

@@ -1,7 +1,12 @@
+import { Brand } from "@/components/brand";
+import { Footer } from "@/components/footer";
+import { Heading } from "@/components/headings";
+import { CategoryRow, ListingRow } from "@/components/listing-card";
+import { Navbar, MobileNavbar } from "@/components/navbar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Screen, Box, Text, Action, Photo } from "@/components/market";
-import { Navbar, PhoneCard, LaptopCard, ChairCard, CameraCard, FooterLinks, MobileNavigation } from "@/components/sections";
+
 export default function Page() {
   return (
     <>
@@ -41,135 +46,23 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={508} width={1312} height={64}>
-            <Box width={1030} height={64}>
-              <Text size={32} line={37} weight={700} heading color="#102d25">
-                Shop by category
-              </Text>
-              <Text y={42} size={15} line={22} color="#66786d">
-                Find something for every part of your day.
-              </Text>
-            </Box>
+            <Heading variant="section" title="Shop by category" description="Find something for every part of your day." />
             <Action x={1046} y={10} width={260} height={44} background="#dfe7de" color="#14533f" href="/categories">
               View all categories
             </Action>
           </Box>
-          <Box y={600} width={1312} height={205}>
-            <Box as={Card} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={15} y={15} width={175} height={86} radius={8} clip>
-                <Box y={-45.05} width={525} height={352.22} clip>
-                  <Photo src="/products.png" alt="Product image · iPhone 13 · 128GB" />
-                </Box>
-              </Box>
-              <Text x={15} y={109} size={17} line={25} weight={700} color="#14533f">
-                Electronics
-              </Text>
-              <Text x={15} y={142} size={13} line={19} color="#66786d">
-                Phones & gadgets
-              </Text>
-              <Text x={15} y={169} size={13} line={19} weight={600} color="#14533f">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={221} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={15} y={15} width={175} height={86} radius={8} clip>
-                <Box x={-350} y={-45.05} width={525} height={352.22} clip>
-                  <Photo src="/products.png" alt="Product image · Accent lounge chair" />
-                </Box>
-              </Box>
-              <Text x={15} y={109} size={17} line={25} weight={700} color="#14533f">
-                Furniture
-              </Text>
-              <Text x={15} y={142} size={13} line={19} color="#66786d">
-                Home & living
-              </Text>
-              <Text x={15} y={169} size={13} line={19} weight={600} color="#14533f">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={442} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={15} y={15} width={175} height={86} radius={8} clip>
-                <Box x={-175} y={-221.16} width={525} height={352.22} clip>
-                  <Photo src="/products.png" alt="Product image · City commuter bicycle" />
-                </Box>
-              </Box>
-              <Text x={15} y={109} size={17} line={25} weight={700} color="#14533f">
-                Vehicles
-              </Text>
-              <Text x={15} y={142} size={13} line={19} color="#66786d">
-                Bikes & more
-              </Text>
-              <Text x={15} y={169} size={13} line={19} weight={600} color="#14533f">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={663} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={15} y={15} width={175} height={86} radius={8} clip>
-                <Box y={-45.05} width={525} height={352.22} clip>
-                  <Photo src="/more-products.png" alt="Photo atlas" />
-                </Box>
-              </Box>
-              <Text x={15} y={109} size={17} line={25} weight={700} color="#14533f">
-                Books
-              </Text>
-              <Text x={15} y={142} size={13} line={19} color="#66786d">
-                Read & learn
-              </Text>
-              <Text x={15} y={169} size={13} line={19} weight={600} color="#14533f">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={884} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={15} y={15} width={175} height={86} radius={8} clip>
-                <Box x={-175} y={-45.05} width={525} height={352.22} clip>
-                  <Photo src="/more-products.png" alt="Photo atlas" />
-                </Box>
-              </Box>
-              <Text x={15} y={109} size={17} line={25} weight={700} color="#14533f">
-                Fashion
-              </Text>
-              <Text x={15} y={142} size={13} line={19} color="#66786d">
-                Clothing & bags
-              </Text>
-              <Text x={15} y={169} size={13} line={19} weight={600} color="#14533f">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={1105} width={205} height={205} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={15} y={15} width={175} height={86} radius={8} clip>
-                <Box x={-350} y={-45.05} width={525} height={352.22} clip>
-                  <Photo src="/more-products.png" alt="Photo atlas" />
-                </Box>
-              </Box>
-              <Text x={15} y={109} size={17} line={25} weight={700} color="#14533f">
-                Appliances
-              </Text>
-              <Text x={15} y={142} size={13} line={19} color="#66786d">
-                For your home
-              </Text>
-              <Text x={15} y={169} size={13} line={19} weight={600} color="#14533f">
-                Explore →
-              </Text>
-            </Box>
-          </Box>
+          <CategoryRow y={600} />
           <Box y={833} width={1312} height={64}>
-            <Box width={1030} height={64}>
-              <Text size={32} line={37} weight={700} heading color="#102d25">
-                Featured finds
-              </Text>
-              <Text y={42} size={15} line={22} color="#66786d">
-                Handpicked, approved listings worth a closer look.
-              </Text>
-            </Box>
+            <Heading
+              variant="section"
+              title="Featured finds"
+              description="Handpicked, approved listings worth a closer look."
+            />
             <Action x={1046} y={10} width={260} height={44} background="#dfe7de" color="#14533f" href="/listings">
               Browse all listings
             </Action>
           </Box>
-          <Box y={925} width={1312} height={443}>
-            <PhoneCard />
-            <LaptopCard x={334} />
-            <ChairCard x={668} />
-            <CameraCard x={1002} />
-          </Box>
+          <ListingRow y={925} spacing={334} items={["phone", "laptop", "chair", "camera"]} />
           <Box y={1396} width={1312} height={282} background="#e8f1e8" radius={16}>
             <Box x={28} y={28} width={1256} height={66}>
               <Text size={32} line={37} weight={700} heading color="#102d25">
@@ -215,14 +108,7 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={1706} width={1312} height={64}>
-            <Box width={1030} height={64}>
-              <Text size={32} line={37} weight={700} heading color="#102d25">
-                Why Bechedaw?
-              </Text>
-              <Text y={42} size={15} line={22} color="#66786d">
-                Confidence every step of the way.
-              </Text>
-            </Box>
+            <Heading variant="section" title="Why Bechedaw?" description="Confidence every step of the way." />
           </Box>
           <Box y={1798} width={1312} height={140}>
             <Box as={Card} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
@@ -277,14 +163,11 @@ export default function Page() {
           </Box>
           <Box y={1966} width={1312} height={220}>
             <Box width={1312} height={64}>
-              <Box width={1030} height={64}>
-                <Text size={32} line={37} weight={700} heading color="#102d25">
-                  Loved by the community
-                </Text>
-                <Text y={42} size={15} line={22} color="#66786d">
-                  Sample testimonials for the prototype.
-                </Text>
-              </Box>
+              <Heading
+                variant="section"
+                title="Loved by the community"
+                description="Sample testimonials for the prototype."
+              />
             </Box>
             <Box y={78} width={1312} height={142}>
               <Box as={Card} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
@@ -336,15 +219,10 @@ export default function Page() {
             </Action>
           </Box>
         </Box>
-        <Box y={2564} width={1440} height={318} background="#102d25">
-          <FooterLinks x={64} y={42} />
-          <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
-          </Text>
-        </Box>
+        <Footer y={2564} />
       </Screen>
       <Screen width={390} height={2308} background="#f6f8f4">
-        <MobileNavigation />
+        <MobileNavbar home />
         <Box x={16} y={138} width={358} height={2122}>
           <Box width={358} height={498} background="#102d25" radius={14}>
             <Text x={18} y={18} size={34} line={39} weight={800} heading color="#ffffff">
@@ -423,120 +301,8 @@ export default function Page() {
           <Text y={807} size={27} line={39} weight={700} color="#102d25">
             Featured finds
           </Text>
-          <Box y={864} width={358} height={304}>
-            <Box
-              as={Card}
-              width={173}
-              height={304}
-              background="#ffffff"
-              radius={12}
-              border="#dfe7de"
-              href="/listings/iphone-13"
-            >
-              <Box x={9} y={9} width={157} height={118} radius={8} clip>
-                <Box y={-20} width={471} height={315.99} clip>
-                  <Photo src="/products.png" alt="Product image · iPhone 13 · 128GB" />
-                </Box>
-              </Box>
-              <Badge
-                className="status absolute"
-                style={{ left: 9, top: 133, width: 70, background: "#e8f1e8", color: "#14533f" }}
-              >
-                Like new
-              </Badge>
-              <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
-                iPhone 13 · 128GB
-              </Text>
-              <Text x={9} y={194} size={19} line={28} weight={700} color="#14533f">
-                ৳ 38,500
-              </Text>
-              <Text x={9} y={228} size={12} line={17} color="#66786d">
-                Dhaka
-              </Text>
-              <Box x={9} y={251} width={157} height={44} background="#dfe7de" radius={8}>
-                <span className="flex h-full items-center justify-center text-sm font-semibold" style={{ color: "#14533f" }}>
-                  Details
-                </span>
-              </Box>
-            </Box>
-            <Box as={Card} x={185} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={9} y={9} width={157} height={118} radius={8} clip>
-                <Box x={-157} y={-20} width={471} height={315.99} clip>
-                  <Photo src="/products.png" alt="Product image · MacBook Air M1" />
-                </Box>
-              </Box>
-              <Badge
-                className="status absolute"
-                style={{ left: 9, top: 133, width: 50, background: "#e8f1e8", color: "#14533f" }}
-              >
-                Used
-              </Badge>
-              <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
-                MacBook Air M1
-              </Text>
-              <Text x={9} y={194} size={19} line={28} weight={700} color="#14533f">
-                ৳ 56,000
-              </Text>
-              <Text x={9} y={228} size={12} line={17} color="#66786d">
-                Dhanmondi
-              </Text>
-              <Action x={9} y={251} width={157} height={44} background="#dfe7de" color="#14533f">
-                Details
-              </Action>
-            </Box>
-          </Box>
-          <Box y={1186} width={358} height={304}>
-            <Box as={Card} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={9} y={9} width={157} height={118} radius={8} clip>
-                <Box x={-314} y={-20} width={471} height={315.99} clip>
-                  <Photo src="/products.png" alt="Product image · Accent lounge chair" />
-                </Box>
-              </Box>
-              <Badge
-                className="status absolute"
-                style={{ left: 9, top: 133, width: 70, background: "#e8f1e8", color: "#14533f" }}
-              >
-                Like new
-              </Badge>
-              <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
-                Accent lounge chair
-              </Text>
-              <Text x={9} y={194} size={19} line={28} weight={700} color="#14533f">
-                ৳ 7,500
-              </Text>
-              <Text x={9} y={228} size={12} line={17} color="#66786d">
-                Rajshahi
-              </Text>
-              <Action x={9} y={251} width={157} height={44} background="#dfe7de" color="#14533f">
-                Details
-              </Action>
-            </Box>
-            <Box as={Card} x={185} width={173} height={304} background="#ffffff" radius={12} border="#dfe7de">
-              <Box x={9} y={9} width={157} height={118} radius={8} clip>
-                <Box y={-177.99} width={471} height={315.99} clip>
-                  <Photo src="/products.png" alt="Product image · Mirrorless camera" />
-                </Box>
-              </Box>
-              <Badge
-                className="status absolute"
-                style={{ left: 9, top: 133, width: 50, background: "#e8f1e8", color: "#14533f" }}
-              >
-                Used
-              </Badge>
-              <Text x={9} y={168} size={14} line={20} weight={700} color="#182923">
-                Mirrorless camera
-              </Text>
-              <Text x={9} y={194} size={19} line={28} weight={700} color="#14533f">
-                ৳ 29,000
-              </Text>
-              <Text x={9} y={228} size={12} line={17} color="#66786d">
-                Chattogram
-              </Text>
-              <Action x={9} y={251} width={157} height={44} background="#dfe7de" color="#14533f">
-                Details
-              </Action>
-            </Box>
-          </Box>
+          <ListingRow y={864} spacing={185} items={["phone", "laptop"]} layout="mobile" />
+          <ListingRow y={1186} spacing={185} items={["chair", "camera"]} layout="mobile" />
           <Text y={1508} size={27} line={39} weight={700} color="#102d25">
             How it works
           </Text>
@@ -576,14 +342,7 @@ export default function Page() {
             Ask Bechedaw Assistant
           </Action>
           <Box y={1991} width={358} height={131} background="#102d25" radius={12}>
-            <Box x={18} y={18} width={166} height={35} href="/">
-              <Text size={24} line={35} weight={700} color="#ffffff">
-                bechedaw
-              </Text>
-              <Text x={127} y={6} size={16} line={23} weight={700} color="#ddefc5">
-                .com
-              </Text>
-            </Box>
+            <Brand x={18} y={18} light />
             <Text x={18} y={65} size={13} line={19} color="#ddefc5">
               Home • Browse • Categories • About • Contact
             </Text>

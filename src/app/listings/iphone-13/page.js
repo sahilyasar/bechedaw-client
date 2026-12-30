@@ -1,21 +1,17 @@
+import { Footer } from "@/components/footer";
+import { Heading } from "@/components/headings";
+import { ListingRow } from "@/components/listing-card";
+import { Navbar, MobileNavbar } from "@/components/navbar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Screen, Box, Text, Action, Photo } from "@/components/market";
-import {
-  LaptopCard,
-  CameraCard,
-  BicycleCard,
-  HeadphonesCard,
-  Navbar3,
-  FooterLinks3,
-  MobileNavigation3,
-} from "@/components/sections";
+import { Separator } from "@/components/ui/separator";
+
 export default function Page() {
   return (
     <>
       <Screen width={1440} height={1725} background="#f6f8f4">
-        <Navbar3 />
+        <Navbar active="listings" signedIn />
         <Box x={64} y={150} width={1312} height={1215}>
           <Text size={13} line={19} color="#66786d">
             {"Home  /  Electronics  /  iPhone 13"}
@@ -114,31 +110,14 @@ export default function Page() {
             </Box>
           </Box>
           <Box y={680} width={1312} height={64}>
-            <Box width={1030} height={64}>
-              <Text size={32} line={37} weight={700} heading color="#102d25">
-                You may also like
-              </Text>
-              <Text y={42} size={15} line={22} color="#66786d">
-                More great finds from the marketplace.
-              </Text>
-            </Box>
+            <Heading variant="section" title="You may also like" description="More great finds from the marketplace." />
           </Box>
-          <Box y={772} width={1312} height={443}>
-            <LaptopCard />
-            <CameraCard x={334} />
-            <BicycleCard x={668} />
-            <HeadphonesCard x={1002} />
-          </Box>
+          <ListingRow y={772} spacing={334} items={["laptop", "camera", "bicycle", "headphones"]} />
         </Box>
-        <Box y={1407} width={1440} height={318} background="#102d25">
-          <FooterLinks3 x={64} y={42} />
-          <Text x={64} y={254} size={13} line={19} color="#ddefc5">
-            {"© 2026 Bechedaw.com      •      support@bechedaw.com      •      X     /     Facebook     /     Instagram"}
-          </Text>
-        </Box>
+        <Footer y={1407} />
       </Screen>
       <Screen width={390} height={934} background="#f6f8f4">
-        <MobileNavigation3 />
+        <MobileNavbar signedIn />
         <Box x={16} y={138} width={358} height={748}>
           <Box width={358} height={270} radius={12} clip>
             <Box y={-45.13} width={1074} height={720.53} clip>

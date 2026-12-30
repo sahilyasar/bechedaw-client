@@ -1,208 +1,66 @@
+import { DashboardScreen } from "@/components/dashboard-layout";
+import { MetricRow, DashboardCharts } from "@/components/dashboard-summary";
 import { DashboardTable } from "@/components/dashboard-table";
+import { Heading } from "@/components/headings";
 
-import { Card } from "@/components/ui/card";
-
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Screen, Box, Text, Action } from "@/components/market";
-import { Sidebar } from "@/components/sections";
 export default function Page() {
   return (
-    <>
-      <Screen width={1440} height={1050} background="#f6f8f4">
-        <Sidebar role="SELLER" active="Overview" height={1050} />
-        <Box x={248} width={1192} height={76} background="#ffffff">
-          <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            {"Seller  /  Overview"}
-          </Text>
-          <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
-            Notifications
-          </Text>
-          <Box x={793} y={17} width={149} height={42} href="/dashboard/seller/menu">
-            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <AvatarFallback className="bg-transparent">
-                <Text x={9.5} y={9} size={14} line={20} weight={700} color="#14533f">
-                  TH
-                </Text>
-              </AvatarFallback>
-            </Box>
-            <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              {"Tanvir Hasan  ▾"}
-            </Text>
-          </Box>
-        </Box>
-        <Box x={284} y={104} width={1120} height={890}>
-          <Box width={1120} height={66}>
-            <Text size={34} line={39} weight={700} heading color="#102d25">
-              Overview
-            </Text>
-            <Text y={44} size={15} line={22} color="#66786d">
-              {"Welcome back, Tanvir. Here's your store's activity."}
-            </Text>
-          </Box>
-          <Box y={86} width={1120} height={130}>
-            <Box as={Card} width={268} height={130} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
-                Total listings
-              </Text>
-              <Text x={19} y={47} size={32} line={37} weight={700} heading color="#102d25">
-                12
-              </Text>
-              <Text x={19} y={92} size={12} line={17} weight={500} color="#14533f">
-                8 active · 3 pending · 1 sold
-              </Text>
-            </Box>
-            <Box as={Card} x={284} width={268} height={130} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
-                Orders received
-              </Text>
-              <Text x={19} y={47} size={32} line={37} weight={700} heading color="#102d25">
-                8
-              </Text>
-              <Text x={19} y={92} size={12} line={17} weight={500} color="#14533f">
-                3 awaiting shipment
-              </Text>
-            </Box>
-            <Box as={Card} x={568} width={268} height={130} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
-                Sales revenue
-              </Text>
-              <Text x={19} y={47} size={32} line={37} weight={700} heading color="#102d25">
-                ৳ 92,400
-              </Text>
-              <Text x={19} y={92} size={12} line={17} weight={500} color="#14533f">
-                Paid transactions
-              </Text>
-            </Box>
-            <Box as={Card} x={852} width={268} height={130} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
-                Pending shipments
-              </Text>
-              <Text x={19} y={47} size={32} line={37} weight={700} heading color="#102d25">
-                3
-              </Text>
-              <Text x={19} y={92} size={12} line={17} weight={500} color="#14533f">
-                Ready to dispatch
-              </Text>
-            </Box>
-          </Box>
-          <Box y={236} width={1120} height={288}>
-            <Box as={Card} width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
-                Monthly sales revenue
-              </Text>
-              <Text x={19} y={60} size={13} line={19} color="#66786d">
-                Illustrative monthly data
-              </Text>
-              <Box x={19} y={91} width={650} height={190}>
-                <Box x={12} y={115} width={94.33} height={30} background="#ddefc5" radius={5}></Box>
-                <Text x={51.1} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Jul
-                </Text>
-                <Box x={118.33} y={79} width={94.33} height={66} background="#ddefc5" radius={5}></Box>
-                <Text x={154.51} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Aug
-                </Text>
-                <Box x={224.67} y={91} width={94.33} height={54} background="#ddefc5" radius={5}></Box>
-                <Text x={261.02} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Sep
-                </Text>
-                <Box x={331} y={55} width={94.33} height={90} background="#ddefc5" radius={5}></Box>
-                <Text x={367.66} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Oct
-                </Text>
-                <Box x={437.33} y={70} width={94.33} height={75} background="#ddefc5" radius={5}></Box>
-                <Text x={473.54} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Nov
-                </Text>
-                <Box x={543.67} y={10} width={94.33} height={135} background="#14533f" radius={5}></Box>
-                <Text x={579.75} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Dec
-                </Text>
-              </Box>
-            </Box>
-            <Box as={Card} x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
-                Listing status
-              </Text>
-              <Box x={19} y={62} width={382} height={23}>
-                <Text y={1.5} size={14} line={20} weight={500} color="#66786d">
-                  Active
-                </Text>
-                <Text x={359.14} y={1.5} size={14} line={20} weight={700} color="#14533f">
-                  8
-                </Text>
-              </Box>
-              <Box x={19} y={99} width={382} height={9} background="#eef3ec" radius={5}>
-                <Box width={255.94} height={9} background="#14533f" radius={5}></Box>
-              </Box>
-              <Box x={19} y={122} width={382} height={23}>
-                <Text y={1.5} size={14} line={20} weight={500} color="#66786d">
-                  Pending
-                </Text>
-                <Text x={359.56} y={1.5} size={14} line={20} weight={700} color="#14533f">
-                  3
-                </Text>
-              </Box>
-              <Box x={19} y={159} width={382} height={9} background="#eef3ec" radius={5}>
-                <Box width={95.5} height={9} background="#14533f" radius={5}></Box>
-              </Box>
-              <Box x={19} y={182} width={382} height={23}>
-                <Text y={1.5} size={14} line={20} weight={500} color="#66786d">
-                  Sold
-                </Text>
-                <Text x={362.9} y={1.5} size={14} line={20} weight={700} color="#14533f">
-                  1
-                </Text>
-              </Box>
-              <Box x={19} y={219} width={382} height={9} background="#eef3ec" radius={5}>
-                <Box width={30.56} height={9} background="#14533f" radius={5}></Box>
-              </Box>
-            </Box>
-          </Box>
-          <Box as={Card} y={544} width={1120} height={346} background="#ffffff" radius={12} border="#dfe7de">
-            <Box x={21} y={21} width={1080} height={44}>
-              <Text y={7.5} size={20} line={29} weight={700} color="#182923">
-                Recent sales
-              </Text>
-              <Action x={846} width={216} height={44} background="#dfe7de" color="#14533f" href="/dashboard/seller/sales">
-                View all sales
-              </Action>
-            </Box>
-            <DashboardTable
-              title="Recent sales"
-              top={79}
-              columns={["Order ID", "Buyer", "Listing", "Amount", "Status", "Action"]}
-              widths={[138, 222, 220, 160, 160, 180]}
-              rows={[
-                [
-                  "#BD-1048",
-                  "Ayesha Rahman",
-                  "iPhone 13",
-                  "৳ 38,500",
-                  { status: "Shipped", tone: "blue", width: 68 },
-                  { action: "View sale", href: "/dashboard/seller/sales/1046" },
-                ],
-                [
-                  "#BD-1046",
-                  "Rafi Ahmed",
-                  "MacBook Air",
-                  "৳ 56,000",
-                  { status: "Confirmed", tone: "blue", width: 82 },
-                  { action: "View sale" },
-                ],
-                [
-                  "#BD-1029",
-                  "Maliha S.",
-                  "Camera",
-                  "৳ 29,000",
-                  { status: "Delivered", tone: "green", width: 75 },
-                  { action: "View sale" },
-                ],
-              ]}
-            />
-          </Box>
-        </Box>
-      </Screen>
-    </>
+    <DashboardScreen role="SELLER" active="Overview">
+      <Heading variant="dashboard" title="Overview" description="Welcome back, Tanvir. Here's your store's activity." />
+      <MetricRow
+        y={86}
+        metrics={[
+          { title: "Total listings", value: "12", caption: "8 active · 3 pending · 1 sold" },
+          { title: "Orders received", value: "8", caption: "3 awaiting shipment" },
+          { title: "Sales revenue", value: "৳ 92,400", caption: "Paid transactions" },
+          { title: "Pending shipments", value: "3", caption: "Ready to dispatch" },
+        ]}
+      />
+      <DashboardCharts
+        y={236}
+        title="Monthly sales revenue"
+        heights={[30, 66, 54, 90, 75, 135]}
+        breakdown={"Listing status"}
+        items={[
+          { label: "Active", value: "8", valueX: 359.14, barWidth: 255.94 },
+          { label: "Pending", value: "3", valueX: 359.56, barWidth: 95.5 },
+          { label: "Sold", value: "1", valueX: 362.9, barWidth: 30.56 },
+        ]}
+      />
+      <DashboardTable
+        title="Recent sales"
+        y={544}
+        link="/dashboard/seller/sales"
+        linkLabel="View all sales"
+        columns={["Order ID", "Buyer", "Listing", "Amount", "Status", "Action"]}
+        widths={[138, 222, 220, 160, 160, 180]}
+        rows={[
+          [
+            "#BD-1048",
+            "Ayesha Rahman",
+            "iPhone 13",
+            "৳ 38,500",
+            { status: "Shipped", tone: "blue", width: 68 },
+            { action: "View sale", href: "/dashboard/seller/sales/1046" },
+          ],
+          [
+            "#BD-1046",
+            "Rafi Ahmed",
+            "MacBook Air",
+            "৳ 56,000",
+            { status: "Confirmed", tone: "blue", width: 82 },
+            { action: "View sale" },
+          ],
+          [
+            "#BD-1029",
+            "Maliha S.",
+            "Camera",
+            "৳ 29,000",
+            { status: "Delivered", tone: "green", width: 75 },
+            { action: "View sale" },
+          ],
+        ]}
+      />
+    </DashboardScreen>
   );
 }

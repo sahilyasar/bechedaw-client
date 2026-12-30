@@ -1,94 +1,16 @@
-import { Card } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { LabeledField, Screen, Box, Text, Action } from "@/components/market";
-import { Sidebar } from "@/components/sections";
+import { DashboardScreen } from "@/components/dashboard-layout";
+import { Heading } from "@/components/headings";
+import { ListingForm } from "@/components/listing-form";
+
 export default function Page() {
   return (
-    <>
-      <Screen width={1440} height={1120} background="#f6f8f4">
-        <Sidebar role="SELLER" active="Create Listing" height={1120} />
-        <Box x={248} width={1192} height={76} background="#ffffff">
-          <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            {"Seller  /  Create Listing"}
-          </Text>
-          <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
-            Notifications
-          </Text>
-          <Box x={793} y={17} width={149} height={42} href="/dashboard/seller/menu">
-            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <AvatarFallback className="bg-transparent">
-                <Text x={9.5} y={9} size={14} line={20} weight={700} color="#14533f">
-                  TH
-                </Text>
-              </AvatarFallback>
-            </Box>
-            <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              {"Tanvir Hasan  ▾"}
-            </Text>
-          </Box>
-        </Box>
-        <Box x={284} y={104} width={1120} height={776}>
-          <Box width={1120} height={66}>
-            <Text size={34} line={39} weight={700} heading color="#102d25">
-              Create listing
-            </Text>
-            <Text y={44} size={15} line={22} color="#66786d">
-              Add the details and photos of your pre-owned product.
-            </Text>
-          </Box>
-          <Box as={Card} y={86} width={1120} height={690} background="#ffffff" radius={12} border="#dfe7de">
-            <LabeledField
-              id="field-1"
-              x={25}
-              y={25}
-              width={1072}
-              label="Listing title"
-              placeholder="Enter a product title"
-            />
-            <LabeledField
-              id="field-2"
-              x={25}
-              y={113}
-              width={1072}
-              label="Description"
-              placeholder="Describe the item and any signs of use."
-              multilineHeight={110}
-            />
-            <Box x={25} y={265} width={1072} height={72}>
-              <LabeledField id="field-3" y={0} width={528} label="Category" placeholder="Select category ▾" />
-              <LabeledField id="field-4" x={544} y={0} width={528} label="Condition" placeholder="Select condition ▾" />
-            </Box>
-            <Box x={25} y={353} width={1072} height={72}>
-              <LabeledField id="field-5" y={0} width={528} label="Price (BDT)" placeholder="Enter a price" />
-              <LabeledField id="field-6" x={544} y={0} width={528} label="Location" placeholder="Enter a location" />
-            </Box>
-            <Box x={25} y={441} width={1072} height={128} background="#f6f8f4" radius={9} border="#dfe7de">
-              <Box x={17} y={11} width={650} height={106}>
-                <Text size={18} line={26} weight={700} color="#182923">
-                  Product photos
-                </Text>
-                <Text y={34} size={14} line={20} color="#66786d">
-                  Upload clear images showing the actual item and condition.
-                </Text>
-                <Action y={62} width={180} height={44} background="#dfe7de" color="#14533f">
-                  Upload images
-                </Action>
-              </Box>
-            </Box>
-            <Text x={25} y={585} size={14} line={20} color="#66786d">
-              Listings are reviewed by the admin before appearing in the marketplace.
-            </Text>
-            <Box x={25} y={621} width={1072} height={44}>
-              <Action width={216} height={44} background="#14533f" color="#ffffff" href="/dashboard/seller/listings">
-                Submit for approval
-              </Action>
-              <Action x={228} width={140} height={44} background="#dfe7de" color="#14533f" href="/dashboard/seller/listings">
-                Cancel
-              </Action>
-            </Box>
-          </Box>
-        </Box>
-      </Screen>
-    </>
+    <DashboardScreen role="SELLER" active="Create Listing" height={1120}>
+      <Heading
+        variant="dashboard"
+        title="Create listing"
+        description="Add the details and photos of your pre-owned product."
+      />
+      <ListingForm />
+    </DashboardScreen>
   );
 }

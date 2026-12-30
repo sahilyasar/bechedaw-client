@@ -1,7 +1,9 @@
+import { BrandPanel } from "@/components/brand";
+import { MobileNavbar } from "@/components/navbar";
+import { Screen, Box, Text, Action, LabeledField } from "@/components/market";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { LabeledField, Screen, Box, Text, Action } from "@/components/market";
-import { BrandPanel, MobileNavigation4 } from "@/components/sections";
+
 export default function Page() {
   return (
     <>
@@ -56,7 +58,7 @@ export default function Page() {
         </Box>
       </Screen>
       <Screen width={390} height={638} background="#f6f8f4">
-        <MobileNavigation4 />
+        <MobileNavbar compact />
         <Box x={16} y={138} width={358} height={452}>
           <Text size={29} line={34} weight={700} heading color="#102d25">
             Welcome back

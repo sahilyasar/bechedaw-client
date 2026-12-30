@@ -17,6 +17,14 @@ All data is illustrative. Prototype links switch screens. Some buttons are visua
 
 ## Layout
 
-Each route has a page.js in src/app. Shared controls live in src/components/market.jsx and repeated sections in src/components/sections.jsx. The layouts use the source frame positions with desktop, tablet and phone variants where supplied. Screens without smaller variants scale to fit. The images in public come from the design export. DM Sans and Manrope are served locally through Fontsource.
+Each route has a `page.js` in `src/app`. Pages pass props to shared components in `src/components`.
+
+- `navbar.jsx` and `footer.jsx` handle public navigation. For example, `<Navbar active="listings" signedIn />` shows the listings tab and account controls.
+- `listing-card.jsx` holds the sample products and renders listing rows for desktop, tablet and phone. Both browse pages use `browse-listings.jsx`.
+- `dashboard-layout.jsx` supplies the role-specific sidebar and header. The dashboard pages pass data to `dashboard-summary.jsx` and `dashboard-table.jsx`.
+- `registration.jsx` and `listing-form.jsx` share the layouts for account types and listing creation or editing.
+- `market.jsx` contains layout and form helpers. The installed shadcn components live in `ui`.
+
+The layouts use the source frame positions with desktop, tablet and phone variants where supplied. Screens without smaller variants scale to fit. The images in public come from the design export. DM Sans and Manrope are served locally through Fontsource.
 
 A live URL and demo accounts will follow deployment and authentication.

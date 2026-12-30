@@ -1,204 +1,79 @@
+import { DashboardScreen } from "@/components/dashboard-layout";
+import { MetricRow, DashboardCharts } from "@/components/dashboard-summary";
 import { DashboardTable } from "@/components/dashboard-table";
+import { Heading } from "@/components/headings";
 import { Card } from "@/components/ui/card";
+import { Box, Text } from "@/components/market";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Screen, Box, Text, Action } from "@/components/market";
-import { Sidebar } from "@/components/sections";
 export default function Page() {
   return (
-    <>
-      <Screen width={1440} height={1141} background="#f6f8f4">
-        <Sidebar role="BUYER" active="Overview" height={1141} />
-        <Box x={248} width={1192} height={76} background="#ffffff">
-          <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
-            {"Buyer  /  Overview"}
-          </Text>
-          <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
-            Notifications
-          </Text>
-          <Box x={793} y={17} width={145} height={42} href="/dashboard/user/menu">
-            <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-              <AvatarFallback className="bg-transparent">
-                <Text x={10.5} y={9} size={14} line={20} weight={700} color="#14533f">
-                  SY
-                </Text>
-              </AvatarFallback>
-            </Box>
-            <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-              {"Sawda Yasar  ▾"}
-            </Text>
-          </Box>
-        </Box>
-        <Box x={284} y={104} width={1120} height={997}>
-          <Box width={1120} height={66}>
-            <Text size={34} line={39} weight={700} heading color="#102d25">
-              Overview
-            </Text>
-            <Text y={44} size={15} line={22} color="#66786d">
-              {"Welcome back, Ayesha. Here's what's happening with your account."}
-            </Text>
-          </Box>
-          <Box y={86} width={1120} height={130}>
-            <Box as={Card} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
-                Total orders
-              </Text>
-              <Text x={19} y={47} size={32} line={37} weight={700} heading color="#102d25">
-                4
-              </Text>
-              <Text x={19} y={92} size={12} line={17} weight={500} color="#14533f">
-                2 completed
-              </Text>
-            </Box>
-            <Box as={Card} x={378.67} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
-                Total spent
-              </Text>
-              <Text x={19} y={47} size={32} line={37} weight={700} heading color="#102d25">
-                ৳ 50,200
-              </Text>
-              <Text x={19} y={92} size={12} line={17} weight={500} color="#14533f">
-                Verified payments
-              </Text>
-            </Box>
-            <Box as={Card} x={757.33} width={362.67} height={130} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={14} line={20} weight={500} color="#66786d">
-                Wishlist
-              </Text>
-              <Text x={19} y={47} size={32} line={37} weight={700} heading color="#102d25">
-                3
-              </Text>
-              <Text x={19} y={92} size={12} line={17} weight={500} color="#14533f">
-                Saved listings
-              </Text>
-            </Box>
-          </Box>
-          <Box y={236} width={1120} height={288}>
-            <Box as={Card} width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
-                Purchases over time
-              </Text>
-              <Text x={19} y={60} size={13} line={19} color="#66786d">
-                Illustrative monthly data
-              </Text>
-              <Box x={19} y={91} width={650} height={190}>
-                <Box x={12} y={111.25} width={94.33} height={33.75} background="#ddefc5" radius={5}></Box>
-                <Text x={51.1} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Jul
-                </Text>
-                <Box x={118.33} y={77.5} width={94.33} height={67.5} background="#ddefc5" radius={5}></Box>
-                <Text x={154.51} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Aug
-                </Text>
-                <Box x={224.67} y={111.25} width={94.33} height={33.75} background="#ddefc5" radius={5}></Box>
-                <Text x={261.02} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Sep
-                </Text>
-                <Box x={331} y={43.75} width={94.33} height={101.25} background="#ddefc5" radius={5}></Box>
-                <Text x={367.66} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Oct
-                </Text>
-                <Box x={437.33} y={77.5} width={94.33} height={67.5} background="#ddefc5" radius={5}></Box>
-                <Text x={473.54} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Nov
-                </Text>
-                <Box x={543.67} y={10} width={94.33} height={135} background="#14533f" radius={5}></Box>
-                <Text x={579.75} y={154} size={12} line={17} weight={500} color="#66786d">
-                  Dec
-                </Text>
-              </Box>
-            </Box>
-            <Box as={Card} x={702} width={418} height={288} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
-                Order status
-              </Text>
-              <Box x={19} y={62} width={382} height={23}>
-                <Text y={1.5} size={14} line={20} weight={500} color="#66786d">
-                  Delivered
-                </Text>
-                <Text x={359.92} y={1.5} size={14} line={20} weight={700} color="#14533f">
-                  2
-                </Text>
-              </Box>
-              <Box x={19} y={99} width={382} height={9} background="#eef3ec" radius={5}>
-                <Box width={191} height={9} background="#14533f" radius={5}></Box>
-              </Box>
-              <Box x={19} y={122} width={382} height={23}>
-                <Text y={1.5} size={14} line={20} weight={500} color="#66786d">
-                  Shipped
-                </Text>
-                <Text x={362.9} y={1.5} size={14} line={20} weight={700} color="#14533f">
-                  1
-                </Text>
-              </Box>
-              <Box x={19} y={159} width={382} height={9} background="#eef3ec" radius={5}>
-                <Box width={95.5} height={9} background="#14533f" radius={5}></Box>
-              </Box>
-              <Box x={19} y={182} width={382} height={23}>
-                <Text y={1.5} size={14} line={20} weight={500} color="#66786d">
-                  Pending
-                </Text>
-                <Text x={362.9} y={1.5} size={14} line={20} weight={700} color="#14533f">
-                  1
-                </Text>
-              </Box>
-              <Box x={19} y={219} width={382} height={9} background="#eef3ec" radius={5}>
-                <Box width={95.5} height={9} background="#14533f" radius={5}></Box>
-              </Box>
-            </Box>
-          </Box>
-          <Box as={Card} y={544} width={1120} height={346} background="#ffffff" radius={12} border="#dfe7de">
-            <Box x={21} y={21} width={1080} height={44}>
-              <Text y={7.5} size={20} line={29} weight={700} color="#182923">
-                Recent orders
-              </Text>
-              <Action x={846} width={216} height={44} background="#dfe7de" color="#14533f" href="/dashboard/user/orders">
-                View all orders
-              </Action>
-            </Box>
-            <DashboardTable
-              title="Recent orders"
-              top={79}
-              columns={["Order ID", "Listing", "Amount", "Payment", "Order status", "Action"]}
-              widths={[145, 236, 165, 140, 164, 230]}
-              rows={[
-                [
-                  "#BD-1048",
-                  "iPhone 13",
-                  "৳ 38,500",
-                  { status: "Paid", tone: "green", width: 45 },
-                  { status: "Shipped", tone: "blue", width: 68 },
-                  { action: "View order" },
-                ],
-                [
-                  "#BD-1031",
-                  "Accent chair",
-                  "৳ 7,500",
-                  { status: "Paid", tone: "green", width: 45 },
-                  { status: "Delivered", tone: "green", width: 75 },
-                  { action: "View order" },
-                ],
-                [
-                  "#BD-1019",
-                  "Wireless headphones",
-                  "৳ 4,200",
-                  { status: "Paid", tone: "green", width: 45 },
-                  { status: "Delivered", tone: "green", width: 75 },
-                  { action: "View order" },
-                ],
-              ]}
-            />
-          </Box>
-          <Box as={Card} y={910} width={1120} height={87} background="#ffffff" radius={12} border="#dfe7de">
-            <Text x={17} y={17} size={17} line={25} weight={700} color="#182923">
-              Recent review
-            </Text>
-            <Text x={17} y={50} size={14} line={20} weight={500} color="#14533f">
-              {"★★★★★   Accent lounge chair · “Exactly as described.”"}
-            </Text>
-          </Box>
-        </Box>
-      </Screen>
-    </>
+    <DashboardScreen role="BUYER" active="Overview" height={1141}>
+      <Heading
+        variant="dashboard"
+        title="Overview"
+        description="Welcome back, Ayesha. Here's what's happening with your account."
+      />
+      <MetricRow
+        y={86}
+        metrics={[
+          { title: "Total orders", value: "4", caption: "2 completed" },
+          { title: "Total spent", value: "৳ 50,200", caption: "Verified payments" },
+          { title: "Wishlist", value: "3", caption: "Saved listings" },
+        ]}
+      />
+      <DashboardCharts
+        y={236}
+        title="Purchases over time"
+        heights={[33.75, 67.5, 33.75, 101.25, 67.5, 135]}
+        breakdown={"Order status"}
+        items={[
+          { label: "Delivered", value: "2", valueX: 359.92, barWidth: 191 },
+          { label: "Shipped", value: "1", valueX: 362.9, barWidth: 95.5 },
+          { label: "Pending", value: "1", valueX: 362.9, barWidth: 95.5 },
+        ]}
+      />
+      <DashboardTable
+        title="Recent orders"
+        y={544}
+        link="/dashboard/user/orders"
+        linkLabel="View all orders"
+        columns={["Order ID", "Listing", "Amount", "Payment", "Order status", "Action"]}
+        widths={[145, 236, 165, 140, 164, 230]}
+        rows={[
+          [
+            "#BD-1048",
+            "iPhone 13",
+            "৳ 38,500",
+            { status: "Paid", tone: "green", width: 45 },
+            { status: "Shipped", tone: "blue", width: 68 },
+            { action: "View order" },
+          ],
+          [
+            "#BD-1031",
+            "Accent chair",
+            "৳ 7,500",
+            { status: "Paid", tone: "green", width: 45 },
+            { status: "Delivered", tone: "green", width: 75 },
+            { action: "View order" },
+          ],
+          [
+            "#BD-1019",
+            "Wireless headphones",
+            "৳ 4,200",
+            { status: "Paid", tone: "green", width: 45 },
+            { status: "Delivered", tone: "green", width: 75 },
+            { action: "View order" },
+          ],
+        ]}
+      />
+      <Box as={Card} y={910} width={1120} height={87} background="#ffffff" radius={12} border="#dfe7de">
+        <Text x={17} y={17} size={17} line={25} weight={700} color="#182923">
+          Recent review
+        </Text>
+        <Text x={17} y={50} size={14} line={20} weight={500} color="#14533f">
+          {"★★★★★   Accent lounge chair · “Exactly as described.”"}
+        </Text>
+      </Box>
+    </DashboardScreen>
   );
 }
