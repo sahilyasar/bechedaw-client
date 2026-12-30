@@ -7,7 +7,7 @@ import { Screen, Box, Text, Action, LabeledField } from "@/components/market";
 export default function Page() {
   return (
     <Screen width={1440} height={1135} background="#f6f8f4">
-      <Navbar signedIn />
+      <Navbar />
       <Box x={64} y={150} width={1312} height={625}>
         <Heading
           variant="page"

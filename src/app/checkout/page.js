@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <Screen width={1440} height={1180} background="#f6f8f4">
-        <Navbar active="listings" signedIn />
+        <Navbar active="listings" />
         <Box x={64} y={150} width={1312} height={670}>
           <Heading
             variant="page"
@@ -108,7 +108,7 @@ export default function Page() {
         <Footer y={862} compact />
       </Screen>
       <Screen width={390} height={990} background="#f6f8f4">
-        <MobileNavbar signedIn />
+        <MobileNavbar />
         <Box x={16} y={138} width={358} height={804}>
           <Text size={27} line={39} weight={700} color="#102d25">
             Secure checkout

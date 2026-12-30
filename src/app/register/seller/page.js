@@ -1,5 +1,4 @@
-import { Registration } from "@/components/registration";
-
+import { RegistrationPage } from "@/components/registration-page";
 export default function Page() {
-  return <Registration seller />;
+  return <RegistrationPage seller />;
 }

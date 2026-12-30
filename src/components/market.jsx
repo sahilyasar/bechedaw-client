@@ -75,7 +75,7 @@ export function Text({ x = 0, y = 0, size, weight, color, heading, line, href, c
   );
 }
 
-export function Action({ x = 0, y = 0, width, height, background, color, href, children }) {
+export function Action({ x = 0, y = 0, width, height, background, color, href, children, submit, google }) {
   const style = { left: x, top: y, width, height, background, color };
   if (href)
     return (
@@ -84,23 +84,67 @@ export function Action({ x = 0, y = 0, width, height, background, color, href, c
       </Link>
     );
   return (
-    <Button className="action" style={style} type="button">
+    <Button
+      className="action"
+      style={style}
+      type={submit || google ? "submit" : "button"}
+      value={google ? "google" : undefined}
+      formNoValidate={google}
+    >
       {children}
     </Button>
   );
 }
 
-export function Field({ id, x = 0, y = 0, width, height, label, placeholder, type = "text", color, size }) {
+export function Field({
+  id,
+  name,
+  autoComplete,
+  x = 0,
+  y = 0,
+  width,
+  height,
+  label,
+  placeholder,
+  type = "text",
+  color,
+  size,
+}) {
   const style = { left: x, top: y, width, height, color, fontSize: size };
 
-  return <Input id={id} aria-label={label} type={type} placeholder={placeholder} className="entry" style={style} />;
+  return (
+    <Input
+      id={id}
+      name={name}
+      autoComplete={autoComplete}
+      required={Boolean(name)}
+      aria-label={label}
+      type={type}
+      placeholder={placeholder}
+      className="entry"
+      style={style}
+    />
+  );
 }
 
 export function Photo({ src, alt }) {
   return <Image src={src} alt={alt} fill unoptimized className="object-cover" />;
 }
 
-export function LabeledField({ id, x, y, width, label, placeholder, type, dark, invalid, multilineHeight }) {
+export function LabeledField({
+  id,
+  name,
+  autoComplete,
+  x,
+  y,
+  width,
+  label,
+  placeholder,
+  type,
+  dark,
+  invalid,
+  multilineHeight,
+}) {
   const height = multilineHeight || 46;
   return (
     <Box as={FormField} x={x} y={y} width={width} height={height + 26}>
@@ -120,6 +164,8 @@ export function LabeledField({ id, x, y, width, label, placeholder, type, dark, 
           <Textarea id={id} className="message-input" placeholder={placeholder} />
         ) : (
           <Field
+            name={name}
+            autoComplete={autoComplete}
             id={id}
             x={13}
             y={1}

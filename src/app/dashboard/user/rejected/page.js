@@ -6,7 +6,7 @@ import { Screen, Box, Text, Action } from "@/components/market";
 export default function Page() {
   return (
     <Screen width={1440} height={980} background="#f6f8f4">
-      <Navbar signedIn />
+      <Navbar />
       <Box as={Card} x={380} y={220} width={680} height={360} background="#ffffff" radius={12} border="#dfe7de">
         <Badge className="status absolute" style={{ left: 31, top: 31, width: 72, background: "#fce8e7", color: "#b73839" }}>
           Rejected

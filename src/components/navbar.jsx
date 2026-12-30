@@ -1,3 +1,6 @@
+"use client";
+import { authClient } from "@/lib/auth-client";
+import { dashboardFor } from "@/lib/dashboard";
 import { Brand } from "@/components/brand";
 import { Box, Text, Action, Field } from "@/components/market";
 import { InputGroup } from "@/components/ui/input-group";
@@ -45,7 +48,7 @@ function NavigationTabs({ active, signedIn }) {
     </Box>
   );
 }
-function AccountControls({ signedIn, wideSearch }) {
+function AccountControls({ signedIn, wideSearch, accountUrl }) {
   return (
     <Box x={signedIn ? 918 : 953} y={15} width={signedIn ? 458 : 423} height={46}>
       <Box as={InputGroup} y={1} width={228} height={44} background="#f6f8f4" radius={10} border="#dfe7de">
@@ -59,7 +62,7 @@ function AccountControls({ signedIn, wideSearch }) {
           <Text y={12} size={14} line={20} weight={500} color="#14533f" href="/dashboard/user/wishlist">
             {"♡   Wishlist"}
           </Text>
-          <Action x={84} y={1} width={132} height={42} background="#dfe7de" color="#14533f" href="/dashboard/user/menu">
+          <Action x={84} y={1} width={132} height={42} background="#dfe7de" color="#14533f" href={accountUrl}>
             My account ▾
           </Action>
         </Box>
@@ -76,7 +79,13 @@ function AccountControls({ signedIn, wideSearch }) {
     </Box>
   );
 }
-export function Navbar({ active = "home", signedIn = false, inactive = false, wideSearch = false }) {
+export function Navbar({ active = "home", inactive = false, wideSearch = false }) {
+  const { data } = authClient.useSession();
+  const signedIn = Boolean(data);
+  const dashboard = data ? dashboardFor(data.user) : "/login";
+  const accountUrl = ["/dashboard/user", "/dashboard/admin", "/dashboard/seller"].includes(dashboard)
+    ? dashboard + "/menu"
+    : dashboard;
   return (
     <div inert={inactive}>
       <Box width={1440} height={103} background="#ffffff">
@@ -91,14 +100,16 @@ export function Navbar({ active = "home", signedIn = false, inactive = false, wi
         <Box y={26} width={1440} height={76}>
           <Brand x={64} y={20.5} />
           <NavigationTabs active={active} signedIn={signedIn} />
-          <AccountControls signedIn={signedIn} wideSearch={wideSearch} />
+          <AccountControls accountUrl={accountUrl} signedIn={signedIn} wideSearch={wideSearch} />
         </Box>
         <Box as={Separator} y={102} width={1440} height={1} background="#dfe7de"></Box>
       </Box>
     </div>
   );
 }
-export function MobileNavbar({ home = false, compact = false, signedIn = false, menuOpen = false }) {
+export function MobileNavbar({ home = false, compact = false, menuOpen = false }) {
+  const { data } = authClient.useSession();
+  const signedIn = Boolean(data);
   return (
     <Box width={390} height={116} background="#ffffff">
       <Box x={16} y={16} width={358} height={38}>

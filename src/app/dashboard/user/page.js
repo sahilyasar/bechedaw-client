@@ -8,11 +8,7 @@ import { Box, Text } from "@/components/market";
 export default function Page() {
   return (
     <DashboardScreen role="BUYER" active="Overview" height={1141}>
-      <Heading
-        variant="dashboard"
-        title="Overview"
-        description="Welcome back, Ayesha. Here's what's happening with your account."
-      />
+      <Heading variant="dashboard" title="Overview" description="Welcome back. Here's what's happening with your account." />
       <MetricRow
         y={86}
         metrics={[

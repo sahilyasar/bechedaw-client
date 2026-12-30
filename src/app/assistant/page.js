@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <>
       <Screen width={1440} height={1080} background="#f6f8f4">
-        <Navbar active="listings" signedIn />
+        <Navbar active="listings" />
         <Box x={64} y={150} width={1312} height={790}>
           <Box width={1312} height={790}>
             <Box as={Card} width={312} height={790} background="#ffffff" radius={12} border="#dfe7de">
@@ -90,7 +90,7 @@ export default function Page() {
         </Box>
       </Screen>
       <Screen width={390} height={860} background="#f6f8f4">
-        <MobileNavbar compact signedIn />
+        <MobileNavbar compact />
         <Box x={16} y={138} width={358} height={677}>
           <Text size={27} line={39} weight={700} color="#102d25">
             Bechedaw Assistant

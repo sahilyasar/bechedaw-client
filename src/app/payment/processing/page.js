@@ -6,7 +6,7 @@ import { Screen, Box, Text } from "@/components/market";
 export default function Page() {
   return (
     <Screen width={1440} height={980} background="#f6f8f4">
-      <Navbar active="listings" signedIn inactive />
+      <Navbar active="listings" inactive />
       <Box as={Card} x={400} y={250} width={640} height={222} background="#ffffff" radius={12} border="#dfe7de">
         <Badge
           className="status absolute"

@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <>
       <Screen width={1440} height={1725} background="#f6f8f4">
-        <Navbar active="listings" signedIn />
+        <Navbar active="listings" />
         <Box x={64} y={150} width={1312} height={1215}>
           <Text size={13} line={19} color="#66786d">
             {"Home  /  Electronics  /  iPhone 13"}
@@ -117,7 +117,7 @@ export default function Page() {
         <Footer y={1407} />
       </Screen>
       <Screen width={390} height={934} background="#f6f8f4">
-        <MobileNavbar signedIn />
+        <MobileNavbar />
         <Box x={16} y={138} width={358} height={748}>
           <Box width={358} height={270} radius={12} clip>
             <Box y={-45.13} width={1074} height={720.53} clip>

@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/alert";
 export default function Page() {
   return (
     <Screen width={1440} height={980} background="#f6f8f4">
-      <Navbar active="listings" signedIn />
+      <Navbar active="listings" />
       <Box x={64} y={150} width={1312} height={683}>
         <Box as={Card} width={860} height={335} background="#ffffff" radius={12} border="#dfe7de">
           <Text x={25} y={25} size={25} line={36} weight={700} color="#14533f">

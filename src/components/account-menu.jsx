@@ -1,3 +1,4 @@
+import { Logout, AccountName } from "@/components/session-controls";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Box, Text, Action, Photo } from "@/components/market";
@@ -73,7 +74,7 @@ export function AccountMenu({ role }) {
       border="#dfe7de"
     >
       <Text x={17} y={17} size={17} line={25} weight={700} color="#182923">
-        {account.name}
+        <AccountName />
       </Text>
       <Badge
         className="status absolute"
@@ -82,22 +83,38 @@ export function AccountMenu({ role }) {
         {role}
       </Badge>
       <Box as={Separator} x={17} y={91} width={248} height={1} background="#dfe7de" />
-      {account.links.map((link, i) => (
-        <Box
-          key={link.title}
-          x={17}
-          y={102 + i * 50}
-          width={248}
-          height={40}
-          background={i === 0 ? "#e8f1e8" : undefined}
-          radius={6}
-          href={link.href}
-        >
-          <Text x={8} y={10} size={14} line={20} weight={500} color={link.title === "Logout" ? "#b73839" : "#182923"}>
-            {link.title}
-          </Text>
-        </Box>
-      ))}
+      {account.links.map((link, i) =>
+        link.title === "Logout" ? (
+          <Logout
+            key={link.title}
+            style={{
+              top: 102 + i * 50,
+              left: 17,
+              width: 248,
+              height: 40,
+              paddingLeft: 8,
+              color: "#b73839",
+              fontSize: 14,
+              fontWeight: 500,
+            }}
+          />
+        ) : (
+          <Box
+            key={link.title}
+            x={17}
+            y={102 + i * 50}
+            width={248}
+            height={40}
+            background={i === 0 ? "#e8f1e8" : undefined}
+            radius={6}
+            href={link.href}
+          >
+            <Text x={8} y={10} size={14} line={20} weight={500} color={link.title === "Logout" ? "#b73839" : "#182923"}>
+              {link.title}
+            </Text>
+          </Box>
+        ),
+      )}
     </Box>
   );
 }

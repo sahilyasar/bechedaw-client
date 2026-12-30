@@ -1,3 +1,4 @@
+import { Logout, AccountName } from "@/components/session-controls";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { Screen, Box, Text, Action, Field } from "@/components/market";
@@ -56,20 +57,12 @@ function DashboardSidebar({ role, active, height }) {
       <Action x={20} y={bottom} width={208} height={44} background="#dfe7de" color="#14533f" href={items[0].href + "/menu"}>
         ← Back to website
       </Action>
-      <Text x={20} y={bottom + 56} size={14} line={20} weight={500} color="#ddefc5" href="/">
-        Logout
-      </Text>
+      <Logout style={{ left: 20, top: bottom + 56, fontSize: 14, fontWeight: 500, color: "#ddefc5" }} />
     </Box>
   );
 }
 
-const accounts = {
-  BUYER: { name: "Sawda Yasar", initials: "SY", offset: 10.5, width: 145 },
-  SELLER: { name: "Tanvir Hasan", initials: "TH", offset: 9.5, width: 149 },
-  ADMIN: { name: "Admin", initials: "A", offset: 14, width: 106 },
-};
 function DashboardHeader({ role, title }) {
-  const account = accounts[role];
   return (
     <Box x={248} width={1192} height={76} background="#ffffff">
       <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
@@ -78,16 +71,17 @@ function DashboardHeader({ role, title }) {
       <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
         Notifications
       </Text>
-      <Box x={793} y={17} width={account.width} height={42} href={menus[role][0].href + "/menu"}>
+      <Box x={793} y={17} width={260} height={42} href={menus[role][0].href + "/menu"}>
         <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
           <AvatarFallback className="bg-transparent">
-            <Text x={account.offset} y={9} size={14} line={20} weight={700} color="#14533f">
-              {account.initials}
+            <Text x={10} y={9} size={14} line={20} weight={700} color="#14533f">
+              <AccountName initials />
             </Text>
           </AvatarFallback>
         </Box>
         <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-          {account.name + "  ▾"}
+          <AccountName />
+          {"  ▾"}
         </Text>
       </Box>
     </Box>
