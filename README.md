@@ -1,52 +1,139 @@
 # Bechedaw.com
 
-A community marketplace for pre-owned goods. This frontend reproduces the Assignment 10 Figma prototype with Next.js App Router, React, Tailwind CSS and the existing shadcn/ui controls.
+[Live marketplace](https://bechedaw-client-olive-gamma.vercel.app/) · [Browse listings](https://bechedaw-client-olive-gamma.vercel.app/listings) · [Sign in](https://bechedaw-client-olive-gamma.vercel.app/login) · [Express API](https://bechedaw-server-mu-ruddy.vercel.app/)
+
+Bechedaw helps people in Bangladesh buy and sell pre-owned goods. Buyers can compare listings and check seller reviews before paying. Sellers can give unused items a second life and manage each sale from listing to delivery.
+
+[Client repository](https://github.com/sahilyasar/bechedaw-client) · [Server repository](https://github.com/sahilyasar/Bechedaw-Server)
+
+## Demo accounts
+
+Use the [login page](https://bechedaw-client-olive-gamma.vercel.app/login) to access each role. The dashboard opens according to the signed-in account.
+
+| Role | Email | Password | What to try |
+| --- | --- | --- | --- |
+| Buyer | nadia@gmail.com | `S@hil1234` | Save an item and open checkout |
+| Seller | nawa@gmail.com | `S@hil1234` | Submit a listing and manage shipments |
+| Admin | spysahil3@gmail.com | `S@hil1234` | Review applications and moderate listings |
+
+Use sample data only. Please leave the account passwords and roles unchanged for other reviewers.
+
+## Key features
+
+- **Product discovery** — Search, filter and sort listings, browse categories, and compare photos, seller ratings and related items.
+- **Shopping assistant** — Ask for product suggestions and follow links to matching listings. The Express server handles Gemini requests.
+- **Buyer dashboard** — Manage a wishlist, track orders, request refunds and review a seller after confirming delivery.
+- **Seller dashboard** — Apply with a business name and description. After approval, create listings, edit photos, track sales and update shipping status.
+- **Admin dashboard** — Review seller applications, manage user access and categories, moderate listings and reviews, and handle refund requests.
+- **Analytics** — Dashboard summaries and charts use data aggregated by the Express API from MongoDB.
+
+### Checkout and payment
+
+The buyer selects **Buy Now**, enters shipping details and continues to SSLCOMMERZ. Express checks the listing and price, reserves the item and verifies the gateway response before confirming the purchase. A unique transaction ID identifies each payment attempt.
+
+Use sandbox credentials for testing. A full payment on the hosted deployment still needs verification.
 
 ## Run locally
 
-Run `npm ci`. Set the following server settings in a local, untracked `.env` file.
+Use Node.js 24, npm, Git and a MongoDB deployment that supports transactions, such as Atlas or a local replica set. Both applications use the same `BecheDaw` database.
 
-| Variable | Purpose |
-| --- | --- |
-| BETTER_AUTH_URL | Local origin `http://localhost:3000` |
-| BETTER_AUTH_SECRET | A unique, randomly generated Better Auth secret |
-| MONGODB_URI | Connection string with access to the BecheDaw database |
-| GOOGLE_CLIENT_ID | Google web application client ID |
-| GOOGLE_CLIENT_SECRET | Matching Google OAuth client secret |
+### 1. Clone both repositories
 
-Register `http://localhost:3000/api/auth/callback/google` as the local redirect URI in the [Google provider setup](https://www.better-auth.com/docs/authentication/google). Use the deployed origin for production.
+```bash
+git clone https://github.com/sahilyasar/bechedaw-client.git
+git clone https://github.com/sahilyasar/Bechedaw-Server.git bechedaw-server
+```
 
-Run `npm run dev`, then visit [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run build` before publishing.
+### 2. Configure the environment
 
-## Connect the marketplace
+Create an untracked `.env` in each repository root. Replace the placeholders with your own values. Keep secrets out of Git and public variables.
 
-Run the Express server alongside Next.js. The client defaults to `http://localhost:8000`. Set `NEXT_PUBLIC_API_URL` to the browser-accessible Express origin before building if it differs. Omit the trailing `/api`. The public URL must contain no secrets.
+**Client · `bechedaw-client/.env`**
 
-Use the same `BETTER_AUTH_URL` on both servers. Express must be able to reach the Next.js endpoint `/api/auth/jwks`. Both services must use the same MongoDB database. Next.js defaults to `BecheDaw` and supports `MONGODB_DB` for isolated tests. Seller approvals require MongoDB transaction support.
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:8000
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=<random-secret>
+MONGODB_URI=<mongodb-connection-string>
+GOOGLE_CLIENT_ID=<google-oauth-client-id>
+GOOGLE_CLIENT_SECRET=<google-oauth-client-secret>
+```
 
-- Browse `/listings` and select a listing to see its photos, seller, reviews summary and related items.
-- Sign in at `/login`. The `/dashboard` route chooses the workspace from the current account. Buyers can save items, manage purchases and apply to sell.
-- Approved sellers can submit listings, edit photos and update deliveries. Administrators manage users, applications, categories, listings, reviews and order refunds.
-- The local Express version must include its order and review modules. Deploy those routes with the server before testing a hosted client.
+Generate a local authentication secret with `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. For Google sign-in, register `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI.
+
+**Server · `bechedaw-server/.env`**
+
+```dotenv
+PORT=8000
+MONGODB_URI=<same-mongodb-connection-string>
+BETTER_AUTH_URL=http://localhost:3000
+IMGBB_API_KEY=<imgbb-key>
+GEMINI_API_KEY=<gemini-key>
+GEMINI_MODEL=gemini-3.5-flash-lite
+SSLCOMMERZ_STORE_ID=<sandbox-store-id>
+SSLCOMMERZ_STORE_PASS=<sandbox-store-password>
+SSLCOMMERZ_STORE_IS_LIVE=false
+PAYMENT_CALLBACK_ORIGIN=<public-https-origin-for-express>
+```
+
+For local payment tests, point the callback origin at a public HTTPS tunnel to port 8000. ImgBB uploads are public even while a listing awaits approval. Removing a listing does not delete its hosted photos.
+
+### 3. Start the applications
+
+From the directory containing both repositories, run each block in a separate terminal.
+
+**Express API**
+
+```bash
+cd bechedaw-server
+npm ci
+npm run dev
+```
+
+**Next.js client**
+
+```bash
+cd bechedaw-client
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000) and check the [categories endpoint](http://localhost:8000/api/categories). A fresh database needs categories and approved listings before products appear.
+
+## Deployment
+
+| Variable | Project | Hosted value |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | Client | `https://bechedaw-server-mu-ruddy.vercel.app` |
+| `BETTER_AUTH_URL` | Both | `https://bechedaw-client-olive-gamma.vercel.app` |
+| `PAYMENT_CALLBACK_ORIGIN` | Server | `https://bechedaw-server-mu-ruddy.vercel.app` |
+
+Set the API origin without `/api`. The client adds it to each request. Express uses the frontend origin for CORS and JWT verification. Register the deployed Google callback at `https://bechedaw-client-olive-gamma.vercel.app/api/auth/callback/google`. Redeploy each affected project after changing its variables.
 
 ## Code guide
 
-Page files in `src/app` assemble components or redirect legacy URLs. Shared sections live in `src/components`.
+| Location in this repository | Responsibility |
+| --- | --- |
+| `src/app` | Pages, layouts and Better Auth route handlers |
+| `src/components/home` and `src/components/listings` | Homepage sections and catalog controls |
+| `src/lib/auth.js` and `src/lib/auth-client.js` | Server authentication and browser session access |
+| `src/lib/api.js` | Express requests and bearer tokens for protected routes |
+| `src/proxy.js` | Dashboard access and role redirects |
 
-- `home/` contains the banner, categories, featured and latest listings, shopping steps, benefits and seller invitation. `HomeLayout` places the navbar and footer around the desktop and mobile sections.
-- `listings/catalog.jsx` reads the URL filters and loads the catalog once for the desktop, tablet and mobile layouts. Search, filters, results and pagination are separate components.
-- `marketplace-layout.jsx` provides the page frame for About, Contact, Terms, Categories and the assistant.
-- `auth/login-form.jsx` shares the login fields between phone and desktop. `auth-form.jsx` handles Better Auth submissions.
+## npm packages
 
-- `src/lib/api.js` handles API requests. Private calls obtain a Better Auth JWT and send it as a bearer token. Public browsing works without a session.
-- `src/components/listing-card.jsx` and `listing-details.jsx` render marketplace data. The listing editor uses multipart form data for photos.
-- `records.jsx` describes dashboard tables and computes summaries from accessible records. The transactions view uses order payment data. `workspace.jsx` shares form and dashboard controls.
-- `src/components/ui` contains the installed shadcn components. The layouts use the Figma frame dimensions, DM Sans and Manrope. Screens without smaller variants scale to fit.
+The client [package.json](./package.json) and server [package.json](https://github.com/sahilyasar/Bechedaw-Server/blob/main/package.json) specify versions.
 
-## Current limits
+| Purpose | Packages |
+| --- | --- |
+| Frontend | `next`, `react`, `react-dom` |
+| Authentication and data | `better-auth`, `@better-auth/mongo-adapter`, `mongodb`, `jose` |
+| Components and styling | `tailwindcss`, `@base-ui/react`, `@shadcn/react`, `shadcn`, `class-variance-authority`, `cn`, `lucide-react`, `tw-animate-css` |
+| Forms and interaction | `cmdk`, `input-otp`, `react-day-picker`, `date-fns`, `embla-carousel-react`, `react-resizable-panels` |
+| Charts, fonts and highlighting | `recharts`, `@fontsource-variable/dm-sans`, `@fontsource-variable/manrope`, `shiki` |
+| Express API and integrations | `express`, `cors`, `dotenv`, `sharp`, `sslcommerz-lts` |
+| Development and tests | `@tailwindcss/turbopack`, `babel-plugin-react-compiler`, `eslint`, `eslint-config-next`, `mingo` |
 
-Order creation, payment processing, AI chat, notifications and contact submissions have no corresponding Express routes. Checkout shows the selected listing and an availability message. Existing orders can still be managed. Dashboard charts use client-side totals while a dedicated analytics service is unavailable.
+## Checks
 
-## Images
-
-Set `IMGBB_API_KEY` in the Express server environment and restart Express. Profile and category uploads use the authenticated `POST /api/images` endpoint. Listing uploads use the listing form. New photos are public on ImgBB, including photos on pending listings. Removing a listing does not delete its hosted photos. Existing MongoDB photos still work. Seller applications require only business name and description.
+Run `npm run lint` and `npm run build` in the client repository. Run `npm test` in the server repository. After deployment, verify public listings, sign-in, dashboard refresh for each role and a sandbox checkout.
