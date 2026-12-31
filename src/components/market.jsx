@@ -75,7 +75,7 @@ export function Text({ x = 0, y = 0, size, weight, color, heading, line, href, c
   );
 }
 
-export function Action({ x = 0, y = 0, width, height, background, color, href, children, submit, google }) {
+export function Action({ x = 0, y = 0, width, height, background, color, href, children, submit, google, disabled }) {
   const style = { left: x, top: y, width, height, background, color };
   if (href)
     return (
@@ -85,6 +85,7 @@ export function Action({ x = 0, y = 0, width, height, background, color, href, c
     );
   return (
     <Button
+      disabled={disabled}
       className="action"
       style={style}
       type={submit || google ? "submit" : "button"}

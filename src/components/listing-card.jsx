@@ -1,204 +1,92 @@
+"use client";
+import Image from "next/image";
+import { origin, useApi, money } from "@/lib/api";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Box, Text, Action, Photo } from "@/components/market";
+import { Box, Text, Action } from "@/components/market";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const products = {
-  phone: {
-    title: "iPhone 13 · 128GB",
-    condition: "Like new",
-    category: "Electronics",
-    description: "Excellent battery, original box.",
-    price: "৳ 38,500",
-    city: "Dhaka",
-    image: "/products.png",
-    column: 0,
-    bottom: false,
-    href: "/listings/iphone-13",
-  },
-  laptop: {
-    title: "MacBook Air M1",
-    condition: "Used",
-    category: "Electronics",
-    description: "8GB RAM, 256GB SSD.",
-    price: "৳ 56,000",
-    city: "Dhanmondi",
-    image: "/products.png",
-    column: 1,
-    bottom: false,
-  },
-  chair: {
-    title: "Accent lounge chair",
-    condition: "Like new",
-    category: "Furniture",
-    description: "Comfortable and barely used.",
-    price: "৳ 7,500",
-    city: "Rajshahi",
-    image: "/products.png",
-    column: 2,
-    bottom: false,
-  },
-  camera: {
-    title: "Mirrorless camera",
-    condition: "Used",
-    category: "Electronics",
-    description: "Includes lens and strap.",
-    price: "৳ 29,000",
-    city: "Chattogram",
-    image: "/products.png",
-    column: 0,
-    bottom: true,
-  },
-  bicycle: {
-    title: "City commuter bicycle",
-    condition: "Used",
-    category: "Vehicles",
-    description: "Smooth gears, recently serviced.",
-    price: "৳ 12,500",
-    city: "Dhaka",
-    image: "/products.png",
-    column: 1,
-    bottom: true,
-    shortTitle: "City commuter\nbicycle",
-  },
-  headphones: {
-    title: "Wireless headphones",
-    condition: "Refurbished",
-    category: "Electronics",
-    description: "Clear audio, tested battery.",
-    price: "৳ 4,200",
-    city: "Sylhet",
-    image: "/products.png",
-    column: 2,
-    bottom: true,
-  },
-  books: {
-    title: "Book bundle · 4 titles",
-    condition: "Used",
-    category: "Books",
-    description: "Well cared for, light wear.",
-    price: "৳ 1,100",
-    city: "Dhaka",
-    image: "/more-products.png",
-    column: 0,
-    bottom: false,
-  },
-  bag: {
-    title: "Canvas backpack",
-    condition: "Like new",
-    category: "Fashion",
-    description: "Roomy and lightly used.",
-    price: "৳ 2,400",
-    city: "Rajshahi",
-    image: "/more-products.png",
-    column: 1,
-    bottom: false,
-  },
-  blender: {
-    title: "Countertop blender",
-    condition: "Used",
-    category: "Home Appliances",
-    description: "Fully working, cleaned.",
-    price: "৳ 3,200",
-    city: "Dhaka",
-    image: "/more-products.png",
-    column: 2,
-    bottom: false,
-  },
-  desk: {
-    title: "Compact study desk",
-    condition: "Used",
-    category: "Furniture",
-    description: "Solid top, sturdy legs.",
-    price: "৳ 5,900",
-    city: "Chattogram",
-    image: "/more-products.png",
-    column: 0,
-    bottom: true,
-  },
-  cityBike: {
-    title: "Classic city bicycle",
-    condition: "Used",
-    category: "Vehicles",
-    description: "Basket and smooth gears.",
-    price: "৳ 10,500",
-    city: "Sylhet",
-    image: "/more-products.png",
-    column: 1,
-    bottom: true,
-  },
-  watch: {
-    title: "Fitness smartwatch",
-    condition: "Like new",
-    category: "Electronics",
-    description: "Includes charging cable.",
-    price: "৳ 2,950",
-    city: "Khulna",
-    image: "/more-products.png",
-    column: 2,
-    bottom: true,
-  },
-};
-const categories = [
-  { title: "Electronics", description: "Phones & gadgets", product: "phone" },
-  { title: "Furniture", description: "Home & living", product: "chair" },
-  { title: "Vehicles", description: "Bikes & more", product: "bicycle" },
-  { title: "Books", description: "Read & learn", product: "books" },
-  { title: "Fashion", description: "Clothing & bags", product: "bag" },
-  { title: "Appliances", description: "For your home", product: "blender" },
-];
-const badgeWidths = { "Like new": 70, Used: 50, Refurbished: 91 };
-
-// Each exported product sheet has three columns and two rows.
-const crops = {
-  desktop: { width: 310, height: 216, sheetHeight: 623.92, top: -47.98, bottom: -359.94 },
-  mobile: { width: 157, height: 118, sheetHeight: 315.99, top: -20, bottom: -177.99 },
-  tablet: { width: 336, height: 118, sheetHeight: 676.25, top: -110.06, bottom: -448.19 },
-  category: { width: 175, height: 86, sheetHeight: 352.22, top: -45.05, bottom: -221.16 },
-};
+const badgeWidths = { "Like new": 70, Used: 50, Refurbished: 91, New: 48 };
 function ProductPhoto({ product, layout, inset }) {
-  const crop = crops[layout];
+  const [width, height] = { desktop: [310, 216], tablet: [336, 118], mobile: [157, 118] }[layout];
   return (
-    <Box x={inset} y={inset} width={crop.width} height={crop.height} radius={layout === "desktop" ? 0 : 8} clip>
-      <Box
-        x={-product.column * crop.width}
-        y={product.bottom ? crop.bottom : crop.top}
-        width={crop.width * 3}
-        height={crop.sheetHeight}
-        clip
-      >
-        <Photo src={product.image} alt={product.title} />
-      </Box>
+    <Box x={inset} y={inset} width={width} height={height} radius={layout === "desktop" ? 0 : 8} clip>
+      {product.image && <Image unoptimized fill className="object-cover" src={product.image} alt={product.title} />}
     </Box>
   );
 }
-export function CategoryRow({ y }) {
+function preview(value, length) {
+  const label = value?.replace(/\s+/g, " ") || "";
+  return label.length > length ? label.slice(0, length) + "…" : label;
+}
+function card(item, layout) {
+  return {
+    ...item,
+    title: preview(item.title, layout === "mobile" ? 16 : 28),
+    description: preview(item.description, 38),
+    category: preview(item.category?.name, 22),
+    city: preview(item.location, 18),
+    price: money(item.price),
+    condition: { "like-new": "Like new", new: "New", refurbished: "Refurbished", used: "Used" }[item.condition],
+    image: item.images?.[0] && origin + item.images[0],
+    href: "/listings/details?id=" + item._id,
+  };
+}
+export function CategoryRow({ y, mobile = false, all = false }) {
+  const { data, error } = useApi("/categories", false);
   return (
-    <Box y={y} width={1312} height={205}>
-      {categories.map((category, index) => (
-        <Box
-          key={category.title}
-          as={Card}
-          x={index * 221}
-          width={205}
-          height={205}
-          background="#ffffff"
-          radius={12}
-          border="#dfe7de"
-        >
-          <ProductPhoto product={products[category.product]} layout="category" inset={15} />
-          <Text x={15} y={109} size={17} line={25} weight={700} color="#14533f">
-            {category.title}
-          </Text>
-          <Text x={15} y={142} size={13} line={19} color="#66786d">
-            {category.description}
-          </Text>
-          <Text x={15} y={169} size={13} line={19} weight={600} color="#14533f">
-            Explore →
-          </Text>
-        </Box>
-      ))}
+    <Box y={y} width={mobile ? 358 : 1312} height={205}>
+      <div className={mobile ? "grid grid-cols-2 gap-3" : "flex gap-4 overflow-x-auto"}>
+        {!data?.length && (error || (data ? "No categories yet." : "Loading…"))}
+        {data?.slice(0, all ? data.length : 6).map((item) => (
+          <a className="shrink-0" key={item._id} href={"/listings?category=" + item._id}>
+            <Card
+              className={
+                mobile
+                  ? "h-[60px] p-3 flex-row items-center"
+                  : "w-[205px] h-[205px] p-[15px] gap-[7px] rounded-xl shadow-none"
+              }
+            >
+              {item.image && (
+                <Image
+                  unoptimized
+                  width={175}
+                  height={86}
+                  className={mobile ? "size-9 rounded-lg object-cover" : "h-[86px] rounded-lg object-cover"}
+                  src={item.image}
+                  alt=""
+                />
+              )}
+              <strong className="truncate text-[#14533f]">{item.name}</strong>
+              {!mobile && (
+                <>
+                  <span className="text-[13px] truncate text-[#66786d]">{item.description}</span>
+                  <b className="text-[13px] text-[#14533f]">Explore →</b>
+                </>
+              )}
+            </Card>
+          </a>
+        ))}
+      </div>
     </Box>
+  );
+}
+export function Feed({ y, layout = "desktop", offset = 0, path = "/listings/featured?limit=4" }) {
+  const { data, error } = useApi(path, false);
+  const mobile = layout === "mobile";
+  if (!data?.items.length)
+    return offset ? null : (
+      <Box y={y} width={mobile ? 358 : 1312} height={100}>
+        {error || (data ? "No listings yet." : "Loading…")}
+      </Box>
+    );
+  return (
+    <ListingRow
+      y={y}
+      layout={layout}
+      spacing={mobile ? 185 : 334}
+      items={data.items.slice(offset, offset + (mobile ? 2 : 4))}
+    />
   );
 }
 function ConditionBadge({ condition, x, y }) {
@@ -277,7 +165,7 @@ function CompactListingCard({ x, product, layout }) {
       <Text x={9} y={228 + extra} size={12} line={17} color="#66786d">
         {product.city}
       </Text>
-      <DetailsAction x={9} y={251 + extra} width={crops[layout].width} linked={product.href}>
+      <DetailsAction x={9} y={251 + extra} width={mobile ? 157 : 336} linked={product.href}>
         Details
       </DetailsAction>
     </Box>
@@ -288,9 +176,9 @@ export function ListingRow({ items, y, spacing, layout = "desktop" }) {
     <Box y={y} width={spacing * items.length} height={layout === "desktop" ? 443 : 304}>
       {items.map((item, index) =>
         layout === "desktop" ? (
-          <ListingCard key={item} x={index * spacing} product={products[item]} />
+          <ListingCard key={item._id} x={index * spacing} product={card(item, layout)} />
         ) : (
-          <CompactListingCard key={item} x={index * spacing} product={products[item]} layout={layout} />
+          <CompactListingCard key={item._id} x={index * spacing} product={card(item, layout)} layout={layout} />
         ),
       )}
     </Box>
@@ -306,5 +194,33 @@ export function ListingSkeleton({ x }) {
       <Box as={Skeleton} x={13} y={313} width={170} height={13} background="#eef3ec" radius={5}></Box>
       <Box as={Skeleton} x={13} y={338} width={284} height={44} background="#dfe7de" radius={8}></Box>
     </Box>
+  );
+}
+
+export function Latest({ path }) {
+  const { data, error } = useApi(path, false);
+  return (
+    <>
+      <h2 className="font-bold text-2xl mb-4">Latest listings</h2>
+      <div className="flex gap-6">
+        {!data?.items.length && (error || (data ? "No new listings yet." : "Loading…"))}
+        {data?.items.map((item) => (
+          <a key={item._id} className="w-[310px]" href={"/listings/details?id=" + item._id}>
+            <Card className="p-4 rounded-xl shadow-none gap-2">
+              <Image
+                width={278}
+                height={82}
+                className="h-[82px] rounded-lg object-cover"
+                src={origin + item.images[0]}
+                alt={item.title}
+                unoptimized
+              />
+              <strong className="truncate">{item.title}</strong>
+              <span>{money(item.price)}</span>
+            </Card>
+          </a>
+        ))}
+      </div>
+    </>
   );
 }

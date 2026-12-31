@@ -1,7 +1,7 @@
 import { Brand } from "@/components/brand";
 import { Footer } from "@/components/footer";
 import { Heading } from "@/components/headings";
-import { CategoryRow, ListingRow } from "@/components/listing-card";
+import { CategoryRow, Feed, Latest } from "@/components/listing-card";
 import { Navbar, MobileNavbar } from "@/components/navbar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +38,7 @@ export default function Page() {
                 </Action>
               </Box>
               <Text x={42} y={397} size={13} line={19} weight={500} color="#ddefc5">
-                {"Verified sellers  •  Secure checkout  •  Community reviews"}
+                {"Verified sellers  •  Saved favourites  •  Community reviews"}
               </Text>
             </Box>
             <Box x={642} width={670} height={480} clip>
@@ -62,7 +62,7 @@ export default function Page() {
               Browse all listings
             </Action>
           </Box>
-          <ListingRow y={925} spacing={334} items={["phone", "laptop", "chair", "camera"]} />
+          <Feed y={925} />
           <Box y={1396} width={1312} height={282} background="#e8f1e8" radius={16}>
             <Box x={28} y={28} width={1256} height={66}>
               <Text size={32} line={37} weight={700} heading color="#102d25">
@@ -91,10 +91,10 @@ export default function Page() {
               </Box>
               <Box as={Card} x={636} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
                 <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
-                  Pay securely
+                  Save favourites
                 </Text>
                 <Text x={21} y={57} size={14} line={20} color="#66786d">
-                  Complete a protected checkout.
+                  Keep finds on your wishlist.
                 </Text>
               </Box>
               <Box as={Card} x={954} width={300} height={140} background="#ffffff" radius={12} border="#dfe7de">
@@ -129,10 +129,10 @@ export default function Page() {
             </Box>
             <Box as={Card} x={528} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
               <Text x={21} y={21} size={18} line={26} weight={700} color="#14533f">
-                Secure payments
+                Order tracking
               </Text>
               <Text x={21} y={57} size={14} line={20} color="#66786d">
-                Pay through a gateway.
+                Follow order updates.
               </Text>
             </Box>
             <Box as={Card} x={792} width={252} height={140} background="#ffffff" radius={12} border="#dfe7de">
@@ -157,53 +157,12 @@ export default function Page() {
                 AI shopping assistant
               </Text>
               <Text x={21} y={57} size={14} line={20} color="#66786d">
-                Get tailored recommendations.
+                Search the latest listings.
               </Text>
             </Box>
           </Box>
           <Box y={1966} width={1312} height={220}>
-            <Box width={1312} height={64}>
-              <Heading
-                variant="section"
-                title="Loved by the community"
-                description="Sample testimonials for the prototype."
-              />
-            </Box>
-            <Box y={78} width={1312} height={142}>
-              <Box as={Card} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
-                <Text x={21} y={21} size={15} line={22} weight={700} color="#14533f">
-                  ★★★★★
-                </Text>
-                <Text x={21} y={51} size={15} line={22} weight={500} color="#182923">
-                  {"“I found a great laptop within my budget. It was\nexactly as described.”"}
-                </Text>
-                <Text x={21} y={103} size={13} line={19} color="#66786d">
-                  Ayesha R. · Buyer
-                </Text>
-              </Box>
-              <Box as={Card} x={444} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
-                <Text x={21} y={21} size={15} line={22} weight={700} color="#14533f">
-                  ★★★★★
-                </Text>
-                <Text x={21} y={51} size={15} line={22} weight={500} color="#182923">
-                  “Listing my old furniture was straightforward and fast.”
-                </Text>
-                <Text x={21} y={81} size={13} line={19} color="#66786d">
-                  Tanvir H. · Seller
-                </Text>
-              </Box>
-              <Box as={Card} x={888} width={424} height={142} background="#ffffff" radius={12} border="#dfe7de">
-                <Text x={21} y={21} size={15} line={22} weight={700} color="#14533f">
-                  ★★★★★
-                </Text>
-                <Text x={21} y={51} size={15} line={22} weight={500} color="#182923">
-                  {"“The verified seller badge made me feel more\ncomfortable buying.”"}
-                </Text>
-                <Text x={21} y={103} size={13} line={19} color="#66786d">
-                  Nabila S. · Buyer
-                </Text>
-              </Box>
-            </Box>
+            <Latest path="/listings/latest?limit=4" />
           </Box>
           <Box y={2214} width={1312} height={164} background="#ddefc5" radius={16}>
             <Box x={28} y={48} width={920} height={68}>
@@ -244,65 +203,12 @@ export default function Page() {
           <Text y={516} size={27} line={39} weight={700} color="#102d25">
             Shop by category
           </Text>
-          <Box y={573} width={358} height={60}>
-            <Box as={Card} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
-                Electronics
-              </Text>
-              <Text x={11} y={38} size={12} line={17} color="#66786d">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
-                Furniture
-              </Text>
-              <Text x={11} y={38} size={12} line={17} color="#66786d">
-                Explore →
-              </Text>
-            </Box>
-          </Box>
-          <Box y={651} width={358} height={60}>
-            <Box as={Card} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
-                Vehicles
-              </Text>
-              <Text x={11} y={38} size={12} line={17} color="#66786d">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
-                Books
-              </Text>
-              <Text x={11} y={38} size={12} line={17} color="#66786d">
-                Explore →
-              </Text>
-            </Box>
-          </Box>
-          <Box y={729} width={358} height={60}>
-            <Box as={Card} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
-                Fashion
-              </Text>
-              <Text x={11} y={38} size={12} line={17} color="#66786d">
-                Explore →
-              </Text>
-            </Box>
-            <Box as={Card} x={185} width={173} height={60} background="#ffffff" radius={12} border="#dfe7de">
-              <Text x={11} y={11} size={15} line={22} weight={700} color="#14533f">
-                Appliances
-              </Text>
-              <Text x={11} y={38} size={12} line={17} color="#66786d">
-                Explore →
-              </Text>
-            </Box>
-          </Box>
+          <CategoryRow mobile y={573} />
           <Text y={807} size={27} line={39} weight={700} color="#102d25">
             Featured finds
           </Text>
-          <ListingRow y={864} spacing={185} items={["phone", "laptop"]} layout="mobile" />
-          <ListingRow y={1186} spacing={185} items={["chair", "camera"]} layout="mobile" />
+          <Feed y={864} layout="mobile" />
+          <Feed y={1186} layout="mobile" offset={2} />
           <Text y={1508} size={27} line={39} weight={700} color="#102d25">
             How it works
           </Text>
@@ -324,10 +230,10 @@ export default function Page() {
           </Box>
           <Box as={Card} y={1747} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">
             <Text x={13} y={13} size={16} line={23} weight={700} color="#14533f">
-              Pay securely
+              Save favourites
             </Text>
             <Text x={13} y={41} size={13} line={19} color="#66786d">
-              Complete a secure transaction.
+              Keep finds on your wishlist.
             </Text>
           </Box>
           <Box as={Card} y={1838} width={358} height={73} background="#ffffff" radius={12} border="#dfe7de">

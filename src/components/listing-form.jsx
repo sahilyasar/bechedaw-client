@@ -1,110 +1,160 @@
-import { Card } from "@/components/ui/card";
-import { Box, Text, Action, Photo, LabeledField } from "@/components/market";
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { api, useApi, money } from "@/lib/api";
+import { Control, conditions, State } from "./controls";
+import { Workspace, Panel, Submit, Change, Facts } from "./workspace";
+import { Photo } from "./market";
 
-export function ListingForm({ editing = false }) {
+function PrivateImage({ path }) {
+  const [url, setUrl] = useState("");
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    let preview;
+    api(path.slice(4))
+      .then((blob) => {
+        if (!active) return;
+        preview = URL.createObjectURL(blob);
+        setUrl(preview);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      });
+    return () => {
+      active = false;
+      if (preview) URL.revokeObjectURL(preview);
+    };
+  }, [path]);
   return (
-    <Box as={Card} y={86} width={1120} height={690} background="#ffffff" radius={12} border="#dfe7de">
-      <LabeledField
-        id="field-1"
-        x={25}
-        y={25}
-        width={1072}
-        label="Listing title"
-        placeholder={editing ? "MacBook Air M1" : "Enter a product title"}
-        dark={editing}
-      />
-      <LabeledField
-        id="field-2"
-        x={25}
-        y={113}
-        width={1072}
-        label="Description"
-        placeholder={
-          editing ? "8GB RAM, 256GB SSD. Good condition, charger included." : "Describe the item and any signs of use."
-        }
-        multilineHeight={110}
-      />
-      <Box x={25} y={265} width={1072} height={72}>
-        <LabeledField
-          id="field-3"
-          y={0}
-          width={528}
+    <div className="relative w-40 h-28 rounded-lg overflow-hidden">
+      {url ? <Photo src={url} alt="Listing photo" /> : <State request={{ error }} />}
+    </div>
+  );
+}
+function Editor({ item, back }) {
+  const categories = useApi("/categories", false);
+  async function save(values, form) {
+    if (!values.images.size) form.delete("images");
+    await api(item ? "/listings/" + item._id : "/listings", item ? "PATCH" : "POST", form);
+    back();
+  }
+  if (!categories.data) return <State request={categories} />;
+  return (
+    <Submit label="Submit for review" save={save}>
+      <Control name="title" label="Listing title" defaultValue={item?.title} maxLength={150} required />
+      <div className="grid grid-cols-2 gap-4">
+        <Control
+          name="categoryId"
           label="Category"
-          placeholder={editing ? "Electronics ▾" : "Select category ▾"}
-          dark={editing}
+          options={categories.data}
+          empty="Select category"
+          required
+          defaultValue={item?.categoryId}
         />
-        <LabeledField
-          id="field-4"
-          x={544}
-          y={0}
-          width={528}
-          label="Condition"
-          placeholder={editing ? "Used ▾" : "Select condition ▾"}
-          dark={editing}
+        <Control name="condition" label="Condition" options={conditions} defaultValue={item?.condition} />
+        <Control name="price" label="Price (৳)" type="number" min=".01" step=".01" defaultValue={item?.price} required />
+        <Control name="location" label="Location" defaultValue={item?.location} required maxLength={200} />
+      </div>
+      <Control
+        name="description"
+        type="textarea"
+        label="Description"
+        defaultValue={item?.description}
+        required
+        maxLength={5000}
+      />
+      <Control
+        name="images"
+        label={item ? "Replace all photos (optional)" : "Upload 1–4 photos (up to 5 MB each)"}
+        type="file"
+        multiple
+        required={!item}
+        accept="image/jpeg,image/png,image/webp"
+      />
+    </Submit>
+  );
+}
+function Moderation({ item, reload }) {
+  const path = "/admin/listings/" + item._id;
+  async function decide(values) {
+    await api(path + "/status", "PATCH", { ...values, updatedAt: item.updatedAt });
+    reload();
+  }
+  return (
+    <>
+      <Facts
+        values={{
+          Title: item.title,
+          Description: item.description,
+          Seller: item.seller?.name,
+          Category: item.category?.name,
+          Condition: item.condition,
+          Location: item.location,
+          Price: money(item.price),
+        }}
+      />
+      {item.status === "pending" && (
+        <Submit save={decide} label="Save decision">
+          <Control label="Decision" name="status" options={["approved", "rejected"]} empty="Choose a decision" required />
+          <Control name="feedback" label="Feedback" maxLength={1000} />
+        </Submit>
+      )}
+      {["approved", "active"].includes(item.status) && (
+        <Change
+          path={path + "/featured"}
+          label={item.isFeatured ? "Remove feature" : "Feature listing"}
+          body={{ isFeatured: !item.isFeatured }}
+          after={reload}
         />
-      </Box>
-      <Box x={25} y={353} width={1072} height={72}>
-        <LabeledField
-          id="field-5"
-          y={0}
-          width={528}
-          label="Price (BDT)"
-          placeholder={editing ? "56000" : "Enter a price"}
-          dark={editing}
-        />
-        <LabeledField
-          id="field-6"
-          x={544}
-          y={0}
-          width={528}
-          label="Location"
-          placeholder={editing ? "Dhanmondi, Dhaka" : "Enter a location"}
-          dark={editing}
-        />
-      </Box>
-      <Box x={25} y={441} width={1072} height={128} background="#f6f8f4" radius={9} border="#dfe7de">
-        {editing && (
-          <Box x={17} y={16} width={128} height={96} radius={8} clip>
-            <Box x={-128} y={-16.41} width={384} height={257.62} clip>
-              <Photo src="/products.png" alt="Product image · MacBook Air M1" />
-            </Box>
-          </Box>
+      )}
+    </>
+  );
+}
+export default function ListingForm({ admin = false, create = false }) {
+  const router = useRouter();
+  const id = useSearchParams().get("id");
+  const request = useApi(!create && id ? (admin ? "/admin/listings/" : "/listings/mine/") + encodeURIComponent(id) : null);
+  const item = request.data;
+  function back() {
+    router.push(admin ? "/dashboard/admin/listings" : "/dashboard/seller/listings");
+  }
+  return (
+    <Workspace
+      role={admin ? "ADMIN" : "SELLER"}
+      active={admin ? "Manage Listings" : create ? "Create Listing" : "My Listings"}
+      title={admin ? "Review listing" : create ? "Create Listing" : "Edit listing"}
+    >
+      <Panel>
+        {!create && !id ? (
+          "Choose a listing first."
+        ) : !create && !item ? (
+          <State request={request} />
+        ) : (
+          <>
+            {item && (
+              <>
+                <div className="flex gap-4">
+                  {item.images.map((path) => (
+                    <PrivateImage key={path} path={path} />
+                  ))}
+                </div>
+                <Facts values={{ Status: item.status, Feedback: item.feedback }} />
+              </>
+            )}
+            {admin ? <Moderation item={item} reload={request.reload} /> : <Editor item={item} back={back} />}
+            {item && (
+              <Change
+                method="DELETE"
+                path={(admin ? "/admin" : "") + "/listings/" + item._id}
+                label="Delete listing"
+                confirmText="Remove this listing?"
+                after={back}
+              />
+            )}
+          </>
         )}
-        <Box x={editing ? 163 : 17} y={11} width={650} height={106}>
-          <Text size={18} line={26} weight={700} color="#182923">
-            Product photos
-          </Text>
-          <Text y={34} size={14} line={20} color="#66786d">
-            Upload clear images showing the actual item and condition.
-          </Text>
-          <Action y={62} width={180} height={44} background="#dfe7de" color="#14533f">
-            {editing ? "Replace images" : "Upload images"}
-          </Action>
-        </Box>
-      </Box>
-      <Text x={25} y={585} size={14} line={20} color="#66786d">
-        Listings are reviewed by the admin before appearing in the marketplace.
-      </Text>
-      <Box x={25} y={621} width={1072} height={44}>
-        <Action width={216} height={44} background="#14533f" color="#ffffff" href="/dashboard/seller/listings">
-          {editing ? "Save changes" : "Submit for approval"}
-        </Action>
-        <Action x={228} width={140} height={44} background="#dfe7de" color="#14533f" href="/dashboard/seller/listings">
-          Cancel
-        </Action>
-        {editing && (
-          <Action
-            x={380}
-            width={170}
-            height={44}
-            background="#b73839"
-            color="#ffffff"
-            href="/dashboard/seller/listings/delete"
-          >
-            Delete listing
-          </Action>
-        )}
-      </Box>
-    </Box>
+      </Panel>
+    </Workspace>
   );
 }

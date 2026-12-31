@@ -30,16 +30,16 @@ export function MetricRow({ y, metrics }) {
     </Box>
   );
 }
-const months = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
 const labelPositions = [51.1, 154.51, 261.02, 367.66, 473.54, 579.75];
-function MonthlyChart({ title, heights }) {
+function MonthlyChart({ title, months, heights }) {
   return (
     <Box as={Card} width={686} height={288} background="#ffffff" radius={12} border="#dfe7de">
       <Text x={19} y={19} size={20} line={29} weight={700} color="#182923">
         {title}
       </Text>
       <Text x={19} y={60} size={13} line={19} color="#66786d">
-        Illustrative monthly data
+        Last six months
       </Text>
       <Box x={19} y={91} width={650} height={190}>
         {months.map((month, index) => (
@@ -83,10 +83,10 @@ function Breakdown({ title, items }) {
     </Box>
   );
 }
-export function DashboardCharts({ y, title, heights, breakdown, items }) {
+export function DashboardCharts({ y, title, months, heights, breakdown, items }) {
   return (
     <Box y={y} width={1120} height={288}>
-      <MonthlyChart title={title} heights={heights} />
+      <MonthlyChart title={title} months={months} heights={heights} />
       <Breakdown title={breakdown} items={items} />
     </Box>
   );

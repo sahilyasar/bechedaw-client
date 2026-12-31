@@ -29,7 +29,6 @@ export function MenuBackdrop({ browseHref }) {
 
 const accounts = {
   Buyer: {
-    name: "Sawda Yasar",
     width: 54,
     links: [
       { title: "Dashboard", href: "/dashboard/user" },
@@ -39,7 +38,6 @@ const accounts = {
     ],
   },
   Seller: {
-    name: "Tanvir Hasan",
     width: 53,
     links: [
       { title: "Dashboard", href: "/dashboard/seller" },
@@ -50,7 +48,6 @@ const accounts = {
     ],
   },
   Admin: {
-    name: "Admin",
     width: 58,
     links: [
       { title: "Dashboard", href: "/dashboard/admin" },

@@ -40,8 +40,8 @@ export default function Page() {
               placeholder="Tell us how we can help"
               multilineHeight={130}
             />
-            <Action x={25} y={379} width={738} height={44} background="#14533f" color="#ffffff">
-              Send message
+            <Action disabled x={25} y={379} width={738} height={44} background="#14533f" color="#ffffff">
+              Messaging unavailable
             </Action>
           </Box>
           <Box as={Card} x={810} y={46.5} width={502} height={355} background="#ffffff" radius={12} border="#dfe7de">

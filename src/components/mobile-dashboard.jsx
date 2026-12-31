@@ -3,10 +3,10 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Screen, Box, Text, Action } from "@/components/market";
 
-export function MobileDashboard({ role, roleWidth, title, metrics, items }) {
+export function MobileDashboard({ role, roleWidth, title, metrics, items, message }) {
   const buyer = role === "Buyer";
   return (
-    <Screen width={390} height={1000} background="#f6f8f4">
+    <Screen width={390} height={Math.max(1000, 480 + items.length * 173)} background="#f6f8f4">
       <Box width={390} height={62} background="#102d25">
         <Brand x={14} y={13.5} light />
         <Action
@@ -53,9 +53,14 @@ export function MobileDashboard({ role, roleWidth, title, metrics, items }) {
         <Text y={280} size={21} line={30} weight={700} color="#182923">
           Recent activity
         </Text>
+        {message && (
+          <Text y={320} size={15} line={21}>
+            {message}
+          </Text>
+        )}
         {items.map((item, index) => (
           <Box
-            key={item.title}
+            key={item.href}
             as={Card}
             y={317 + 173 * index}
             width={358}
@@ -65,10 +70,10 @@ export function MobileDashboard({ role, roleWidth, title, metrics, items }) {
             border="#dfe7de"
           >
             <Text x={15} y={15} size={16} line={23} weight={700} color="#182923">
-              {item.title}
+              {item.title?.slice(0, 33)}
             </Text>
             <Text x={15} y={45} size={13} line={19} color="#66786d">
-              {item.description}
+              {item.description?.slice(0, 42)}
             </Text>
             <Badge
               className={item.pending ? "status absolute yellow" : "status absolute green"}
@@ -76,7 +81,7 @@ export function MobileDashboard({ role, roleWidth, title, metrics, items }) {
             >
               {item.status}
             </Badge>
-            <Action x={15} y={107} width={330} height={44} background="#dfe7de" color="#14533f">
+            <Action href={item.href} x={15} y={107} width={330} height={44} background="#dfe7de" color="#14533f">
               View details
             </Action>
           </Box>

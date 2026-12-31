@@ -4,7 +4,7 @@ import { dashboardFor } from "@/lib/dashboard";
 
 export async function proxy(request) {
   const path = request.nextUrl.pathname;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await auth.api.getSession({ headers: request.headers, query: { disableCookieCache: true } });
   const go = (url) => NextResponse.redirect(new URL(url, request.url));
 
   if (!session) return go("/login");

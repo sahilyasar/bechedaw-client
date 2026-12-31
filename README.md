@@ -4,7 +4,7 @@ A community marketplace for pre-owned goods. This frontend reproduces the Assign
 
 ## Run locally
 
-Run `npm ci`. Set the following server-only values in a local, untracked `.env` file.
+Run `npm ci`. Set the following server settings in a local, untracked `.env` file.
 
 | Variable | Purpose |
 | --- | --- |
@@ -18,25 +18,24 @@ Register `http://localhost:3000/api/auth/callback/google` as the local redirect 
 
 Run `npm run dev`, then visit [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run build` before publishing.
 
-## Explore the prototype
+## Connect the marketplace
 
-- Start at `/`, browse `/listings`, or open `/listings/iphone-13` for the sample detail view.
-- Preview `/register`, `/register/seller`, `/checkout` and `/assistant`.
-- Register a buyer or seller and sign in at `/login`. Buyers land on `/dashboard/user`. New sellers see `/dashboard/seller/application` while awaiting approval. Only approved sellers and admins can enter their respective workspaces.
-- See sample states at `/listings/empty`, `/listings/loading`, `/payment/failed` and `/unauthorized`.
+Run the Express server alongside Next.js. The client defaults to `http://localhost:8000`. Set `NEXT_PUBLIC_API_URL` to the browser-accessible Express origin before building if it differs. Omit the trailing `/api`. The public URL must contain no secrets.
 
-Better Auth stores accounts and sessions in MongoDB. Email registration, login, Google OAuth and logout use the auth API. Dashboard content, profile fields, listings, payments and assistant responses remain illustrative.
+Use the same `BETTER_AUTH_URL` on both servers. Express must be able to reach the Next.js endpoint `/api/auth/jwks`. Both services must use the same MongoDB database. Next.js defaults to `BecheDaw` and supports `MONGODB_DB` for isolated tests. Seller approvals require MongoDB transaction support.
 
-## Layout
+- Browse `/listings` and select a listing to see its photos, seller, reviews summary and related items.
+- Sign in at `/login`. The `/dashboard` route chooses the workspace from the current account. Buyers can save items, manage purchases and apply to sell.
+- Approved sellers can submit listings, edit photos and update deliveries. Administrators manage users, applications, categories, listings, reviews and order refunds.
+- The local Express version must include its order and review modules. Deploy those routes with the server before testing a hosted client.
 
-Each route has a `page.js` in `src/app`. Pages pass props to shared components in `src/components`.
+## Code guide
 
-- `navbar.jsx` and `footer.jsx` handle public navigation. The navbar reads the current session to show account controls.
-- `listing-card.jsx` holds the sample products and renders listing rows for desktop, tablet and phone. Both browse pages use `browse-listings.jsx`.
-- `dashboard-layout.jsx` supplies the role-specific sidebar and header. The dashboard pages pass data to `dashboard-summary.jsx` and `dashboard-table.jsx`.
-- `registration.jsx` and `listing-form.jsx` share the layouts for account types and listing creation or editing.
-- `market.jsx` contains layout and form helpers. The installed shadcn components live in `ui`.
+- `src/lib/api.js` handles API requests. Private calls obtain a Better Auth JWT and send it as a bearer token. Public browsing works without a session.
+- `src/components/listing-card.jsx` and `listing-details.jsx` render marketplace data. The listing editor uses multipart form data for photos.
+- `records.jsx` describes dashboard tables and computes summaries from accessible records. The transactions view uses order payment data. `workspace.jsx` shares form and dashboard controls.
+- `src/components/ui` contains the installed shadcn components. The layouts use the Figma frame dimensions, DM Sans and Manrope. Screens without smaller variants scale to fit.
 
-The layouts use the source frame positions with desktop, tablet and phone variants where supplied. Screens without smaller variants scale to fit. The images in public come from the design export. DM Sans and Manrope are served locally through Fontsource.
+## Current limits
 
-A live URL and demo accounts will follow deployment and authentication.
+Order creation, payment processing, AI chat, notifications and contact submissions have no corresponding Express routes. Checkout shows the selected listing and an availability message. Existing orders can still be managed. Dashboard charts use client-side totals while a dedicated analytics service is unavailable.

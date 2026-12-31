@@ -61,14 +61,20 @@ export default function Page() {
               background="#ffffff"
               radius={8}
               border="#dfe7de"
-              href="/dashboard/user/orders"
+              href={
+                data.user.role === "admin"
+                  ? "/dashboard/admin/orders"
+                  : data.user.sellerStatus === "approved"
+                    ? "/dashboard/seller/purchases"
+                    : "/dashboard/user/orders"
+              }
             >
               <Text x={13} y={12} size={15} line={22} weight={500} color="#182923">
-                My Orders
+                {data.user.role === "admin" ? "Manage Orders" : "My Orders"}
               </Text>
             </Box>
             <Box
-              href="/dashboard/user/profile"
+              href={data.user.sellerStatus === "approved" ? "/dashboard/seller/profile" : "/dashboard/user/profile"}
               y={505}
               width={358}
               height={46}

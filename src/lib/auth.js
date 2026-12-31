@@ -2,12 +2,13 @@ import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware, getOAuthState } from "better-auth/api";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { jwt } from "better-auth/plugins";
 import { registrationError } from "./registration";
 
 const client = new MongoClient(process.env.MONGODB_URI);
 
 export const auth = betterAuth({
-  database: mongodbAdapter(client.db("BecheDaw"), { client }),
+  database: mongodbAdapter(client.db(process.env.MONGODB_DB || "BecheDaw"), { client }),
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
   socialProviders: {
     google: {
@@ -40,6 +41,14 @@ export const auth = betterAuth({
           return { data: { ...user, role: "user" } };
         },
       },
+    },
+  },
+  plugins: [jwt()],
+  session: {
+    cookieCache: {
+      enabled: true,
+      strategy: "jwt",
+      maxAge: 7 * 24 * 60 * 60,
     },
   },
 });

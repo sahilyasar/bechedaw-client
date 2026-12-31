@@ -1,3 +1,4 @@
+import { isValidElement } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -5,7 +6,14 @@ import { Box, Text, Action } from "@/components/market";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 
 function CellValue({ value }) {
-  if (typeof value === "string") return value;
+  if (isValidElement(value)) return value;
+  if (value == null) return "—";
+  if (typeof value !== "object")
+    return (
+      <span className="block truncate" title={String(value)}>
+        {value}
+      </span>
+    );
   if (value.href) return <Link href={value.href}>{value.action}</Link>;
   if (value.action) return <strong>{value.action}</strong>;
   return (

@@ -51,12 +51,24 @@ function NavigationTabs({ active, signedIn }) {
 function AccountControls({ signedIn, wideSearch, accountUrl }) {
   return (
     <Box x={signedIn ? 918 : 953} y={15} width={signedIn ? 458 : 423} height={46}>
-      <Box as={InputGroup} y={1} width={228} height={44} background="#f6f8f4" radius={10} border="#dfe7de">
-        <Field x={9} y={12} width={132} height={20} label="Search" placeholder="Search finds…" size={14} color="#66786d" />
-        <Action x={147} y={4} width={wideSearch ? 83 : 72} height={36} background="#14533f" color="#ffffff" href="/listings">
-          Search
-        </Action>
-      </Box>
+      <form action="/listings">
+        <Box as={InputGroup} y={1} width={228} height={44} background="#f6f8f4" radius={10} border="#dfe7de">
+          <Field
+            name="search"
+            x={9}
+            y={12}
+            width={132}
+            height={20}
+            label="Search"
+            placeholder="Search finds…"
+            size={14}
+            color="#66786d"
+          />
+          <Action x={147} y={4} width={wideSearch ? 83 : 72} height={36} background="#14533f" color="#ffffff" submit>
+            Search
+          </Action>
+        </Box>
+      </form>
       {signedIn ? (
         <Box x={242} y={1} width={216} height={44}>
           <Text y={12} size={14} line={20} weight={500} color="#14533f" href="/dashboard/user/wishlist">
@@ -80,7 +92,7 @@ function AccountControls({ signedIn, wideSearch, accountUrl }) {
   );
 }
 export function Navbar({ active = "home", inactive = false, wideSearch = false }) {
-  const { data } = authClient.useSession();
+  const { data } = authClient.useSession({ query: { disableCookieCache: true } });
   const signedIn = Boolean(data);
   const dashboard = data ? dashboardFor(data.user) : "/login";
   const accountUrl = ["/dashboard/user", "/dashboard/admin", "/dashboard/seller"].includes(dashboard)
@@ -126,18 +138,21 @@ export function MobileNavbar({ home = false, compact = false, menuOpen = false }
           {signedIn ? "Account ▾" : "Menu ☰"}
         </Action>
       </Box>
-      <Box as={InputGroup} x={16} y={62} width={358} height={44} background="#f6f8f4" radius={8} border="#dfe7de">
-        <Field
-          x={11}
-          y={12}
-          width={333}
-          height={20}
-          label="Search"
-          placeholder="Search pre-owned goods…"
-          size={14}
-          color="#66786d"
-        />
-      </Box>
+      <form action="/listings">
+        <Box as={InputGroup} x={16} y={62} width={358} height={44} background="#f6f8f4" radius={8} border="#dfe7de">
+          <Field
+            name="search"
+            x={11}
+            y={12}
+            width={333}
+            height={20}
+            label="Search"
+            placeholder="Search pre-owned goods…"
+            size={14}
+            color="#66786d"
+          />
+        </Box>
+      </form>
     </Box>
   );
 }

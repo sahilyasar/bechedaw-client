@@ -1,5 +1,4 @@
-import { BrowseListings } from "@/components/browse-listings";
-
+import { redirect } from "next/navigation";
 export default function Page() {
-  return <BrowseListings page={2} />;
+  redirect("/listings?page=2");
 }

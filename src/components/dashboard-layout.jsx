@@ -1,8 +1,7 @@
 import { Logout, AccountName } from "@/components/session-controls";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
-import { Screen, Box, Text, Action, Field } from "@/components/market";
-import { InputGroup } from "@/components/ui/input-group";
+import { Screen, Box, Text, Action } from "@/components/market";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar";
@@ -54,7 +53,7 @@ function DashboardSidebar({ role, active, height }) {
           </SidebarMenuItem>
         ))}
       </SidebarMenu>
-      <Action x={20} y={bottom} width={208} height={44} background="#dfe7de" color="#14533f" href={items[0].href + "/menu"}>
+      <Action x={20} y={bottom} width={208} height={44} background="#dfe7de" color="#14533f" href="/">
         ← Back to website
       </Action>
       <Logout style={{ left: 20, top: bottom + 56, fontSize: 14, fontWeight: 500, color: "#ddefc5" }} />
@@ -84,21 +83,6 @@ function DashboardHeader({ role, title }) {
           {"  ▾"}
         </Text>
       </Box>
-    </Box>
-  );
-}
-
-export function DashboardFilters({ placeholder, filters, y = 86 }) {
-  return (
-    <Box y={y} width={1120} height={48}>
-      <Box as={InputGroup} y={1} width={538} height={46} background="#ffffff" radius={8} border="#dfe7de">
-        <Field x={13} y={13} width={510} height={20} label="Search" placeholder={placeholder} size={14} color="#66786d" />
-      </Box>
-      {filters.map((label, index) => (
-        <Action key={label} x={550 + index * 197} y={2} width={185} height={44} background="#dfe7de" color="#14533f">
-          {label}
-        </Action>
-      ))}
     </Box>
   );
 }
