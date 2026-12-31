@@ -1,4 +1,6 @@
-import { redirect } from "next/navigation";
+import PaymentLayout from "@/components/payment-layout";
+import PaymentResult from "@/components/payment-result";
+
 export default function Page() {
-  redirect("/dashboard/user/orders");
+  return <PaymentLayout><PaymentResult /></PaymentLayout>;
 }

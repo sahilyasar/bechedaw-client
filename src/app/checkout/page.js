@@ -1,4 +1,6 @@
-import Details from "@/components/listing-details";
-export default function Checkout() {
-  return <Details checkout />;
+import PaymentLayout from "@/components/payment-layout";
+import Checkout from "@/components/checkout";
+
+export default function Page() {
+  return <PaymentLayout><Checkout /></PaymentLayout>;
 }

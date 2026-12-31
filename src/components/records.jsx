@@ -26,6 +26,17 @@ function badge(status) {
   };
 }
 const records = {
+  transactions: {
+    title: "Transactions",
+    path: "/payments/admin",
+    filters: { status: ["paid", "pending", "review", "cancelled", "failed", "expired"] },
+    columns: ["Transaction", "Buyer", "Seller", "Amount", "Method", "Status", "Date", "Order"],
+    row: (p) => [
+      p.transactionId, p.buyer?.name, p.seller?.name, money(p.amount), p.method,
+      { status: p.status, tone: p.status === "paid" ? "green" : ["review", "pending"].includes(p.status) ? "yellow" : "red", width: 100 },
+      date(p.createdAt), p.orderId ? link("/dashboard/admin/orders/details", p.orderId, "View order") : "—",
+    ],
+  },
   users: {
     title: "Manage Users",
     path: "/admin/users",
@@ -277,6 +288,9 @@ export default function Records({ role, kind }) {
                 />
               ))}
               <Save>Apply</Save>
+              {((kind === "orders" && role === "BUYER") || kind === "purchases") && (
+                <a className="font-semibold" href="/payment/history">Payment history</a>
+              )}
               {config.create && (
                 <a href={config.create} className="font-semibold">
                   + Create
