@@ -1,15 +1,15 @@
 import { Box, Screen } from "../market";
 import { Navbar, MobileNavbar } from "../navbar";
-import { Footer, MobileFooter } from "../footer";
+import { Footer } from "../footer";
 export function HomeLayout({ mobile = false, children }) {
   if (mobile)
     return (
-      <Screen width={390} height={2308} background="#f6f8f4">
+      <Screen width={390} height={2714} background="#f6f8f4">
         <MobileNavbar />
-        <Box x={16} y={138} width={358} height={2122}>
+        <Box x={16} y={138} width={358} height={1991}>
           {children}
-          <MobileFooter />
         </Box>
+        <Footer mobile />
       </Screen>
     );
   return (
@@ -18,7 +18,7 @@ export function HomeLayout({ mobile = false, children }) {
       <Box x={64} y={144} width={1312} height={2378}>
         {children}
       </Box>
-      <Footer y={2564} />
+      <Footer />
     </Screen>
   );
 }

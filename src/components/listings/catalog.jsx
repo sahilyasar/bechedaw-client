@@ -46,7 +46,7 @@ function CatalogLayout({ layout, width, request, values, filters }) {
           </Box>
         </Box>
       </Box>
-      {desktop && <Footer y={1516} />}
+      {desktop && <Footer />}
     </Screen>
   );
 }

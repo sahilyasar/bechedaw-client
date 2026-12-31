@@ -66,7 +66,7 @@ export function Navbar({ active = "home" }) {
               key={link.key}
               href={link.href}
               aria-current={active === link.key ? "page" : undefined}
-              className="flex h-full items-center gap-1.5 border-b-2 border-transparent pt-0.5 text-[#52675c] hover:text-[#14533f] aria-[current=page]:border-[#14533f] aria-[current=page]:font-bold aria-[current=page]:text-[#14533f]"
+              className="relative flex h-full items-center gap-1.5 text-[#52675c] hover:text-[#14533f] aria-[current=page]:font-bold aria-[current=page]:text-[#14533f]"
             >
               {link.key === "assistant" && <Sparkles size={16} className="text-[#14533f]" />}
               {link.title}

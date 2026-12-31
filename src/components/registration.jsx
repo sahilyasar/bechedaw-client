@@ -30,7 +30,7 @@ export function Registration({ seller = false }) {
       </div>
       <AuthField name="name" label="Full name" autoComplete="name" placeholder="Enter your name" />
       <AuthField name="email" label="Email address" autoComplete="email" placeholder="you@example.com" type="email" />
-      <AuthField name="image" label="Profile photo (optional)" type="file" accept="image/png,image/jpeg,image/webp" />
+      <AuthField name="profilePhoto" label="Profile photo (optional)" type="file" accept="image/png,image/jpeg,image/webp" />
       <div>
         <AuthField
           name="password"

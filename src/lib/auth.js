@@ -26,6 +26,10 @@ export const auth = betterAuth({
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== "/sign-up/email") return;
+      const image = ctx.body.image;
+      if (image && (!URL.canParse(image) || !["https:", "http:"].includes(new URL(image).protocol))) {
+        throw new APIError("BAD_REQUEST", { message: "Invalid profile image. Please select your photo again." });
+      }
       const message = registrationError(ctx.body);
       if (message) throw new APIError("BAD_REQUEST", { message });
     }),

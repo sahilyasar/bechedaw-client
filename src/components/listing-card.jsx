@@ -71,22 +71,27 @@ export function CategoryRow({ y, mobile = false, all = false }) {
     </Box>
   );
 }
-export function Feed({ y, layout = "desktop", offset = 0, path = "/listings/featured?limit=4" }) {
-  const { data, error } = useApi(path, false);
-  const mobile = layout === "mobile";
-  if (!data?.items.length)
-    return offset ? null : (
+export function Feed({ y, mobile = false, path }) {
+  const { data, error } = useApi(path || "/listings/featured?limit=4", false);
+  const items = data?.items || [];
+  const needsMore = !path && data && items.length < 4;
+  const popular = useApi(needsMore ? "/listings?sort=popular&limit=4" : null, false);
+  const extras = (popular.data?.items || []).filter((item) => !items.some((pick) => pick._id === item._id));
+  const listings = [...items, ...extras].slice(0, 4);
+  const loading = !data || (needsMore && !popular.data);
+
+  if (!listings.length)
+    return (
       <Box y={y} width={mobile ? 358 : 1312} height={100}>
-        {error || (data ? "No listings yet." : "Loading…")}
+        {error || popular.error || (loading ? "Loading…" : "No listings yet.")}
       </Box>
     );
+  if (!mobile) return <ListingRow y={y} layout="desktop" spacing={334} items={listings} />;
   return (
-    <ListingRow
-      y={y}
-      layout={layout}
-      spacing={mobile ? 185 : 334}
-      items={data.items.slice(offset, offset + (mobile ? 2 : 4))}
-    />
+    <>
+      <ListingRow y={y} layout="mobile" spacing={185} items={listings.slice(0, 2)} />
+      <ListingRow y={y + 322} layout="mobile" spacing={185} items={listings.slice(2)} />
+    </>
   );
 }
 function ConditionBadge({ condition, x, y }) {

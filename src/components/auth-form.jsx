@@ -30,6 +30,7 @@ export function AuthForm({ register = false, seller = false, children }) {
     const accountType = seller ? "seller" : "buyer";
     const email = fields.get("email").trim();
     const password = fields.get("password");
+    const photo = fields.get("profilePhoto");
     setBusy(true);
     setMessage("");
 
@@ -48,8 +49,11 @@ export function AuthForm({ register = false, seller = false, children }) {
       let result;
       if (register) {
         const name = fields.get("name").trim();
-        const file = fields.get("image");
-        if (file?.size > 5 * 1024 * 1024) {
+        if (photo?.size && !["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
+          setMessage("Choose a JPG, PNG or WebP photo.");
+          return;
+        }
+        if (photo?.size > 5 * 1024 * 1024) {
           setMessage("Choose a photo up to 5 MB.");
           return;
         }
@@ -68,7 +72,6 @@ export function AuthForm({ register = false, seller = false, children }) {
         return;
       }
       // Upload only after signup so the server can check the new session.
-      const photo = fields.get("image");
       if (register && photo?.size) {
         try {
           const image = await uploadPhoto(photo);

@@ -9,7 +9,7 @@ export function MarketplaceLayout({ active, height, footerY, children }) {
       <Box x={64} y={150} width={1312} height={footerY ? footerY - 192 : undefined}>
         {children}
       </Box>
-      {footerY && <Footer y={footerY} />}
+      {footerY && <Footer />}
     </Screen>
   );
 }

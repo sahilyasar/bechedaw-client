@@ -72,12 +72,20 @@ export default function Details({ checkout = false }) {
                   <strong className="text-[32px] text-[#14533f]">{money(item.price)}</strong>
                   <p className="whitespace-pre-wrap">{item.description}</p>
                   <hr />
-                  <strong>{item.seller.businessName || item.seller.name}</strong>
-                  <p>
-                    {item.seller.rating == null
-                      ? "No reviews yet"
-                      : "★ " + item.seller.rating.toFixed(1) + " (" + item.seller.reviewCount + ")"}
-                  </p>
+                  <div>
+                    <strong>{item.seller.businessName || item.seller.name}</strong>
+                    <p className="mt-1 text-sm text-[#14533f]">
+                      {item.seller.rating == null
+                        ? "No reviews yet"
+                        : `Seller rating ★ ${item.seller.rating.toFixed(1)} (${item.seller.reviewCount})`}
+                    </p>
+                    {item.seller.review && (
+                      <blockquote className="mt-3 rounded-lg bg-[#f6f8f4] p-3 text-sm leading-5">
+                        <strong className="text-[#14533f]">Buyer review · ★ {item.seller.review.rating}/5</strong>
+                        <p className="mt-1 line-clamp-3">“{item.seller.review.comment}”</p>
+                      </blockquote>
+                    )}
+                  </div>
                   {checkout ? (
                     <p>Checkout is unavailable. Ordering and payment services are not connected.</p>
                   ) : (
@@ -103,7 +111,7 @@ export default function Details({ checkout = false }) {
                 />
               </Box>
             </Box>
-            {!mobile && <Footer y={1407} />}
+            {!mobile && <Footer />}
           </Screen>
         );
       })}
