@@ -64,11 +64,14 @@ export function Profile({ role }) {
   );
 }
 
-export function Application({ role = "BUYER" }) {
+export function Application() {
   const request = useApi("/seller-applications/me");
   const item = request.data?.application;
+  const approved = request.data?.sellerStatus === "approved";
+  const labels = { pending: "Pending", rejected: "Rejected", approved: "Approved" };
+  const status = approved ? "Approved" : labels[item?.status] || "Application not submitted";
   return (
-    <Workspace role={role} active="Become a Seller">
+    <Workspace role={approved ? "SELLER" : "BUYER"} active="Become a Seller">
       <Panel>
         {!request.data ? (
           <>
@@ -80,11 +83,11 @@ export function Application({ role = "BUYER" }) {
             <Facts
               values={{
                 Business: item?.businessName,
-                Status: item?.status || request.data.sellerStatus,
-                Reason: item?.rejectionReason,
+                Status: status,
+                Reason: !approved ? item?.rejectionReason : null,
               }}
             />
-            {request.data.sellerStatus === "approved" ? (
+            {approved ? (
               <a href="/dashboard/seller">Open seller dashboard →</a>
             ) : (
               (!item || item.status === "rejected") && (

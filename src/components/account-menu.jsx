@@ -39,7 +39,7 @@ export function AccountMenu({ mobile = false, dashboard = false, websiteLink = f
   const home = dashboardFor(user);
   const admin = user.role === "admin";
   const seller = home === "/dashboard/seller";
-  const role = admin ? "Admin" : user.role === "seller" ? "Seller" : "Buyer";
+  const role = admin ? "Admin" : seller ? "Seller" : "Buyer";
   const links = [["Dashboard", home]];
   if (admin) {
     links.push(["Manage Orders", "/dashboard/admin/orders"], ["Manage Users", "/dashboard/admin/users"]);

@@ -34,21 +34,14 @@ export const auth = betterAuth({
     user: {
       create: {
         async before(user, ctx) {
-          // A new account may request review, never approval or admin access.
+          // The seller application API sets pending only after submission.
           const state = await getOAuthState();
           const seller = ctx?.body?.accountType === "seller" || state?.accountType === "seller";
-          if (seller) return { data: { ...user, role: "seller", sellerStatus: "pending" } };
+          if (seller) return { data: { ...user, role: "user", sellerStatus: "not_submitted" } };
           return { data: { ...user, role: "user" } };
         },
       },
     },
   },
   plugins: [jwt()],
-  session: {
-    cookieCache: {
-      enabled: true,
-      strategy: "jwt",
-      maxAge: 7 * 24 * 60 * 60,
-    },
-  },
 });

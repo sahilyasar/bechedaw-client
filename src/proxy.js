@@ -15,7 +15,7 @@ export async function proxy(request) {
 
   if (path.startsWith("/dashboard/admin") && user.role !== "admin") return go("/unauthorized");
   if (path.startsWith("/dashboard/seller") && dashboard !== "/dashboard/seller") {
-    if (user.role !== "seller") return go("/unauthorized");
+    if (dashboard !== "/dashboard/seller/application" && dashboard !== "/dashboard/user/rejected") return go("/unauthorized");
     if (path !== dashboard) return go(dashboard);
   }
   return NextResponse.next();

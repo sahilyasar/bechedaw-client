@@ -25,7 +25,7 @@ function AccountLinks({ user }) {
       </>
     );
   const admin = user.role === "admin";
-  const seller = user.sellerStatus === "approved";
+  const seller = dashboardFor(user) === "/dashboard/seller";
   const orders = seller ? "/dashboard/seller/purchases" : "/dashboard/user/orders";
   return (
     <>
