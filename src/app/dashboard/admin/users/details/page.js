@@ -1,1 +1,4 @@
-export { default } from "@/components/admin-details";
+import AdminDetails from "@/components/admin-details";
+export default function Page() {
+  return <AdminDetails />;
+}

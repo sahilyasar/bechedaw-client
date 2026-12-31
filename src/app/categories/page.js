@@ -1,25 +1,20 @@
-import { Footer } from "@/components/footer";
+import { MarketplaceLayout } from "@/components/marketplace-layout";
 import { Heading } from "@/components/headings";
+import { SectionHeading } from "@/components/section-heading";
 import { CategoryRow, Feed } from "@/components/listing-card";
-import { Navbar } from "@/components/navbar";
-import { Screen, Box, Action } from "@/components/market";
-
-export default function Page() {
+export default function Categories() {
   return (
-    <Screen width={1440} height={1372} background="#f6f8f4">
-      <Navbar active="categories" />
-      <Box x={64} y={150} width={1312} height={862}>
-        <Heading variant="page" title="Explore categories" description="Shop by the things you need." />
-        <CategoryRow all y={94} />
-        <Box y={327} width={1312} height={64}>
-          <Heading variant="section" title="Popular listings" description="Explore frequently viewed listings." />
-          <Action x={1046} y={10} width={260} height={44} background="#dfe7de" color="#14533f" href="/listings">
-            See all electronics
-          </Action>
-        </Box>
-        <Feed y={419} path="/listings?sort=popular&limit=4" />
-      </Box>
-      <Footer y={1054} />
-    </Screen>
+    <MarketplaceLayout active="categories" height={1372} footerY={1054}>
+      <Heading variant="page" title="Explore categories" description="Shop by the things you need." />
+      <CategoryRow all y={94} />
+      <SectionHeading
+        y={327}
+        title="Popular listings"
+        description="Explore frequently viewed listings."
+        href="/listings"
+        action="See all electronics"
+      />
+      <Feed y={419} path="/listings?sort=popular&limit=4" />
+    </MarketplaceLayout>
   );
 }

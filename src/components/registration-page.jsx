@@ -1,12 +1,12 @@
 import { AuthForm } from "@/components/auth-form";
 import { MobileNavbar } from "@/components/navbar";
 
-import { Screen, Box, Text, Action, LabeledField } from "@/components/market";
+import { ScreenGroup, Screen, Box, Text, Action, LabeledField } from "@/components/market";
 
 import { Registration } from "./registration";
 export function RegistrationPage({ seller = false }) {
   return (
-    <>
+    <ScreenGroup>
       <Registration seller={seller} />
       <Screen width={390} height={900} background="#f6f8f4">
         <MobileNavbar />
@@ -89,6 +89,6 @@ export function RegistrationPage({ seller = false }) {
           </Box>
         </AuthForm>
       </Screen>
-    </>
+    </ScreenGroup>
   );
 }

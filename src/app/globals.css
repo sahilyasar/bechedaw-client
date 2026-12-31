@@ -146,17 +146,17 @@ body {
   zoom: calc(100cqw / 768px);
 }
 @media (min-width: 680px) {
-  body:has(.size-1440) .size-390 {
+  .screen-group:has(> .size-1440) > .size-390 {
     display: none;
   }
 }
 @media (max-width: 679px) {
-  body:has(.size-390) .size-1440 {
+  .screen-group:has(> .size-390) > .size-1440 {
     display: none;
   }
 }
 @media (min-width: 680px) and (max-width: 1023px) {
-  body:has(.size-768) .size-1440 {
+  .screen-group:has(> .size-768) > .size-1440 {
     display: none;
   }
 }

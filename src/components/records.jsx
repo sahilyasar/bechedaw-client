@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Workspace, Change, date } from "./workspace";
 import { DashboardTable } from "./dashboard-table";
 import { MetricRow, DashboardCharts } from "./dashboard-summary";
-import { Box } from "./market";
+import { ScreenGroup, Box } from "./market";
 import { Control, Save, State } from "./controls";
 import { useApi, query, money } from "@/lib/api";
 
@@ -250,7 +250,7 @@ export default function Records({ role, kind }) {
   const width = 1078 / config.columns.length;
   const y = overview ? 548 : 154;
   return (
-    <>
+    <ScreenGroup>
       <Workspace
         role={role}
         active={overview ? "Overview" : config.title}
@@ -302,6 +302,6 @@ export default function Records({ role, kind }) {
       {(kind === "mine" || kind === "sellers" || (kind === "orders" && role === "BUYER")) && (
         <MobileRecords kind={kind} config={config} request={request} />
       )}
-    </>
+    </ScreenGroup>
   );
 }

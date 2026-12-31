@@ -62,3 +62,17 @@ export function Footer({ y, compact = false }) {
     </Box>
   );
 }
+
+export function MobileFooter() {
+  return (
+    <Box y={1991} width={358} height={131} background="#102d25" radius={12}>
+      <Brand x={18} y={18} light />
+      <Text x={18} y={65} size={13} line={19} color="#ddefc5">
+        Home • Browse • Categories • About • Contact
+      </Text>
+      <Text x={18} y={96} size={12} line={17} color="#ddefc5">
+        © 2026 Bechedaw.com
+      </Text>
+    </Box>
+  );
+}

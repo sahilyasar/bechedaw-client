@@ -1,49 +1,22 @@
-import { Footer } from "@/components/footer";
+import { MarketplaceLayout } from "@/components/marketplace-layout";
 import { Heading } from "@/components/headings";
-import { Navbar } from "@/components/navbar";
-import { Card } from "@/components/ui/card";
-import { Screen, Box, Text } from "@/components/market";
-
-export default function Page() {
+import { TermCard } from "@/components/term-card";
+export default function Terms() {
   return (
-    <Screen width={1440} height={1056} background="#f6f8f4">
-      <Navbar active="about" />
-      <Box x={64} y={150} width={1312} height={546}>
-        <Heading variant="page" title="Marketplace terms" description="A draft information page for this UI/UX prototype." />
-        <Box as={Card} y={94} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
-          <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
-            Buying
-          </Text>
-          <Text x={17} y={53} size={15} line={22} color="#66786d">
-            Review listing information and condition before placing an order.
-          </Text>
-        </Box>
-        <Box as={Card} y={214} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
-          <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
-            Selling
-          </Text>
-          <Text x={17} y={53} size={15} line={22} color="#66786d">
-            Sellers must be approved before creating listings, and new listings require moderation.
-          </Text>
-        </Box>
-        <Box as={Card} y={334} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
-          <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
-            Payments
-          </Text>
-          <Text x={17} y={53} size={15} line={22} color="#66786d">
-            Use the marketplace checkout and verify your payment status.
-          </Text>
-        </Box>
-        <Box as={Card} y={454} width={1312} height={92} background="#ffffff" radius={12} border="#dfe7de">
-          <Text x={17} y={17} size={19} line={28} weight={700} color="#182923">
-            Reviews
-          </Text>
-          <Text x={17} y={53} size={15} line={22} color="#66786d">
-            Provide honest feedback after an order is delivered.
-          </Text>
-        </Box>
-      </Box>
-      <Footer y={738} />
-    </Screen>
+    <MarketplaceLayout active="about" height={1056} footerY={738}>
+      <Heading variant="page" title="Marketplace terms" description="A draft information page for this UI/UX prototype." />
+      <TermCard y={94} title="Buying">
+        Review listing information and condition before placing an order.
+      </TermCard>
+      <TermCard y={214} title="Selling">
+        Sellers must be approved before creating listings, and new listings require moderation.
+      </TermCard>
+      <TermCard y={334} title="Payments">
+        Use the marketplace checkout and verify your payment status.
+      </TermCard>
+      <TermCard y={454} title="Reviews">
+        Provide honest feedback after an order is delivered.
+      </TermCard>
+    </MarketplaceLayout>
   );
 }

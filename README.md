@@ -31,6 +31,13 @@ Use the same `BETTER_AUTH_URL` on both servers. Express must be able to reach th
 
 ## Code guide
 
+Page files in `src/app` assemble components or redirect legacy URLs. Shared sections live in `src/components`.
+
+- `home/` contains the banner, categories, featured and latest listings, shopping steps, benefits and seller invitation. `HomeLayout` places the navbar and footer around the desktop and mobile sections.
+- `listings/catalog.jsx` reads the URL filters and loads the catalog once for the desktop, tablet and mobile layouts. Search, filters, results and pagination are separate components.
+- `marketplace-layout.jsx` provides the page frame for About, Contact, Terms, Categories and the assistant.
+- `auth/login-form.jsx` shares the login fields between phone and desktop. `auth-form.jsx` handles Better Auth submissions.
+
 - `src/lib/api.js` handles API requests. Private calls obtain a Better Auth JWT and send it as a bearer token. Public browsing works without a session.
 - `src/components/listing-card.jsx` and `listing-details.jsx` render marketplace data. The listing editor uses multipart form data for photos.
 - `records.jsx` describes dashboard tables and computes summaries from accessible records. The transactions view uses order payment data. `workspace.jsx` shares form and dashboard controls.

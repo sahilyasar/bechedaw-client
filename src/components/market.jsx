@@ -6,6 +6,11 @@ import Image from "next/image";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+// Keep each page's responsive layouts together when Next.js retains previous pages.
+export function ScreenGroup({ children }) {
+  return <div className="screen-group">{children}</div>;
+}
+
 export function Screen({ width, height, background, children }) {
   return (
     <main className={"screen size-" + width} style={{ width, height, background }}>

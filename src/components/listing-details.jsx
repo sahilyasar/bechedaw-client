@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { api, useApi, useAction, money, imageUrl } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { Navbar, MobileNavbar } from "@/components/navbar";
-import { Screen, Box, Photo } from "@/components/market";
+import { ScreenGroup, Screen, Box, Photo } from "@/components/market";
 import { Save, State } from "@/components/controls";
 import { ListingRow } from "@/components/listing-card";
 import { Footer } from "@/components/footer";
@@ -37,7 +37,7 @@ export default function Details({ checkout = false }) {
   if (!id) return <a href="/listings">Choose a listing</a>;
   if (!item) return <State request={listing} />;
   return (
-    <>
+    <ScreenGroup>
       {[1440, 390].map((width) => {
         const mobile = width === 390;
         return (
@@ -107,6 +107,6 @@ export default function Details({ checkout = false }) {
           </Screen>
         );
       })}
-    </>
+    </ScreenGroup>
   );
 }
