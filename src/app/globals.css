@@ -218,11 +218,6 @@ body {
   font: 600 13px/19px "DM Sans Variable";
   color: #182923;
 }
-.screen .option {
-  position: absolute;
-  gap: 0;
-  cursor: pointer;
-}
 .screen .status {
   height: 29px;
   padding: 6px 10px;
@@ -318,19 +313,6 @@ body {
   background: #fce8e7;
   color: #b73839;
 }
-.screen .option {
-  white-space: pre;
-}
-.option .checked,
-.option:has([data-checked]) .unchecked {
-  display: none;
-}
-.option:has([data-checked]) .checked {
-  display: inline;
-}
-.option:focus-within {
-  outline: 2px solid #14533f;
-}
 .screen .message-input {
   border: 0;
   padding: 13px;
@@ -345,8 +327,13 @@ body {
   white-space: pre;
 }
 
-.option > [data-slot="checkbox"] {
-  position: absolute;
+.account-form input:autofill {
+  box-shadow: inset 0 0 0 100px white;
+  -webkit-text-fill-color: #182923;
+}
+.account-form .auth-feedback {
+  max-width: calc(100vw - 32px);
+  text-align: center;
 }
 .auth-feedback {
   position: fixed;
@@ -370,10 +357,11 @@ form[aria-busy="true"] button {
   opacity: 0.7;
 }
 
-/* Continue the header beyond the centered design frame on wide displays. */
+/* Extend only this page's header so cached pages cannot color the margins. */
 @media (min-width: 1440px) {
-  body:has(.size-1440 > .site-header) {
-    background: linear-gradient(#e8f1e8 26px, white 26px 102px, #dfe7de 102px 103px, #f6f8f4 103px);
+  .screen.size-1440:has(> .site-header) {
+    border-image: linear-gradient(#e8f1e8 26px, white 26px 102px, #dfe7de 102px 103px, transparent 103px)
+      0 fill / 0 / 0 100vw;
   }
 }
 .screen .site-header a:hover,

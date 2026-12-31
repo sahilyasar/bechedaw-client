@@ -1,128 +1,55 @@
-import { AuthForm } from "@/components/auth-form";
-import { BrandPanel } from "@/components/brand";
-import { Badge } from "@/components/ui/badge";
-import { Screen, Box, Text, Action, LabeledField } from "@/components/market";
+import Link from "next/link";
+import { AuthForm } from "./auth-form";
+import { AuthActions, AuthField } from "./auth/auth-fields";
+import { CheckCircle2, Circle } from "lucide-react";
 
-function RoleChoice({ x, selected, title, description, href }) {
+function RoleChoice({ selected, title, description, href }) {
   return (
-    <Box
-      x={x}
-      width={268}
-      height={84}
-      background={selected ? "#e8f1e8" : "#ffffff"}
-      radius={10}
-      border={selected ? "#14533f" : "#dfe7de"}
-      href={selected ? undefined : href}
+    <Link
+      href={href}
+      aria-current={selected ? "page" : undefined}
+      className={
+        "rounded-xl border p-3 text-[#14533f] " +
+        (selected ? "border-[#14533f] bg-[#e8f1e8]" : "border-[#d3dfd6] bg-white hover:border-[#14533f]")
+      }
     >
-      <Text x={13} y={13} size={15} line={22} weight={700} color="#14533f">
-        {(selected ? "●  " : "○  ") + "I want to " + title}
-      </Text>
-      <Text x={13} y={39} size={12} line={17} color="#66786d">
-        {description}
-      </Text>
-    </Box>
+      <span className="flex items-center gap-2 text-sm font-bold">
+        {selected ? <CheckCircle2 size={16} /> : <Circle size={16} />} I want to {title}
+      </span>
+      <span className="mt-1 hidden text-xs text-[#52675c] sm:block">{description}</span>
+    </Link>
   );
 }
-export function Registration({ seller = false }) {
-  const extra = seller ? 46 : 0;
-  return (
-    <Screen width={1440} height={1080} background="#f6f8f4">
-      <BrandPanel />
-      <AuthForm register seller={seller}>
-        <Box x={720} y={52} width={610} height={831 + extra}>
-          <Text x={30} y={30} size={14} line={20} weight={600} color="#14533f" href="/">
-            ← Back to home
-          </Text>
-          <Text x={30} y={67} size={36} line={42} weight={700} heading color="#102d25">
-            {seller ? "Create a seller account" : "Create your account"}
-          </Text>
-          <Text x={30} y={126} size={16} line={23} color="#66786d">
-            {seller ? "Apply to start selling through Bechedaw.com." : "Choose how you want to use Bechedaw.com."}
-          </Text>
-          <Box x={30} y={166} width={550} height={84}>
-            <RoleChoice selected={!seller} title="Buy" description="Discover and purchase goods." href="/register" />
-            <RoleChoice
-              x={282}
-              selected={seller}
-              title="Sell"
-              description="Apply for seller approval."
-              href="/register/seller"
-            />
-          </Box>
-          <LabeledField
-            id="field-1"
-            name="name"
-            autoComplete="name"
-            x={30}
-            y={267}
-            width={550}
-            label="Full name"
-            placeholder="Enter your name"
-          />
-          <LabeledField
-            id="field-2"
-            name="email"
-            autoComplete="email"
-            x={30}
-            y={356}
-            width={550}
-            label="Email address"
-            placeholder="you@example.com"
-            type="email"
-            dark
-          />
-          <LabeledField
-            id="field-3"
-            name="image"
-            type="file"
-            x={30}
-            y={445}
-            width={550}
-            label="Profile photo (optional)"
-            dark
-          />
-          <LabeledField
-            id="field-4"
-            name="password"
-            autoComplete="new-password"
-            x={30}
-            y={534}
-            width={550}
-            label="Password"
-            placeholder="Enter your password"
-            type="password"
-          />
-          <Text x={30} y={623} size={13} line={19} color="#66786d">
-            Use at least 6 characters, one uppercase and one lowercase letter.
-          </Text>
-          {seller && (
-            <Badge
-              className="status absolute"
-              style={{ left: 30, top: 659, width: 310, background: "#fff0c9", color: "#9b6107" }}
-            >
-              Seller approval is required before listing products.
-            </Badge>
-          )}
-          <Action
-            x={30}
-            y={659 + extra}
-            width={550}
-            height={44}
-            background="#14533f"
-            color="#ffffff"
 
-            submit
-          >
-            Create account
-          </Action>
-          <Action x={30} y={720 + extra} width={550} height={44} background="#dfe7de" color="#14533f" google>
-            Continue with Google
-          </Action>
-          <Text x={30} y={781 + extra} size={14} line={20} weight={500} color="#14533f" href="/login">
-            {"Already have an account?  Log in"}
-          </Text>
-        </Box>
-      </AuthForm>
-    </Screen>
+export function Registration({ seller = false }) {
+  return (
+    <AuthForm register seller={seller}>
+      <div className="grid grid-cols-2 gap-3">
+        <RoleChoice selected={!seller} title="Buy" description="Discover and purchase goods." href="/register" />
+        <RoleChoice selected={seller} title="Sell" description="Apply for seller approval." href="/register/seller" />
+      </div>
+      <AuthField name="name" label="Full name" autoComplete="name" placeholder="Enter your name" />
+      <AuthField name="email" label="Email address" autoComplete="email" placeholder="you@example.com" type="email" />
+      <AuthField name="image" label="Profile photo (optional)" type="file" accept="image/png,image/jpeg,image/webp" />
+      <div>
+        <AuthField
+          name="password"
+          label="Password"
+          type="password"
+          autoComplete="new-password"
+          placeholder="Enter your password"
+          aria-describedby="password-help"
+        />
+        <p id="password-help" className="mt-2 text-[13px] text-[#52675c]">
+          Use at least 6 characters, one uppercase and one lowercase letter.
+        </p>
+      </div>
+      {seller && (
+        <p className="rounded-lg bg-[#fff0c9] px-3 py-2 text-sm text-[#795000]">
+          Seller approval is required before listing products.
+        </p>
+      )}
+      <AuthActions register />
+    </AuthForm>
   );
 }

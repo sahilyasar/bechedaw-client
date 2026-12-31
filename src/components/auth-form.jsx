@@ -89,7 +89,7 @@ export function AuthForm({ register = false, seller = false, children }) {
   }
 
   return (
-    <form method="post" onSubmit={submit} aria-busy={busy}>
+    <form className="account-form grid gap-4" method="post" onSubmit={submit} aria-busy={busy}>
       {children}
       {!message && !busy && (
         <Suspense fallback={null}>
