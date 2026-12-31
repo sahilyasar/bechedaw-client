@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { AccountMenu } from "./account-menu";
 import { SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar";
 
-const menus = {
+export const menus = {
   BUYER: [
     { title: "Overview", href: "/dashboard/user" },
     { title: "My Orders", href: "/dashboard/user/orders" },
@@ -34,7 +34,7 @@ const menus = {
     { title: "Manage Reviews", href: "/dashboard/admin/reviews" },
   ],
 };
-function DashboardSidebar({ role, active, height }) {
+export function DashboardSidebar({ role, active, height }) {
   const items = menus[role];
   const bottom = 142 + items.length * 56;
   return (
