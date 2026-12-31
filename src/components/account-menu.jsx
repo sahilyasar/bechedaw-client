@@ -1,117 +1,109 @@
-import { Logout, AccountName } from "@/components/session-controls";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Box, Text, Action, Photo } from "@/components/market";
-import { Separator } from "@/components/ui/separator";
+"use client";
 
-export function MenuBackdrop({ browseHref }) {
+import Link from "next/link";
+import { ChevronDown, LogOut } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import { dashboardFor } from "@/lib/dashboard";
+import { useLogout } from "./session-controls";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "./ui/dropdown-menu";
+
+function UserPhoto({ user, size }) {
+  const initials = user.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
   return (
-    <Box x={64} y={144} width={1312} height={460}>
-      <Box width={1312} height={460} background="#102d25" radius={16} clip>
-        <Box width={642} height={460}>
-          <Text x={42} y={114} size={54} line={63} weight={800} heading color="#ffffff">
-            {"A second life for\ngreat things."}
-          </Text>
-          <Text x={42} y={258} size={18} line={26} color="#ddefc5">
-            Discover quality pre-owned goods near you.
-          </Text>
-          <Action x={42} y={302} width={180} height={44} background="#dfe7de" color="#14533f" href={browseHref}>
-            Explore Listings
-          </Action>
-        </Box>
-        <Box x={642} width={670} height={460} clip>
-          <Photo src="/community.png" alt="Community lifestyle photo" />
-        </Box>
-      </Box>
-    </Box>
+    <Avatar size={size}>
+      <AvatarImage src={user.image || undefined} alt="" referrerPolicy="no-referrer" />
+      <AvatarFallback className="bg-[#e8f1e8] text-[#14533f] font-bold">{initials}</AvatarFallback>
+    </Avatar>
   );
 }
 
-const accounts = {
-  Buyer: {
-    width: 54,
-    links: [
-      { title: "Dashboard", href: "/dashboard/user" },
-      { title: "My Orders", href: "/dashboard/user/orders" },
-      { title: "Profile Settings", href: "/dashboard/user/profile" },
-      { title: "Logout", href: "/" },
-    ],
-  },
-  Seller: {
-    width: 53,
-    links: [
-      { title: "Dashboard", href: "/dashboard/seller" },
-      { title: "My Listings", href: "/dashboard/seller/listings" },
-      { title: "My Orders", href: "/dashboard/seller/purchases" },
-      { title: "Profile Settings", href: "/dashboard/seller/profile" },
-      { title: "Logout", href: "/" },
-    ],
-  },
-  Admin: {
-    width: 58,
-    links: [
-      { title: "Dashboard", href: "/dashboard/admin" },
-      { title: "Manage Orders", href: "/dashboard/admin/orders" },
-      { title: "Manage Users", href: "/dashboard/admin/users" },
-      { title: "Logout", href: "/" },
-    ],
-  },
-};
-export function AccountMenu({ role }) {
-  const account = accounts[role];
+export function AccountMenu({ mobile = false, dashboard = false, websiteLink = false }) {
+  const { data } = authClient.useSession({ query: { disableCookieCache: true } });
+  const { logout, error } = useLogout();
+  if (!data) return null;
+
+  const user = data.user;
+  const home = dashboardFor(user);
+  const admin = user.role === "admin";
+  const seller = home === "/dashboard/seller";
+  const role = admin ? "Admin" : user.role === "seller" ? "Seller" : "Buyer";
+  const links = [["Dashboard", home]];
+  if (admin) {
+    links.push(["Manage Orders", "/dashboard/admin/orders"], ["Manage Users", "/dashboard/admin/users"]);
+  } else {
+    if (seller) links.push(["My Listings", "/dashboard/seller/listings"]);
+    links.push(
+      ["My Orders", seller ? "/dashboard/seller/purchases" : "/dashboard/user/orders"],
+      ["Wishlist", "/dashboard/user/wishlist"],
+      ["Profile Settings", seller ? "/dashboard/seller/profile" : "/dashboard/user/profile"],
+    );
+  }
+
+  if (websiteLink) links.push(["Website menu", "/menu"]);
   return (
-    <Box
-      as={Card}
-      x={1096}
-      y={102}
-      width={280}
-      height={109 + account.links.length * 50}
-      background="#ffffff"
-      radius={12}
-      border="#dfe7de"
-    >
-      <Text x={17} y={17} size={17} line={25} weight={700} color="#182923">
-        <AccountName />
-      </Text>
-      <Badge
-        className="status absolute"
-        style={{ left: 17, top: 52, width: account.width, background: "#e8f1e8", color: "#14533f" }}
-      >
-        {role}
-      </Badge>
-      <Box as={Separator} x={17} y={91} width={248} height={1} background="#dfe7de" />
-      {account.links.map((link, i) =>
-        link.title === "Logout" ? (
-          <Logout
-            key={link.title}
-            style={{
-              top: 102 + i * 50,
-              left: 17,
-              width: 248,
-              height: 40,
-              paddingLeft: 8,
-              color: "#b73839",
-              fontSize: 14,
-              fontWeight: 500,
-            }}
-          />
-        ) : (
-          <Box
-            key={link.title}
-            x={17}
-            y={102 + i * 50}
-            width={248}
-            height={40}
-            background={i === 0 ? "#e8f1e8" : undefined}
-            radius={6}
-            href={link.href}
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-label={"Account menu for " + user.name}
+          className={
+            "flex items-center h-full gap-2 rounded-full text-sm font-semibold cursor-pointer focus-visible:outline-2 outline-[#14533f] " +
+            (dashboard ? "text-[#182923]" : "text-[#14533f] hover:bg-[#f6f8f4]")
+          }
+        >
+          <UserPhoto user={user} size={mobile ? "sm" : dashboard ? "lg" : "default"} />
+          <span className={mobile ? "max-w-[77px] truncate" : "max-w-[144px] truncate"}>
+            {dashboard ? user.name : user.name.trim().split(/\s+/)[0]}
+          </span>
+          <ChevronDown size={15} className="shrink-0" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="end"
+          sideOffset={10}
+          className="w-[280px] max-w-[94vw] rounded-xl bg-white p-3 text-[#182923] ring-1 ring-[#dfe7de] shadow-lg"
+        >
+          <div className="flex items-center gap-3 p-2">
+            <UserPhoto user={user} size="lg" />
+            <div className="min-w-0">
+              <p className="font-bold text-[17px] leading-6 wrap-anywhere">{user.name}</p>
+              <span className="inline-block mt-1 bg-[#e8f1e8] text-[#14533f] text-xs font-semibold rounded-md px-2 py-1">
+                {role}
+              </span>
+            </div>
+          </div>
+          <DropdownMenuSeparator className="bg-[#dfe7de] my-2" />
+          {links.map(([title, href]) => (
+            <DropdownMenuItem
+              key={title}
+              render={<Link href={href} />}
+              className="h-10 px-2 cursor-pointer font-medium focus:bg-[#e8f1e8]"
+            >
+              {title}
+            </DropdownMenuItem>
+          ))}
+          <DropdownMenuSeparator className="bg-[#dfe7de] my-2" />
+          <DropdownMenuItem
+            onClick={logout}
+            className="h-10 px-2 cursor-pointer text-[#b73839] focus:bg-red-50 focus:text-[#b73839]"
           >
-            <Text x={8} y={10} size={14} line={20} weight={500} color={link.title === "Logout" ? "#b73839" : "#182923"}>
-              {link.title}
-            </Text>
-          </Box>
-        ),
-      )}
-    </Box>
+            <LogOut />
+            Logout
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {error && <span role="alert">Logout failed. Please try again.</span>}
+    </>
   );
 }

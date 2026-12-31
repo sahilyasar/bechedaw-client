@@ -1,9 +1,9 @@
-import { Logout, AccountName } from "@/components/session-controls";
+import { Logout } from "@/components/session-controls";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { Screen, Box, Text, Action } from "@/components/market";
 import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { AccountMenu } from "./account-menu";
 import { SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar";
 
 const menus = {
@@ -61,7 +61,7 @@ function DashboardSidebar({ role, active, height }) {
   );
 }
 
-function DashboardHeader({ role, title }) {
+function DashboardHeader({ title }) {
   return (
     <Box x={248} width={1192} height={76} background="#ffffff">
       <Text x={24} y={28} size={14} line={20} weight={500} color="#66786d">
@@ -70,18 +70,8 @@ function DashboardHeader({ role, title }) {
       <Text x={694} y={28.5} size={13} line={19} weight={500} color="#66786d">
         Notifications
       </Text>
-      <Box x={793} y={17} width={260} height={42} href={menus[role][0].href + "/menu"}>
-        <Box as={Avatar} y={2} width={38} height={38} background="#e8f1e8" radius={19}>
-          <AvatarFallback className="bg-transparent">
-            <Text x={10} y={9} size={14} line={20} weight={700} color="#14533f">
-              <AccountName initials />
-            </Text>
-          </AvatarFallback>
-        </Box>
-        <Text x={48} y={11} size={14} line={20} weight={600} color="#182923">
-          <AccountName />
-          {"  ▾"}
-        </Text>
+      <Box x={793} y={17} width={260} height={42}>
+        <AccountMenu dashboard />
       </Box>
     </Box>
   );
@@ -92,7 +82,7 @@ export function DashboardScreen({ role, active, height = 1050, children }) {
   return (
     <Screen width={1440} height={height} background="#f6f8f4">
       <DashboardSidebar role={role} active={active} height={height} />
-      <DashboardHeader role={role} title={roleTitles[role] + "  /  " + active} />
+      <DashboardHeader title={roleTitles[role] + "  /  " + active} />
       <Box x={284} y={104} width={1120} height={height - 104}>
         {children}
       </Box>

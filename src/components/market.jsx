@@ -118,7 +118,8 @@ export function Field({
       id={id}
       name={name}
       autoComplete={autoComplete}
-      required={Boolean(name)}
+      required={Boolean(name) && type !== "file"}
+      accept={type === "file" ? "image/png,image/jpeg,image/webp" : undefined}
       aria-label={label}
       type={type}
       placeholder={placeholder}

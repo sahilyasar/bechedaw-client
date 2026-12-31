@@ -1,25 +1,19 @@
+import { AccountMenu } from "./account-menu";
 import { Brand } from "@/components/brand";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Screen, Box, Text, Action } from "@/components/market";
 
 export function MobileDashboard({ role, roleWidth, title, metrics, items, message }) {
-  const buyer = role === "Buyer";
   return (
     <Screen width={390} height={Math.max(1000, 480 + items.length * 173)} background="#f6f8f4">
       <Box width={390} height={62} background="#102d25">
         <Brand x={14} y={13.5} light />
-        <Action
-          x={260}
-          y={buyer ? 17 : 18}
-          width={111}
-          height={buyer ? 28 : 26}
-          background="#dfe7de"
-          color="#14533f"
-          href="/menu"
-        >
-          Menu ☰
-        </Action>
+        <Box x={222} y={13} width={152} height={36} background="#ffffff" radius={18}>
+          <div className="flex h-full justify-center">
+            <AccountMenu mobile websiteLink />
+          </div>
+        </Box>
       </Box>
       <Box x={16} y={92} width={358} height={656}>
         <Badge

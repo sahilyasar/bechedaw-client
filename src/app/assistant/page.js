@@ -6,7 +6,7 @@ import { Control, Save } from "@/components/controls";
 export default function Assistant() {
   return (
     <Screen width={1440} height={1050} background="#f6f8f4">
-      <Navbar />
+      <Navbar active="assistant" />
       <Box x={64} y={150} width={1312}>
         <Heading
           variant="page"

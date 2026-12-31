@@ -74,13 +74,11 @@ export function Registration({ seller = false }) {
           <LabeledField
             id="field-3"
             name="image"
-            autoComplete="url"
-            type="url"
+            type="file"
             x={30}
             y={445}
             width={550}
-            label="Profile photo URL"
-            placeholder="https://example.com/avatar.jpg"
+            label="Profile photo (optional)"
             dark
           />
           <LabeledField

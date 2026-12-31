@@ -6,10 +6,11 @@ import { Control, conditions, State } from "./controls";
 import { Workspace, Panel, Submit, Change, Facts } from "./workspace";
 import { Photo } from "./market";
 
-function PrivateImage({ path }) {
+function ListingPhoto({ path }) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
   useEffect(() => {
+    if (!path.startsWith("/api/")) return;
     let active = true;
     let preview;
     api(path.slice(4))
@@ -28,7 +29,7 @@ function PrivateImage({ path }) {
   }, [path]);
   return (
     <div className="relative w-40 h-28 rounded-lg overflow-hidden">
-      {url ? <Photo src={url} alt="Listing photo" /> : <State request={{ error }} />}
+      {url || path.startsWith("https://") ? <Photo src={url || path} alt="Listing photo" /> : <State request={{ error }} />}
     </div>
   );
 }
@@ -135,8 +136,8 @@ export default function ListingForm({ admin = false, create = false }) {
             {item && (
               <>
                 <div className="flex gap-4">
-                  {item.images.map((path) => (
-                    <PrivateImage key={path} path={path} />
+                  {item.images.map((path, index) => (
+                    <ListingPhoto key={path + index} path={path} />
                   ))}
                 </div>
                 <Facts values={{ Status: item.status, Feedback: item.feedback }} />

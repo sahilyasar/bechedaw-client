@@ -8,14 +8,6 @@ export default function AdminDetails({ seller = false }) {
   const id = useSearchParams().get("id");
   const path = (seller ? "/admin/seller-applications/" : "/admin/users/") + encodeURIComponent(id);
   const { data: item, error, reload } = useApi(id ? path : null);
-  async function download() {
-    const blob = await api(path + "/document");
-    const link = document.createElement("a");
-    link.download = "application-" + id + "." + ({ "image/png": "png", "application/pdf": "pdf" }[blob.type] || "jpg");
-    link.href = URL.createObjectURL(blob);
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-  }
   return (
     <Workspace
       role="ADMIN"
@@ -38,7 +30,6 @@ export default function AdminDetails({ seller = false }) {
                 Reason: item.rejectionReason,
               }}
             />
-            <Submit label="Download document" save={download} />
             {item.status === "pending" && (
               <Submit
                 label="Submit decision"

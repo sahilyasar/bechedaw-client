@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { dashboardFor } from "@/lib/dashboard";
 import { Suspense, useState } from "react";
+import { api, uploadPhoto } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { registrationError } from "@/lib/registration";
 
@@ -47,13 +48,17 @@ export function AuthForm({ register = false, seller = false, children }) {
       let result;
       if (register) {
         const name = fields.get("name").trim();
-        const image = fields.get("image").trim();
-        const error = registrationError({ name, image, password });
+        const file = fields.get("image");
+        if (file?.size > 5 * 1024 * 1024) {
+          setMessage("Choose a photo up to 5 MB.");
+          return;
+        }
+        const error = registrationError({ name, password });
         if (error) {
           setMessage(error);
           return;
         }
-        result = await authClient.signUp.email({ email, password, name, image, accountType });
+        result = await authClient.signUp.email({ email, password, name, accountType });
       } else {
         result = await authClient.signIn.email({ email, password, rememberMe: fields.has("remember") });
       }
@@ -61,6 +66,18 @@ export function AuthForm({ register = false, seller = false, children }) {
       if (result.error) {
         setMessage(result.error.message || "Unable to sign in. Please try again.");
         return;
+      }
+      // Upload only after signup so the server can check the new session.
+      const photo = fields.get("image");
+      if (register && photo?.size) {
+        try {
+          const image = await uploadPhoto(photo);
+          await api("/users/me", "PATCH", { image });
+          await authClient.getSession({ query: { disableCookieCache: true } });
+        } catch {
+          router.replace("/dashboard/user/profile?upload=failed");
+          return;
+        }
       }
       router.replace(dashboardFor(result.data.user));
       router.refresh();

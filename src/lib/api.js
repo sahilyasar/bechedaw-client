@@ -14,7 +14,7 @@ export async function api(path, method = "GET", body, secure = true) {
     if (!data?.token) throw Error("Please sign in to continue.");
     headers.Authorization = "Bearer " + data.token;
   }
-  if (body && !(body instanceof FormData)) {
+  if (body && !(body instanceof FormData) && !(body instanceof Blob)) {
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(body);
   }
@@ -64,4 +64,14 @@ export function useAction() {
     }
   }
   return { message, busy, run };
+}
+
+export function imageUrl(path) {
+  return path.startsWith("https://") ? path : origin + path;
+}
+
+export async function uploadPhoto(file) {
+  if (!file?.size || file.size > 5 * 1024 * 1024) throw Error("Choose a photo up to 5 MB.");
+  const result = await api("/images", "POST", file);
+  return result.url;
 }

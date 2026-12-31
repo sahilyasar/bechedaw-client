@@ -1,10 +1,12 @@
 "use client";
+
+import Link from "next/link";
+import { ArrowRight, Heart, Menu, Search, Sparkles } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { dashboardFor } from "@/lib/dashboard";
-import { Brand } from "@/components/brand";
-import { Box, Text, Action, Field } from "@/components/market";
-import { InputGroup } from "@/components/ui/input-group";
-import { Separator } from "@/components/ui/separator";
+import { AccountMenu } from "./account-menu";
+import { Brand } from "./brand";
+import { InputGroup, InputGroupInput } from "./ui/input-group";
+import { Button } from "./ui/button";
 
 const links = [
   { title: "Home", href: "/", key: "home" },
@@ -12,147 +14,117 @@ const links = [
   { title: "Categories", href: "/categories", key: "categories" },
   { title: "About Us", href: "/about", key: "about" },
   { title: "Contact", href: "/contact", key: "contact" },
-  { title: "AI Assistant ✦", href: "/assistant", key: "assistant" },
+  { title: "AI Assistant", href: "/assistant", key: "assistant" },
 ];
-// The active label is bold, so its neighbors move slightly in the Figma frames.
-const tabPositions = {
-  home: [0, 59, 180, 270, 349, 421],
-  listings: [0, 57, 182, 272, 351, 423],
-  categories: [0, 57, 178, 271, 350, 422],
-  about: [0, 57, 178, 268, 349, 421],
-  contact: [0, 57, 178, 268, 347, 422],
-};
-function NavigationTabs({ active, signedIn }) {
-  const positions = tabPositions[active];
-  const start = (signedIn ? 321.5 : 339) - (positions[5] - 421) / 2;
+
+function ListingSearch() {
   return (
-    <Box x={start} y={16} width={507} height={44}>
-      {links.map((link, index) => {
-        const selected = active === link.key;
-        const assistant = link.key === "assistant";
-        return (
-          <Text
-            key={link.key}
-            x={positions[index]}
-            y={assistant ? 12.5 : 12}
-            size={assistant ? 13 : 14}
-            line={assistant ? 19 : 20}
-            weight={selected ? 700 : 500}
-            color={selected || assistant ? "#14533f" : "#66786d"}
-            href={link.href}
-          >
-            {link.title}
-          </Text>
-        );
-      })}
-    </Box>
+    <form action="/listings" role="search" className="min-w-0 flex-1">
+      <InputGroup className="h-11 rounded-full border-[#dfe7de] bg-[#f6f8f4] pl-1 pr-1 shadow-none">
+        <InputGroupInput
+          type="search"
+          name="search"
+          aria-label="Search listings"
+          placeholder="Search listings…"
+          className="text-sm placeholder:text-[#66786d]"
+        />
+        <Button
+          type="submit"
+          aria-label="Search"
+          className="size-9 shrink-0 rounded-full bg-[#14533f] text-white hover:bg-[#102d25]"
+        >
+          <Search className="size-[18px]" />
+        </Button>
+      </InputGroup>
+    </form>
   );
 }
-function AccountControls({ signedIn, wideSearch, accountUrl }) {
+
+function Logo() {
   return (
-    <Box x={signedIn ? 918 : 953} y={15} width={signedIn ? 458 : 423} height={46}>
-      <form action="/listings">
-        <Box as={InputGroup} y={1} width={228} height={44} background="#f6f8f4" radius={10} border="#dfe7de">
-          <Field
-            name="search"
-            x={9}
-            y={12}
-            width={132}
-            height={20}
-            label="Search"
-            placeholder="Search finds…"
-            size={14}
-            color="#66786d"
-          />
-          <Action x={147} y={4} width={wideSearch ? 83 : 72} height={36} background="#14533f" color="#ffffff" submit>
-            Search
-          </Action>
-        </Box>
-      </form>
-      {signedIn ? (
-        <Box x={242} y={1} width={216} height={44}>
-          <Text y={12} size={14} line={20} weight={500} color="#14533f" href="/dashboard/user/wishlist">
-            {"♡   Wishlist"}
-          </Text>
-          <Action x={84} y={1} width={132} height={42} background="#dfe7de" color="#14533f" href={accountUrl}>
-            My account ▾
-          </Action>
-        </Box>
-      ) : (
-        <Box x={242} y={1} width={181} height={44}>
-          <Action y={1} width={72} height={42} background="#dfe7de" color="#14533f" href="/login">
-            Login
-          </Action>
-          <Action x={82} y={1} width={99} height={42} background="#14533f" color="#ffffff" href="/register">
-            Register
-          </Action>
-        </Box>
-      )}
-    </Box>
-  );
-}
-export function Navbar({ active = "home", inactive = false, wideSearch = false }) {
-  const { data } = authClient.useSession({ query: { disableCookieCache: true } });
-  const signedIn = Boolean(data);
-  const dashboard = data ? dashboardFor(data.user) : "/login";
-  const accountUrl = ["/dashboard/user", "/dashboard/admin", "/dashboard/seller"].includes(dashboard)
-    ? dashboard + "/menu"
-    : dashboard;
-  return (
-    <div inert={inactive}>
-      <Box width={1440} height={103} background="#ffffff">
-        <Box width={1440} height={26} background="#e8f1e8">
-          <Text x={585.5} y={4.5} size={12} line={17} weight={500} color="#14533f">
-            Good things deserve a second life.
-          </Text>
-          <Text x={786.5} y={4.5} size={12} line={17} weight={700} color="#14533f" href="/about">
-            Our story →
-          </Text>
-        </Box>
-        <Box y={26} width={1440} height={76}>
-          <Brand x={64} y={20.5} />
-          <NavigationTabs active={active} signedIn={signedIn} />
-          <AccountControls accountUrl={accountUrl} signedIn={signedIn} wideSearch={wideSearch} />
-        </Box>
-        <Box as={Separator} y={102} width={1440} height={1} background="#dfe7de"></Box>
-      </Box>
+    <div className="relative h-[35px] w-[166px] shrink-0">
+      <Brand />
     </div>
   );
 }
-export function MobileNavbar({ home = false, compact = false, menuOpen = false }) {
-  const { data } = authClient.useSession();
-  const signedIn = Boolean(data);
+
+export function Navbar({ active = "home" }) {
+  const { data } = authClient.useSession({ query: { disableCookieCache: true } });
   return (
-    <Box width={390} height={116} background="#ffffff">
-      <Box x={16} y={16} width={358} height={38}>
-        <Brand y={home ? 2 : 1.5} />
-        <Action
-          x={compact ? 238 : 234}
-          y={home ? 5 : 6}
-          width={home ? 122 : 118}
-          height={home ? 29 : 26}
-          background="#dfe7de"
-          color="#14533f"
-          href={menuOpen ? undefined : "/menu"}
-        >
-          {signedIn ? "Account ▾" : "Menu ☰"}
-        </Action>
-      </Box>
-      <form action="/listings">
-        <Box as={InputGroup} x={16} y={62} width={358} height={44} background="#f6f8f4" radius={8} border="#dfe7de">
-          <Field
-            name="search"
-            x={11}
-            y={12}
-            width={333}
-            height={20}
-            label="Search"
-            placeholder="Search pre-owned goods…"
-            size={14}
-            color="#66786d"
-          />
-        </Box>
-      </form>
-    </Box>
+    <header className="site-header h-[103px] border-b border-[#dfe7de] bg-white text-[#14533f]">
+      <div className="flex h-[26px] items-center justify-center gap-2 bg-[#e8f1e8] text-xs">
+        Good things deserve a second life.
+        <Link href="/about" className="flex items-center gap-1 font-bold">
+          Our story <ArrowRight size={13} />
+        </Link>
+      </div>
+      <div className="flex h-[76px] items-center gap-12 px-16">
+        <Logo />
+        <nav aria-label="Main" className="flex h-full items-center gap-6 whitespace-nowrap text-sm font-medium">
+          {links.map((link) => (
+            <Link
+              key={link.key}
+              href={link.href}
+              aria-current={active === link.key ? "page" : undefined}
+              className="flex h-full items-center gap-1.5 border-b-2 border-transparent pt-0.5 text-[#52675c] hover:text-[#14533f] aria-[current=page]:border-[#14533f] aria-[current=page]:font-bold aria-[current=page]:text-[#14533f]"
+            >
+              {link.key === "assistant" && <Sparkles size={16} className="text-[#14533f]" />}
+              {link.title}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex flex-1 items-center gap-4">
+          <ListingSearch />
+          {data ? (
+            <>
+              {data.user.role !== "admin" && (
+                <Link
+                  href="/dashboard/user/wishlist"
+                  aria-label="Wishlist"
+                  title="Wishlist"
+                  className="grid size-11 place-items-center rounded-full border border-[#dfe7de] hover:bg-[#e8f1e8]"
+                >
+                  <Heart size={20} />
+                </Link>
+              )}
+              <div className="h-10 border-l border-[#dfe7de] pl-4">
+                <AccountMenu />
+              </div>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="px-2 text-sm font-semibold">
+                Login
+              </Link>
+              <Link href="/register" className="rounded-full bg-[#14533f] px-5 py-3 text-sm font-semibold text-white">
+                Register
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function MobileNavbar({ menuOpen = false }) {
+  const { data } = authClient.useSession();
+  return (
+    <header className="site-header h-[116px] border-b border-[#dfe7de] bg-white px-4 pt-3 text-[#14533f]">
+      <div className="mb-2 flex h-10 items-center justify-between">
+        <Logo />
+        <div className="flex h-9 items-center gap-2">
+          {data && <AccountMenu mobile />}
+          <Link
+            href={menuOpen ? "/" : "/menu"}
+            aria-label={menuOpen ? "Home" : "Website menu"}
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e8f1e8]"
+          >
+            <Menu size={19} />
+          </Link>
+        </div>
+      </div>
+      <ListingSearch />
+    </header>
   );
 }

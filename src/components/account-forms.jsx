@@ -2,7 +2,7 @@
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { api, useApi } from "@/lib/api";
+import { api, useApi, uploadPhoto } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { Control, State } from "./controls";
 import { Workspace, Panel, Submit, Change, Facts } from "./workspace";
@@ -12,10 +12,14 @@ import { Box } from "./market";
 export function Profile({ role }) {
   const request = useApi("/users/me");
   const user = request.data;
-  const [showImage, setShowImage] = useState(false);
+  const failed = useSearchParams().get("upload") === "failed";
+  const [showImage, setShowImage] = useState(failed);
   async function save(values) {
+    if (values.image?.size) values.image = await uploadPhoto(values.image);
+    else delete values.image;
     await api("/users/me", "PATCH", values);
     await authClient.getSession({ query: { disableCookieCache: true } });
+    if (failed) window.history.replaceState(null, "", window.location.pathname);
     location.reload();
   }
   return (
@@ -28,6 +32,7 @@ export function Profile({ role }) {
       <Panel>
         {user ? (
           <Submit label="Save changes" save={save}>
+            {failed && <p role="alert">Account created. The photo upload failed. Select a photo to retry.</p>}
             <div className="flex items-center gap-4">
               <Avatar className="size-16">
                 <AvatarImage className="object-cover" src={user.image} />
@@ -40,7 +45,9 @@ export function Profile({ role }) {
               >
                 Change profile image
               </button>
-              {showImage && <Control name="image" type="url" label="Photo URL" defaultValue={user.image} />}
+              {showImage && (
+                <Control name="image" type="file" label="Profile photo" accept="image/png,image/jpeg,image/webp" />
+              )}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <Control name="name" label="Full name" defaultValue={user.name} required maxLength={100} />
@@ -83,8 +90,8 @@ export function Application({ role = "BUYER" }) {
               (!item || item.status === "rejected") && (
                 <Submit
                   label="Submit application"
-                  save={async (values, form) => {
-                    await api("/seller-applications", "POST", form);
+                  save={async (values) => {
+                    await api("/seller-applications", "POST", values);
                     request.reload();
                   }}
                 >
@@ -94,13 +101,6 @@ export function Application({ role = "BUYER" }) {
                     type="textarea"
                     label="Business description"
                     maxLength={2000}
-                    required
-                  />
-                  <Control
-                    name="nidOrDocument"
-                    label="NID or business document (JPEG, PNG or PDF up to 5 MB)"
-                    type="file"
-                    accept="image/jpeg,image/png,application/pdf"
                     required
                   />
                 </Submit>
@@ -142,6 +142,8 @@ export function Category() {
     router.push("/dashboard/admin/categories");
   }
   async function save(values) {
+    if (values.image?.size) values.image = await uploadPhoto(values.image);
+    else delete values.image;
     await api(id ? "/categories/" + item._id : "/categories", id ? "PATCH" : "POST", {
       ...values,
       isActive: values.isActive === "Active",
@@ -165,7 +167,13 @@ export function Category() {
                 maxLength={500}
                 defaultValue={item?.description}
               />
-              <Control name="image" label="Image URL" required type="url" defaultValue={item?.image} />
+              <Control
+                name="image"
+                label={item ? "Replace image (optional)" : "Category image"}
+                required={!item}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+              />
               <Control
                 name="isActive"
                 label="Visibility"

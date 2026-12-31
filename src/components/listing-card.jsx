@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { origin, useApi, money } from "@/lib/api";
+import { imageUrl, useApi, money } from "@/lib/api";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Box, Text, Action } from "@/components/market";
@@ -28,7 +28,7 @@ function card(item, layout) {
     city: preview(item.location, 18),
     price: money(item.price),
     condition: { "like-new": "Like new", new: "New", refurbished: "Refurbished", used: "Used" }[item.condition],
-    image: item.images?.[0] && origin + item.images[0],
+    image: item.images?.[0] && imageUrl(item.images[0]),
     href: "/listings/details?id=" + item._id,
   };
 }
@@ -211,7 +211,7 @@ export function Latest({ path }) {
                 width={278}
                 height={82}
                 className="h-[82px] rounded-lg object-cover"
-                src={origin + item.images[0]}
+                src={imageUrl(item.images[0])}
                 alt={item.title}
                 unoptimized
               />

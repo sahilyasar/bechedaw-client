@@ -1,7 +1,7 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
-import { api, useApi, useAction, money, origin } from "@/lib/api";
+import { api, useApi, useAction, money, imageUrl } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { Navbar, MobileNavbar } from "@/components/navbar";
 import { Screen, Box, Photo } from "@/components/market";
@@ -49,7 +49,7 @@ export default function Details({ checkout = false }) {
               </p>
               <Box y={47} width={mobile ? 358 : 650}>
                 <div className={"relative rounded-xl overflow-hidden " + (mobile ? "h-[260px]" : "h-[484px]")}>
-                  <Photo src={origin + (item.images[index] || item.images[0])} alt={item.title} />
+                  <Photo src={imageUrl(item.images[index] || item.images[0])} alt={item.title} />
                 </div>
                 <div className="flex gap-3 mt-3">
                   {item.images.map((path, i) => (
@@ -58,7 +58,7 @@ export default function Details({ checkout = false }) {
                       onClick={() => setIndex(i)}
                       className="relative w-1/4 aspect-[1.5] rounded-lg overflow-hidden"
                     >
-                      <Photo src={origin + path} alt={"Photo " + (i + 1)} />
+                      <Photo src={imageUrl(path)} alt={"Photo " + (i + 1)} />
                     </button>
                   ))}
                 </div>

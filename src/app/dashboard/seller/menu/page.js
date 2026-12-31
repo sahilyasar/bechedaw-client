@@ -1,13 +1,5 @@
-import { MenuBackdrop, AccountMenu } from "@/components/account-menu";
-import { Navbar } from "@/components/navbar";
-import { Screen } from "@/components/market";
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return (
-    <Screen width={1440} height={980} background="#f6f8f4">
-      <Navbar />
-      <MenuBackdrop browseHref="/listings" />
-      <AccountMenu role="Seller" />
-    </Screen>
-  );
+  redirect("/dashboard/seller");
 }

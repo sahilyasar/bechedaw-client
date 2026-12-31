@@ -65,7 +65,7 @@ export default function Page() {
         </AuthForm>
       </Screen>
       <Screen width={390} height={638} background="#f6f8f4">
-        <MobileNavbar compact />
+        <MobileNavbar />
         <AuthForm>
           <Box x={16} y={138} width={358} height={452}>
             <Text size={29} line={34} weight={700} heading color="#102d25">

@@ -181,7 +181,7 @@ export default function Page() {
         <Footer y={2564} />
       </Screen>
       <Screen width={390} height={2308} background="#f6f8f4">
-        <MobileNavbar home />
+        <MobileNavbar />
         <Box x={16} y={138} width={358} height={2122}>
           <Box width={358} height={498} background="#102d25" radius={14}>
             <Text x={18} y={18} size={34} line={39} weight={800} heading color="#ffffff">

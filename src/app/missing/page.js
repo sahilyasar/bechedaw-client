@@ -4,7 +4,7 @@ import { Screen, Box, Text, Action } from "@/components/market";
 export default function Page() {
   return (
     <Screen width={1440} height={980} background="#f6f8f4">
-      <Navbar wideSearch />
+      <Navbar active="" />
       <Box x={340} y={220} width={760} height={328} background="#ffffff" radius={20} border="#dfe7de">
         <Text x={307.5} y={41} size={76} line={88} weight={800} heading color="#14533f">
           404

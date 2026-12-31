@@ -369,3 +369,15 @@ form[aria-busy="true"] button {
   pointer-events: none;
   opacity: 0.7;
 }
+
+/* Continue the header beyond the centered design frame on wide displays. */
+@media (min-width: 1440px) {
+  body:has(.size-1440 > .site-header) {
+    background: linear-gradient(#e8f1e8 26px, white 26px 102px, #dfe7de 102px 103px, #f6f8f4 103px);
+  }
+}
+.screen .site-header a:hover,
+.screen .site-header button:hover {
+  text-decoration: none;
+  filter: none;
+}

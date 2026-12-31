@@ -9,7 +9,7 @@ export default function Page() {
   const { data } = authClient.useSession();
   return (
     <Screen width={390} height={781} background="#f6f8f4">
-      <MobileNavbar compact menuOpen />
+      <MobileNavbar menuOpen />
       <Box x={16} y={138} width={358} height={615}>
         <Text size={27} line={39} weight={700} color="#102d25">
           Menu

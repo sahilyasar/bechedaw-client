@@ -39,3 +39,7 @@ Use the same `BETTER_AUTH_URL` on both servers. Express must be able to reach th
 ## Current limits
 
 Order creation, payment processing, AI chat, notifications and contact submissions have no corresponding Express routes. Checkout shows the selected listing and an availability message. Existing orders can still be managed. Dashboard charts use client-side totals while a dedicated analytics service is unavailable.
+
+## Images
+
+Set `IMGBB_API_KEY` in the Express server environment and restart Express. Profile and category uploads use the authenticated `POST /api/images` endpoint. Listing uploads use the listing form. New photos are public on ImgBB, including photos on pending listings. Removing a listing does not delete its hosted photos. Existing MongoDB photos still work. Seller applications require only business name and description.
